@@ -4,18 +4,29 @@ mkdirSync('dist',{recursive:true})
 for (const f of ['index.html','site.css','portal.js']) copyFileSync(f,'dist/'+f)
 cpSync(root+'/escucha','dist/escucha',{recursive:true})
 copyFileSync(root+'/Norte-Tecnologico.epub','dist/libro.epub')
+for (const f of ['theme.js','theme.css']) copyFileSync('02-conceptos-locales/public/'+f,'dist/'+f)
 const book = readFileSync(root+'/Norte-Tecnologico.html','utf8')
   .replace('<header>', '<header style="flex-wrap:wrap"><a href="/#teoria" aria-label="Volver al inicio" style="font-size:20px;text-decoration:none">←</a>')
-  .replace('id="tema">Contraste','id="tema" aria-label="Contraste">◐')
+  .replace('<title>','<script src="/theme.js"></script><link rel="stylesheet" href="/theme.css"><title>')
+  .replace('<button id="tema">Contraste</button>','<button type="button" data-theme-toggle aria-label="Cambiar tema"></button>')
+  .replace("q('#tema').onclick=()=>document.documentElement.classList.toggle('dark')",'')
+  .replace('</style>',`
+    html.dark{--accent:#a1b6ff;--paper:#101218;--ink:#e6e9f3;--alt:#1b2231}
+    html.dark figure{background:#141923}
+    html.dark figure figcaption{color:var(--ink)!important}
+    html.dark figure a{color:var(--accent)!important}
+    @media(max-width:360px){header{gap:3px;padding:6px}header button{padding:9px 6px}}
+  </style>`)
   .replace(/<h1 id="c(\d+)-/g, (_,n)=>'<span id="capitulo-'+n+'"></span><h1 id="c'+n+'-')
 
 // Cada figura de la galería enlaza a su lugar en la lectura.
 const atlas = readFileSync(root+'/Graficos.md','utf8')
 const figures = [...atlas.matchAll(/^## Figura (\d+)\n\n\*\*(.+)\*\*\n\n!\[(.+)\]\(graficos\/(\d+)\.svg\)/gm)]
 let current = 0
-const illustrated = book.replace(/<figure[^>]*>/g, () => {
+const illustrated = book.replace(/<figure[^>]*>([\s\S]*?)<\/figure>/g, (_,contents) => {
   const [,id] = figures[current++]
-  return '<figure id="fig-'+id+'"><a href="/graficos#mapa-'+id+'" style="color:#284bef;font:600 14px system-ui;display:block;padding:9px">Ampliar gráfico '+id+' ↗</a>'
+  return '<figure id="fig-'+id+'"><a href="/graficos#mapa-'+id+'" style="color:#284bef;font:600 14px system-ui;display:block;padding:9px">Ampliar gráfico '+id+' ↗</a>'+
+    contents.replace(/<img ([^>]*?)src="data:image[^"]+"/, '<img $1data-figure="'+id+'" src="/figuras/'+id+'.svg"')+'</figure>'
 })
 if (!current || current!==figures.length) throw Error('Revisá el índice de gráficos')
 const bookmark = `<script>
@@ -40,12 +51,27 @@ const chapterLinks = illustrated.replace(/<h1 id="c(\d+)-[^"]+">.*?<\/h1>/g, (he
 })
 writeFileSync('dist/libro.html',chapterLinks.replace('</html>',bookmark+'</html>').replace('<style>', '<style>.materials{font:600 15px/2 system-ui;margin:1em 0 2em}'))
 cpSync(root+'/graficos','dist/figuras',{recursive:true})
+// La galería y el lector usan la misma variante de cada figura, incluso al ampliarla.
+const palette = {
+  '#fafbff':'#141923','#eef1ff':'#202c47','#b4c3ff':'#536893',
+  '#152054':'#ecf1ff','#233687':'#c2cfff','#19244c':'#e9eeff',
+  '#6577b3':'#99afe2','#284bef':'#405edb','#08766a':'#55debd',
+  '#ecf9f6':'#1f3440','#8fb6b4':'#548a95','#112c3f':'#e0faf4',
+  '#526880':'#a6c2d8','#adbce1':'#697ca5'
+}
+mkdirSync('dist/figuras/oscuras',{recursive:true})
+for(const [,id] of figures){
+  const svg = readFileSync('dist/figuras/'+id+'.svg','utf8')
+  const night = svg.replace(/#[\da-f]{6}/gi, color => palette[color.toLowerCase()] || color)
+    .replace(/(<svg\b[^>]*>)/, '$1<style>svg{background:#141923}</style>')
+  writeFileSync('dist/figuras/oscuras/'+id+'.svg', night)
+}
 const html = readFileSync('index.html','utf8')
 const cards = figures.map(([,id,title,caption,file]) => {
   if(id!==file) throw Error('Archivo de gráfico incorrecto')
   return `<article id="mapa-${id}"><small>Capítulo ${Number(id)<28?'I':Number(id)<31?'II':["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"][3+Math.floor((Number(id)-31)/3)]} · Figura ${id}</small>
   <h2>${title}</h2><p>${caption}</p>
-  <a href="/figuras/${id}.svg" aria-label="Abrir gráfico ${id} a tamaño completo"><img src="/figuras/${id}.svg" alt="${caption}"></a>
+  <a data-figure="${id}" href="/figuras/${id}.svg" aria-label="Abrir gráfico ${id} a tamaño completo"><img data-figure="${id}" src="/figuras/${id}.svg" alt="${caption}"></a>
   <div class="heading"><a href="/libro.html#fig-${id}">Leer en contexto →</a><a href="#indice">Índice ↑</a></div></article>`
 }).join('')
 const list = figures.map(([,id,title])=>`<a href="#mapa-${id}"><b>${id}</b> ${title}</a>`).join('')
