@@ -1,0 +1,7 @@
+[build]
+  base = "."
+  command = "node build.mjs && npm --prefix 02-conceptos-locales install --no-audit --no-fund && npm --prefix 02-conceptos-locales run build -- --base=/practica/ --outDir=../dist/practica"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
