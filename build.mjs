@@ -9,4 +9,35 @@ const book = readFileSync(root+'/Norte-Tecnologico.html','utf8')
   .replace('id="tema">Contraste','id="tema" aria-label="Contraste">◐')
   .replace(/<h1 id="c([12])-/, '<span id="capitulo-1"></span><h1 id="c1-')
   .replace('<h1 id="c2-', '<span id="capitulo-2"></span><h1 id="c2-')
-writeFileSync('dist/libro.html',book)
+
+// Cada figura de la galería enlaza a su lugar en la lectura.
+const atlas = readFileSync(root+'/Graficos.md','utf8')
+const figures = [...atlas.matchAll(/^## Figura (\d+)\n\n\*\*(.+)\*\*\n\n!\[(.+)\]\(graficos\/(\d+)\.svg\)/gm)]
+let current = 0
+const illustrated = book.replace(/<figure[^>]*>/g, () => {
+  const [,id] = figures[current++]
+  return '<figure id="fig-'+id+'"><a href="/graficos#mapa-'+id+'" style="color:#284bef;font:600 14px system-ui;display:block;padding:9px">Ampliar gráfico '+id+' ↗</a>'
+})
+if (!current || current!==figures.length) throw Error('Revisá el índice de gráficos')
+writeFileSync('dist/libro.html',illustrated)
+cpSync(root+'/graficos','dist/figuras',{recursive:true})
+const html = readFileSync('index.html','utf8')
+const cards = figures.map(([,id,title,caption,file]) => {
+  if(id!==file) throw Error('Archivo de gráfico incorrecto')
+  return `<article id="mapa-${id}"><small>Capítulo ${Number(id)<28?'I':'II'} · Figura ${id}</small>
+  <h2>${title}</h2><p>${caption}</p>
+  <a href="/figuras/${id}.svg" aria-label="Abrir gráfico ${id} a tamaño completo"><img src="/figuras/${id}.svg" alt="${caption}"></a>
+  <div class="heading"><a href="/libro.html#fig-${id}">Leer en contexto →</a><a href="#indice">Índice ↑</a></div></article>`
+}).join('')
+const list = figures.map(([,id,title])=>`<a href="#mapa-${id}"><b>${id}</b> ${title}</a>`).join('')
+const page = html.replace(/<script defer.*?<\/script>/,'').replace(/href="#/g,'href="/#')
+  .replace(/<title>.*?<\/title>/,'<title>Índice visual · Laboratorio de ideas</title>')
+  .replace(/<main[\s\S]*?<\/main>/,`<main class="wrap atlas"><h1 id="indice">Índice <em>visual.</em></h1>
+    <p>Elegí un concepto. Tocá el gráfico para ampliarlo o abrí la explicación en el libro.</p>
+    <div class="contents">${list}</div>${cards}</main>`)
+writeFileSync('dist/graficos.html',page)
+copyFileSync('progreso.js','dist/progreso.js')
+const north=readFileSync('norte-tecnologico/contenido.html','utf8')
+const profile=page.replace(/<title>.*?<\/title>/,'<title>Norte Tecnológico · Laboratorio de ideas</title>')
+  .replace(/<main[\s\S]*?<\/main>/,()=>'<main class="wrap north">'+north+'</main>')
+writeFileSync('dist/norte-tecnologico.html',profile)

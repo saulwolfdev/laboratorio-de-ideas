@@ -8,6 +8,12 @@
 
 Una persona abre una aplicación y lee que todavía debe la cuota de diciembre. Busca el comprobante de la transferencia. Lo tiene. Abre el chat y escribe cuatro palabras.
 
+**Figura 01 · Tu recorrido profesional**
+
+![El diseño y la ingeniería se cruzan cuando decidís qué información necesita una persona y cómo comprobarla.](graficos/01.svg)
+
+El diseño y la ingeniería se cruzan cuando decidís qué información necesita una persona y cómo comprobarla.
+
 **«Pero si ya pagué».**
 
 Ahora imaginá que sos vos quien construyó esa aplicación. Tenés la pantalla de React, el servicio que calcula los saldos y la posibilidad de conectar un modelo de lenguaje. Antes de tocar el código, hacé el intento de contestarle.
@@ -31,6 +37,12 @@ Podés escuchar el capítulo en seis sesiones. La primera va de la representaci�
 ## 1.1. ¿Puede mecanizarse el pensamiento humano?
 
 Antes de que existiera la inteligencia artificial, antes de que existieran las computadoras personales, antes de que existieran los lenguajes de programación y mucho antes de que alguien imaginara una conversación con una máquina, existía una pregunta profundamente filosófica.
+
+**Figura 02 · De la realidad a React**
+
+![Una transferencia y su asignación son hechos distintos. La pantalla depende de qué hechos conservamos.](graficos/02.svg)
+
+Una transferencia y su asignación son hechos distintos. La pantalla depende de qué hechos conservamos.
 
 ¿Puede el razonamiento humano convertirse en un procedimiento mecánico?
 
@@ -65,6 +77,12 @@ Podrías tener el saldo correcto de todos los usuarios y aun así carecer de la 
 ## 1.2. La aparición del algoritmo
 
 Para entender qué hizo Alan Turing, primero necesitamos entender qué es un algoritmo. Para empezar, llamaremos algoritmo a una descripción finita de pasos precisos que permiten realizar una tarea. Cuando se exige una respuesta para cada entrada admitida, también debemos garantizar que el procedimiento termine en cada una de ellas. No es necesariamente código. No necesita existir una computadora para que exista un algoritmo. Mucho antes de la informática moderna, los seres humanos ya utilizaban algoritmos.
+
+**Figura 03 · Un procedimiento que se repite**
+
+![El resto se hace más pequeño hasta llegar a cero. Ahí el primer valor es el resultado.](graficos/03.svg)
+
+El resto se hace más pequeño hasta llegar a cero. Ahí el primer valor es el resultado.
 
 El algoritmo de Euclides, desarrollado en la antigüedad, permite encontrar el máximo común divisor entre dos números. El procedimiento consiste en realizar determinadas operaciones de manera repetida hasta alcanzar una condición de finalización. Lo importante no es solamente el resultado matemático. Lo importante es que el procedimiento puede describirse de manera suficientemente precisa como para que otra persona lo ejecute sin necesidad de inventar nuevamente la solución.
 
@@ -132,6 +150,12 @@ En los años treinta, Alonzo Church estudió la computación mediante un formali
 
 En 1936, Alan Turing presentó un trabajo titulado *On Computable Numbers, with an Application to the Entscheidungsproblem*. En ese trabajo introdujo un modelo abstracto de computación que posteriormente sería conocido como máquina de Turing. Es importante entender que Turing no estaba diseñando una computadora comercial. No estaba pensando en una interfaz gráfica, un procesador moderno o un dispositivo electrónico. Estaba intentando responder una pregunta matemática: ¿qué significa que algo sea computable?
 
+**Figura 04 · Máquina de Turing**
+
+![El estado actual y el símbolo leído determinan la escritura, el movimiento y el siguiente estado.](graficos/04.svg)
+
+El estado actual y el símbolo leído determinan la escritura, el movimiento y el siguiente estado.
+
 Para hacerlo imaginó una máquina extremadamente sencilla. La máquina dispone de una cinta dividida en celdas. Cada celda puede contener un símbolo. La cinta puede extenderse tanto como sea necesario dentro del modelo teórico. Existe un cabezal capaz de leer el símbolo de una celda, modificarlo y desplazarse hacia la izquierda o hacia la derecha. Además, la máquina posee un conjunto finito de estados internos y una serie de reglas que determinan qué debe hacer ante cada combinación de estado y símbolo.
 
 Eso es todo. No hay inteligencia artificial. No hay redes neuronales. No hay imágenes. No hay una comprensión del lenguaje. Solamente símbolos, estados, memoria y reglas de transición. Sin embargo, con esos elementos Turing consiguió formular uno de los modelos fundamentales de la computación. Detengámonos en cada uno de esos conceptos. La cinta representa un espacio de almacenamiento. Allí puede existir información de entrada, información intermedia y resultados.
@@ -161,6 +185,12 @@ El blanco y el cero cumplen funciones distintas. El cero ocupa una posición del
 ## 1.5. Estado, memoria e instrucciones
 
 Quiero detenerme especialmente en el concepto de estado porque va a acompañarte desde React hasta los agentes de inteligencia artificial. El estado es una representación de la situación actual de un sistema. Imaginemos un pedido dentro de una aplicación de delivery. Inicialmente, el pedido puede encontrarse pendiente. Después puede ser confirmado. Luego preparado, enviado y finalmente entregado. Cada uno de esos momentos representa un estado.
+
+**Figura 05 · Estado y eventos en React**
+
+![La misma acción puede tener efectos distintos según el estado. Una consulta fallida permite reintentar.](graficos/05.svg)
+
+La misma acción puede tener efectos distintos según el estado. Una consulta fallida permite reintentar.
 
 Las operaciones permitidas pueden depender del estado actual. No tendría sentido marcar un pedido como entregado si todavía no existe un pedido registrado. Tampoco debería permitirse cualquier transición arbitraria sin considerar las reglas del negocio. Cuando desarrollás software, una parte importante de tu trabajo consiste en definir estados, transiciones y restricciones. React utiliza el concepto de estado para representar información que puede cambiar y afectar el comportamiento o la representación de una interfaz.
 
@@ -206,6 +236,12 @@ Incluso una máquina universal necesita una descripción adecuada de la tarea y 
 
 Turing no solamente contribuyó a establecer qué podían hacer las máquinas. También contribuyó a demostrar que existen problemas que no pueden resolverse mediante un algoritmo general. Uno de los ejemplos más conocidos es el problema de la parada. Imaginemos que tenemos un programa cualquiera y una determinada entrada. Queremos construir otro programa capaz de analizar ambos y determinar siempre si el primero terminará su ejecución o continuará ejecutándose indefinidamente.
 
+**Figura 06 · Ciclo de trabajo de un agente**
+
+![Después de observar el resultado, el agente comprueba el objetivo y el presupuesto restante.](graficos/06.svg)
+
+Después de observar el resultado, el agente comprueba el objetivo y el presupuesto restante.
+
 Para determinados programas concretos podemos responder esa pregunta. Sin embargo, no existe un algoritmo general que pueda responder correctamente para todos los programas y todas las entradas posibles. Este resultado tiene consecuencias profundas. La computación posee límites matemáticos. No todos los problemas se resuelven simplemente aumentando la potencia de procesamiento. No todo se soluciona incorporando más memoria. No todo se resuelve construyendo un modelo más grande.
 
 Existen diferencias entre un problema difícil, un problema computacionalmente costoso y un problema que no admite una solución algorítmica general. Esto es importante para nuestra relación contemporánea con la inteligencia artificial. Los avances tecnológicos pueden ampliar enormemente las capacidades prácticas de los sistemas. Pero no debemos confundir esa ampliación con la desaparición automática de todos los límites computacionales. Un agente puede analizar código, ejecutar pruebas y detectar errores. Eso no significa que pueda garantizar universalmente que cualquier programa arbitrario es correcto.
@@ -233,6 +269,12 @@ Cuarto, puede existir una imposibilidad matemática para el problema general que
 ## 1.8. De los símbolos físicos a la información digital
 
 Para comprender cómo evolucionamos desde una máquina abstracta hasta un modelo de lenguaje, necesitamos introducir el concepto de representación digital. Las computadoras digitales representan información mediante estados discretos. Un bit es una unidad de información que puede adoptar dos valores, convencionalmente representados como cero y uno. Pero esos ceros y unos no tienen un significado intrínseco. Su significado depende del sistema de representación utilizado. Una secuencia de bits puede representar un número, un carácter, una instrucción, una parte de una imagen o una muestra de audio.
+
+**Figura 07 · Del texto a los bytes**
+
+![En UTF-8 la letra é precompuesta ocupa dos bytes. La palabra pagué ocupa seis.](graficos/07.svg)
+
+En UTF-8 la letra é precompuesta ocupa dos bytes. La palabra pagué ocupa seis.
 
 El significado depende de las reglas que utilizamos para interpretar esa secuencia. Esto nos lleva al concepto de encoding, o codificación. Codificar significa transformar información desde una representación hacia otra mediante un conjunto de reglas. Por ejemplo, Unicode establece una manera de identificar caracteres mediante valores numéricos. UTF-8 define cómo representar esos valores mediante secuencias de bytes. Cuando escribís una palabra en un editor de código, la computadora no almacena esa palabra como una entidad lingüística abstracta.
 
@@ -263,6 +305,12 @@ Un identificador funciona como el número de una entrada en un catálogo. Si dos
 ## 1.9. La diferencia entre codificar y representar significado
 
 Este punto merece una atención especial porque suele generar confusión cuando empezamos a estudiar tokens y embeddings. Imaginemos dos palabras: automóvil y vehículo. Desde el punto de vista lingüístico, existe una relación entre ellas. Sin embargo, un sistema convencional de codificación de caracteres no tiene por qué representar esa relación. Unicode identifica caracteres. UTF-8 representa esos caracteres mediante bytes. Ninguno de esos sistemas necesita determinar si dos palabras poseen significados similares.
+
+**Figura 08 · Relaciones de significado**
+
+![Agrupación conceptual ilustrativa. En una búsqueda real medimos las relaciones en un espacio de vectores.](graficos/08.svg)
+
+Agrupación conceptual ilustrativa. En una búsqueda real medimos las relaciones en un espacio de vectores.
 
 La codificación resuelve un problema de representación y almacenamiento. No necesariamente resuelve un problema semántico. La semántica estudia el significado y las relaciones de significado. Para construir sistemas capaces de operar sobre relaciones semánticas, necesitamos mecanismos adicionales. Durante décadas, los investigadores intentaron representar esas relaciones mediante diccionarios, reglas, taxonomías y estructuras simbólicas. Posteriormente aparecieron técnicas estadísticas y representaciones aprendidas. Los embeddings pertenecen a esa evolución.
 
@@ -310,6 +358,12 @@ Pensá en la diferencia entre describir cada movimiento de un bailarín experto 
 
 En 1956 se celebró el encuentro de Dartmouth, considerado habitualmente uno de los acontecimientos fundacionales de la inteligencia artificial como disciplina académica. John McCarthy, Marvin Minsky, Nathaniel Rochester y Claude Shannon estuvieron entre los organizadores de la iniciativa. La hipótesis que impulsaba aquella investigación era extraordinariamente ambiciosa: que determinados aspectos del aprendizaje y de la inteligencia podían describirse con suficiente precisión como para ser simulados mediante máquinas.
 
+**Figura 09 · Familias de inteligencia artificial**
+
+![Las ramas se combinan en productos reales. Los grandes modelos de lenguaje son una familia dentro del campo.](graficos/09.svg)
+
+Las ramas se combinan en productos reales. Los grandes modelos de lenguaje son una familia dentro del campo.
+
 A partir de ese momento comenzaron a consolidarse diferentes líneas de investigación. Algunos investigadores intentaban reproducir el razonamiento mediante símbolos y reglas lógicas. Otros estudiaban modelos inspirados en el funcionamiento de las neuronas. Otros desarrollaban métodos de búsqueda, resolución de problemas, planificación y reconocimiento de patrones. No existía una única inteligencia artificial. Existían diferentes intentos de mecanizar capacidades asociadas con la inteligencia. Y esta diversidad continúa existiendo.
 
 Un sistema experto, un modelo de clasificación de imágenes, un algoritmo de recomendación, un modelo de lenguaje y un agente autónomo no son necesariamente manifestaciones de una misma arquitectura. Son sistemas que pueden utilizar técnicas diferentes para resolver problemas diferentes. Por eso es incorrecto reducir toda la inteligencia artificial a ChatGPT o a los grandes modelos de lenguaje. Los LLM representan una etapa importante de una historia mucho más extensa.
@@ -332,6 +386,12 @@ Esos nombres responden preguntas distintas. Un planificador puede trabajar sin u
 
 Durante buena parte de la historia de la informática, el enfoque dominante consistió en definir explícitamente el comportamiento de un programa. El programador analizaba un problema, identificaba sus reglas y las convertía en instrucciones. Este enfoque continúa siendo indispensable. Si construís un sistema de tesorería, necesitás reglas precisas para calcular pagos, validar operaciones y controlar permisos. No querés que un modelo de lenguaje invente el importe de una deuda.
 
+**Figura 10 · Reglas y aprendizaje supervisado**
+
+![A la izquierda escribimos las reglas. A la derecha ajustamos un modelo a partir de ejemplos etiquetados.](graficos/10.svg)
+
+A la izquierda escribimos las reglas. A la derecha ajustamos un modelo a partir de ejemplos etiquetados.
+
 Sin embargo, existen problemas cuyas reglas son extremadamente difíciles de describir manualmente. Imaginemos que queremos construir un sistema capaz de reconocer gatos en fotografías. Podríamos intentar escribir reglas sobre la forma de las orejas, el tamaño de los ojos, la presencia de bigotes y la estructura corporal. Pero rápidamente encontraríamos excepciones. Hay gatos de diferentes tamaños, colores y razas. Pueden estar parcialmente ocultos, fotografiados desde diferentes ángulos o iluminados de maneras distintas.
 
 Escribir manualmente todas las reglas necesarias sería extraordinariamente complejo. El aprendizaje automático propone otro enfoque. En lugar de especificar completamente las reglas que determinan la respuesta, construimos un modelo cuyos parámetros pueden ajustarse utilizando datos y un objetivo de aprendizaje. Durante ese proceso, el modelo adquiere regularidades estadísticas que pueden permitirle realizar predicciones sobre ejemplos nuevos. Esta transformación es fundamental. En la programación tradicional, una parte importante del conocimiento sobre cómo resolver el problema se expresa mediante instrucciones escritas por programadores.
@@ -352,6 +412,12 @@ Probemos ahora con 2,6 minutos por comprobante. En el primer lote estimamos 10,4
 
 Imaginá un gráfico donde la posición horizontal es el valor que elegiste para el parámetro y la altura representa la pérdida promedio. En nuestro ejemplo la curva tiene forma de cuenco. A la izquierda de su fondo, aumentar el parámetro ayuda. A la derecha, conviene reducirlo. La derivada mide la pendiente local. Si es positiva, un pequeño paso hacia valores menores puede reducir la pérdida. Si es negativa, podemos probar hacia valores mayores. El tamaño de la actualización se controla con una cantidad llamada tasa de aprendizaje. Un paso excesivo puede hacernos cruzar el fondo y terminar cada vez más lejos. Un paso diminuto puede exigir demasiadas actualizaciones.
 
+**Figura 11 · Curva de pérdida**
+
+![Para cuatro comprobantes que demoraron doce minutos, tres minutos por comprobante minimizan el error cuadrático.](graficos/11.svg)
+
+Para cuatro comprobantes que demoraron doce minutos, tres minutos por comprobante minimizan el error cuadrático.
+
 Con muchos parámetros necesitamos saber cómo cambia la pérdida al variar cada uno. El conjunto de esas derivadas parciales forma el gradiente. El descenso por gradiente usa la dirección opuesta al gradiente para buscar valores que reduzcan la pérdida. En una red profunda, la retropropagación permite calcular esas derivadas a través de las capas. El algoritmo de optimización usa esa información para actualizar los parámetros.
 
 ### Lo que el ejemplo escondía
@@ -368,6 +434,12 @@ Acabás de recorrer el ciclo básico de un proyecto de aprendizaje automático. 
 
 Cuando decimos que un modelo aprende, debemos tener cuidado con el significado de esa palabra. No estamos afirmando necesariamente que aprende de la misma manera que una persona. En muchos sistemas de aprendizaje automático, aprender significa modificar parámetros internos para mejorar el desempeño respecto de un objetivo determinado. Un parámetro es un valor numérico que influye sobre el comportamiento del modelo. Durante el entrenamiento, esos valores se ajustan mediante procedimientos matemáticos.
 
+**Figura 12 · Una red neuronal pequeña**
+
+![Cada unidad intermedia recibe ambas entradas. Los pesos determinan la influencia de cada señal.](graficos/12.svg)
+
+Cada unidad intermedia recibe ambas entradas. Los pesos determinan la influencia de cada señal.
+
 En una red neuronal pueden existir millones o miles de millones de parámetros. La interacción entre esos parámetros permite transformar información de entrada y producir resultados. El conocimiento adquirido no suele almacenarse como una biblioteca de frases organizadas en carpetas. En un modelo neuronal, parte de ese conocimiento queda distribuido en las relaciones matemáticas entre sus parámetros. Esto explica por qué no debemos imaginar un LLM simplemente como una enorme base de datos de preguntas y respuestas.
 
 Un modelo de lenguaje aprende regularidades presentes en los datos de entrenamiento. Esas regularidades pueden permitirle generar textos nuevos, establecer relaciones, reproducir estructuras lingüísticas y resolver determinadas tareas. Pero también puede generar afirmaciones incorrectas. La capacidad de producir lenguaje plausible no garantiza automáticamente la verdad de cada afirmación. Precisamente por eso aparecen arquitecturas que incorporan fuentes externas de conocimiento, herramientas de verificación, recuperación de documentos y mecanismos de evaluación.
@@ -377,6 +449,12 @@ RAG y MCP, aunque resuelven problemas diferentes, forman parte de esa evolución
 ### Entrenamiento, inferencia y memoria
 
 Mientras ajustábamos los minutos por comprobante estábamos entrenando. Cuando llegó un lote nuevo y usamos el valor aprendido para estimar su duración hicimos inferencia. Si guardamos el resultado de esa consulta en una base de datos, agregamos un registro. El parámetro sigue valiendo lo mismo hasta que algún mecanismo lo actualice. Traslademos la distinción a un modelo de lenguaje. Durante una etapa habitual de preentrenamiento, un modelo autorregresivo recibe una secuencia previa e intenta anticipar el token siguiente. El propio texto proporciona el objetivo. Por eso se habla de aprendizaje autosupervisado. Podemos ocultar al modelo lo que sigue y después comparar su predicción con el token que realmente estaba en el texto.
+
+**Figura 13 · Entrenar y usar un modelo**
+
+![Durante el entrenamiento se ajustan parámetros. Durante una inferencia se usan para responder a otra entrada.](graficos/13.svg)
+
+Durante el entrenamiento se ajustan parámetros. Durante una inferencia se usan para responder a otra entrada.
 
 Imaginá que el contexto termina en «La persona adjuntó el comprobante de». Entre las continuaciones plausibles podrían estar «pago» y «transferencia». El modelo produce valores para los tokens del vocabulario. Una operación matemática llamada softmax permite convertir esos valores en una distribución de probabilidades. Durante el entrenamiento, asignar poca probabilidad al token que efectivamente seguía produce una penalización mayor bajo una pérdida habitual llamada entropía cruzada.
 
@@ -402,6 +480,12 @@ Preguntémonos primero cuánto trabajo útil produce la bandeja de revisión. De
 
 Cuando hoy abrís Codex, Claude Code o Antigravity y le pedís a un agente que construya una aplicación en React, estás utilizando el resultado de muchas décadas de evolución científica y tecnológica. Debajo de esa experiencia existen sistemas operativos, procesadores, memoria, redes de comunicación, protocolos, lenguajes de programación, compiladores, intérpretes y estructuras de datos. Existen modelos neuronales entrenados mediante procedimientos matemáticos. Existen mecanismos de representación del lenguaje.
 
+**Figura 14 · Arquitectura de una aplicación con IA**
+
+![El servicio aporta hechos verificados. El modelo puede proponer consultas y la interfaz valida qué mostrar.](graficos/14.svg)
+
+El servicio aporta hechos verificados. El modelo puede proponer consultas y la interfaz valida qué mostrar.
+
 Existen sistemas capaces de ejecutar herramientas y recuperar información. Y existen aplicaciones que coordinan todas esas capacidades. La inteligencia artificial contemporánea no aparece como una tecnología aislada. Es una construcción que se apoya sobre la historia de la computación. Cuando un agente modifica un componente de React, no está sustituyendo los fundamentos computacionales. Está utilizándolos. Cuando consulta una base de datos, utiliza sistemas de almacenamiento y recuperación.
 
 Cuando se conecta mediante MCP, utiliza un protocolo de comunicación. Cuando genera código, produce una representación simbólica que posteriormente puede ser interpretada, compilada o ejecutada. Cuando utiliza una herramienta, existe software encargado de validar la solicitud, realizar la operación y devolver el resultado. La aparente simplicidad de una conversación esconde una arquitectura extraordinariamente compleja. Y tu objetivo como Product Engineer especializado en inteligencia artificial será comprender esa arquitectura.
@@ -426,6 +510,12 @@ Una API es la interfaz definida para que un programa utilice capacidades de otro
 
 En el primero, el servicio confirma una asignación completa y la vista estaba desactualizada. Volvemos a consultar el detalle, reemplazamos la versión anterior y mostramos «Tu cuota de diciembre está cubierta. Actualizamos el saldo». Debajo dejamos disponible el movimiento asociado. La persona puede verificar el resultado aunque cierre el chat. En el segundo, la consulta funciona y encuentra 20.000 pesos asignados a una cuota de 35.000. La interfaz puede decir «Hay 20.000 pesos aplicados a diciembre. Quedan 15.000 por cubrir según los registros actuales. Si transferiste el resto, podés pedir una revisión». El servicio calcula la diferencia. La pantalla presenta importe, período y una acción concreta.
 
+**Figura 15 · Interfaz generativa**
+
+![Una salida estructurada permite elegir un componente conocido después de validar su contrato.](graficos/15.svg)
+
+Una salida estructurada permite elegir un componente conocido después de validar su contrato.
+
 En el tercero, el servicio de movimientos falla. La pantalla todavía conserva la última consulta exitosa. Conocemos la hora de esa consulta y podemos comunicarla. «No pudimos verificar tu pago ahora. El último saldo disponible es de las 10.15. Volvé a consultar en unos minutos». Si el producto permite dejar un reclamo, ofrecemos esa opción y confirmamos su creación únicamente cuando el servidor devuelve una referencia.
 
 Fijate en el costo de una mala abstracción de interfaz. Si los casos de saldo cero, lista vacía y error de conexión terminan representados por una misma lista vacía, un componente perfectamente alineado y accesible podría comunicar una falsedad. La calidad del diseño depende también de conservar las diferencias que importan.
@@ -449,6 +539,12 @@ Para contar este proyecto en tu portfolio, elegí un error que hayas encontrado.
 ## 1.15. Abrir la conversación como abrirías las herramientas de desarrollo
 
 Volvamos a sentar a Elena frente a la pantalla justo antes de que escriba. Esta vez vamos a hacer algo que a un desarrollador de frontend le resulta familiar. Abrimos las herramientas del navegador, entramos en la pestaña de red y dejamos que el producto nos cuente cómo está construido. Vamos a imaginar qué veríamos allí y también qué quedaría del otro lado de la conexión. Es una distinción importante cuando trabajás con inteligencia artificial. Una pantalla que parece conversar con una sola entidad puede estar participando en una operación distribuida entre varios programas. Si la respuesta contiene un error, corregirla requiere encontrar el primer lugar en el que se perdió información.
+
+**Figura 16 · Backend for Frontend**
+
+![El BFF coordina las necesidades de la vista y mantiene las credenciales del lado del servidor.](graficos/16.svg)
+
+El BFF coordina las necesidades de la vista y mantiene las credenciales del lado del servidor.
 
 En el árbol de componentes tenemos una vista de cuenta, un detalle de cuota y, dentro de ese detalle, un formulario para hacer consultas. El padre conoce el identificador de la cuota seleccionada. El formulario conoce el borrador que todavía se está escribiendo. Cuando Elena toca Enviar, el formulario invoca una función que recibió del padre. Esa función combina el texto con el identificador de la cuota. Hay un detalle fácil de pasar por alto cuando uno ya tiene años de React. Diseñamos la relación entre los componentes para que el usuario pueda escribir «esto» y el programa conserve la posibilidad de averiguar a qué se refiere.
 
@@ -501,6 +597,12 @@ Si estás escuchando, imaginá una bifurcación después de comprobar la sesión
 
 Hagamos una segunda inspección. Esta vez acompañamos al servidor cuando prepara una solicitud para interpretar lenguaje. Queremos distinguir tres consultas. «Ya pagué» informa una acción pasada. «¿Dónde pago?» pide instrucciones. «¿Si pago hoy entro en la lista?» plantea una condición. Las tres comparten vocabulario. El tiempo verbal, los signos, el orden y la relación con el resto de la frase cambian lo que necesitamos hacer. Un buen ejercicio es intentar escribir un pequeño programa que distinga las tres y después entregárselo a un amigo para que lo contradiga en su manera habitual de hablar.
 
+**Figura 18 · Tokenización y representaciones**
+
+![Los identificadores buscan filas de una tabla aprendida. El ejemplo usa un vocabulario ficticio.](graficos/18.svg)
+
+Los identificadores buscan filas de una tabla aprendida. El ejemplo usa un vocabulario ficticio.
+
 Cuando el navegador transmite la palabra «pagué» en UTF-8, las cuatro primeras letras ocupan un byte cada una y la última, si usamos el carácter precompuesto, ocupa dos. Tenemos cinco puntos de código y seis bytes. Un byte tiene ocho bits. El último par de bytes, escrito en hexadecimal, es C3 A9. El sistema hexadecimal representa cantidades usando dieciséis dígitos posibles, de cero a nueve y de A a F. Dos dígitos alcanzan para escribir cualquiera de los 256 valores de un byte. Podemos inspeccionar esa decisión en la consola.
 
 ~~~js
@@ -538,6 +640,12 @@ En un modelo real los ejes suelen combinar propiedades difíciles de nombrar. Ta
 
 Construí mentalmente una colección de diez mensajes cuyo comienzo sea «el pago quedó». Seis continúan con «pendiente», tres con «registrado» y uno con «duplicado». Si quisiéramos un primer modelo de lenguaje podríamos almacenar cuántas veces vimos cada continuación y dividir por diez. Acabamos de asignar probabilidades en función de un contexto. Un modelo de lenguaje, o LM por *language model*, puede describirse en esta familia de ejemplos como un sistema que estima cómo se distribuyen las posibles continuaciones de una secuencia. El procedimiento de contar tiene una virtud extraordinaria para aprender. Podés señalar con el dedo por qué obtuvo cada número.
 
+**Figura 19 · Generar una respuesta**
+
+![Cada pieza elegida actualiza la secuencia hasta que se cumple una condición de parada.](graficos/19.svg)
+
+Cada pieza elegida actualiza la secuencia hasta que se cumple una condición de parada.
+
 Probá ahora con «la transferencia de ayer que te mandé después del ensayo quedó». Es posible que esa secuencia exacta jamás haya aparecido. Podemos mirar únicamente la última palabra, pero perdemos casi todo lo que Elena se tomó el trabajo de explicar. Podemos mirar las dos últimas y seguir reduciendo hasta encontrar antecedentes. Esta familia de compromisos aparece en modelos de n-gramas, donde se trabaja con secuencias de longitud acotada. Un salto importante consiste en aprender representaciones compartidas que permitan aprovechar contextos parecidos aunque difieran en las palabras exactas.
 
 Un LLM es un modelo de lenguaje de gran escala. En muchos asistentes actuales encontramos redes neuronales que generan una pieza por vez. Durante el preentrenamiento de un modelo causal se presentan secuencias y se busca que, en cada posición válida, el sistema asigne una probabilidad alta a la pieza que efectivamente sigue en los datos. El texto proporciona la señal con la que se lo corrige. Esta modalidad se llama aprendizaje autosupervisado. Hace falta un enorme trabajo humano para preparar datos, diseñar experimentos y evaluar resultados, pero se pueden crear ejemplos de predicción sin pedirle a una persona que anote manualmente la respuesta correcta de cada posición.
@@ -549,6 +657,12 @@ Supongamos que después de cierto contexto el token observado era «registrado»
 ### Cómo cambia el sentido de una misma pieza
 
 Leé «el banco rechazó la operación» y «dejé la campera en el banco de la plaza». Si una pieza del vocabulario representa «banco», la consulta inicial de su fila puede ser idéntica. Lo interesante ocurre cuando se combina información entre posiciones. En una arquitectura Transformer, la atención permite calcular, para una posición, una combinación de información procedente de otras posiciones accesibles. En un modelo causal, al predecir la continuación de una frase, las posiciones futuras están ocultas. Esto exige cuidado con un ejemplo muy repetido. Cuando el modelo acaba de leer «banco» todavía no vio «de la plaza». Más adelante, al predecir desde la última posición, sí puede aprovechar esas palabras.
+
+**Figura 20 · Atención con Query, Key y Value**
+
+![La consulta se compara con las claves. Los pesos resultantes indican cómo combinar los valores.](graficos/20.svg)
+
+La consulta se compara con las claves. Los pesos resultantes indican cómo combinar los valores.
 
 Para seguir el cálculo, imaginá que cada posición produce tres transformaciones de su representación. Una sirve para formular una consulta, otra para describir con qué consultas podría coincidir y otra para ofrecer información que se puede incorporar. Se las conoce como query, key y value. Sus nombres recuerdan a una búsqueda, aunque en esta operación las tres son cantidades numéricas aprendidas. Comparamos la consulta con las claves permitidas, ajustamos la escala y convertimos los puntajes en pesos positivos que suman uno mediante una función llamada softmax. Finalmente combinamos los valores con esos pesos.
 
@@ -568,11 +682,23 @@ Hay una consecuencia profunda para el producto. Durante el entrenamiento, contin
 
 Hay una manera muy efectiva de aprender RAG, herramientas y agentes. Tomá un pedido compuesto y separalo en preguntas que puedan fallar independientemente. «Si ya mandé la transferencia, ¿por qué me sigue figurando diciembre y qué tengo que hacer?» contiene por lo menos tres. Qué registra la cuenta, qué procedimiento está vigente y qué acción puede iniciar Elena. Una cuarta aparece al intentar explicar la causa. ¿Contamos con evidencia que vincule ese movimiento concreto con esa cuota? Podemos responder las dos primeras y seguir sin conocer la cuarta. Si la interfaz exige un único texto que explique todo, induce al sistema a completar los huecos.
 
+**Figura 21 · Ingeniería de contexto**
+
+![La aplicación selecciona el material pertinente antes de cada llamada al modelo.](graficos/21.svg)
+
+La aplicación selecciona el material pertinente antes de cada llamada al modelo.
+
 Para el primer trabajo, una función del servicio recibe el identificador de cuota y el contexto autenticado. Devuelve el importe exigible, el importe ya aplicado y la hora de consulta. Para el segundo tenemos un documento que cambia de vez en cuando. Para el tercero quizá exista un formulario de revisión que se abre con algunos campos ya completados. Si la interfaz ya ofrece un botón «Consultar estado» y sabemos exactamente qué operación ejecutar, una llamada directa al servicio es un buen punto de partida. Agregar una clasificación del modelo a ese clic consumiría recursos para volver a descubrir la decisión que Elena acaba de tomar.
 
 ### Recuperar evidencia antes de escribir
 
 RAG significa *Retrieval-Augmented Generation*, generación aumentada por recuperación. Imaginá la diferencia entre responder una consulta de memoria y responderla con una carpeta abierta en la sección que corresponde. El primer trabajo es encontrar la sección. El segundo consiste en utilizarla para redactar la respuesta. En una implementación sencilla el backend realiza la búsqueda antes de pedirle al modelo que redacte. Si lo único que queremos es mostrar el artículo encontrado, podemos detenernos después de la búsqueda. La generación aporta valor cuando hace falta relacionar varios pasajes, explicar una condición en lenguaje cotidiano o adaptar una respuesta a una pregunta concreta.
+
+**Figura 22 · RAG y recuperación documental**
+
+![La búsqueda respeta permisos y vigencia. El generador recibe la consulta y los pasajes seleccionados.](graficos/22.svg)
+
+La búsqueda respeta permisos y vigencia. El generador recibe la consulta y los pasajes seleccionados.
 
 Construyamos la biblioteca. Tenemos una guía de transferencias de noviembre que indicaba enviar la referencia por correo. En diciembre cambió el procedimiento y ahora se utiliza un formulario. Hay además una guía de vestuario que pide conservar el comprobante del calzado. Los tres documentos contienen palabras que podrían atraer la consulta. Al importar cada documento conservamos su autoría, la organización a la que corresponde, la fecha de vigencia, la versión y un identificador estable. Extraemos texto, cuidamos el orden de lectura y lo dividimos en unidades que se puedan recuperar. A cada unidad se la suele llamar *chunk*.
 
@@ -587,6 +713,12 @@ Una manera de depurar el sistema consiste en repetir la consulta entregándole a
 ### Pedir una función y ejecutarla son dos acontecimientos
 
 Supongamos que desde un chat general se puede preguntar por cuotas, ensayos o vestuario. El servidor le describe al modelo algunas operaciones que sabe realizar. Una de ellas consulta el estado de una cuota. Esa descripción incluye un nombre, la intención de uso y un esquema de argumentos, una especificación de la forma que deben tener los datos. El modelo puede devolver una propuesta estructurada. En nuestra versión didáctica tendría esta forma.
+
+**Figura 23 · Function Calling paso a paso**
+
+![La propuesta de una herramienta pasa por el backend antes de consultar los datos de la cuenta.](graficos/23.svg)
+
+La propuesta de una herramienta pasa por el backend antes de consultar los datos de la cuenta.
 
 ~~~json
 {
@@ -604,6 +736,12 @@ Una salida estructurada también puede usarse sin ejecutar ninguna función. Por
 ### Qué agrega MCP cuando ya tenemos una API
 
 Imaginá que la misma consulta de documentación tiene que funcionar en el asistente del producto, en una herramienta interna y en un entorno de desarrollo. Todos podrían llamar por su cuenta a una API. Con el tiempo cada integración tiene que conocer cómo descubrir qué operaciones hay, qué argumentos esperan y con qué forma responden. Model Context Protocol, abreviado MCP, define un modo compartido de conectar aplicaciones de IA con servidores que ofrecen capacidades. La aplicación anfitriona administra clientes que se comunican con esos servidores. Un servidor puede exponer herramientas invocables, recursos que se pueden leer y plantillas de prompts que el cliente puede solicitar, según las capacidades negociadas.
+
+**Figura 24 · Arquitectura MCP**
+
+![El host administra clientes. Cada cliente mantiene una conexión con su servidor correspondiente.](graficos/24.svg)
+
+El host administra clientes. Cada cliente mantiene una conexión con su servidor correspondiente.
 
 Pensá en un servidor del sistema de diseño. Un recurso describe los tokens semánticos de color. Una herramienta permite buscar componentes que acepten una variante determinada. Una plantilla organiza la revisión de una pantalla. El cliente puede descubrir las herramientas disponibles y sus esquemas. Cuando se elige una, la invocación viaja por la conexión y el servidor puede consultar una API o leer un catálogo permitido. El host decide qué se pone a disposición del modelo y qué resultados se incorporan a la conversación. Un cliente MCP también puede ser software convencional y puede probarse sin conectar un LLM.
 
@@ -623,6 +761,12 @@ Para escucharlo, imaginá tres caminos que salen de una misma aplicación. Dos h
 ## 1.19. Diseñar el trabajo de una IA que construye interfaces
 
 Cambiemos de escritorio. Ahora sos vos quien necesita construir el componente que verá Elena. Tenés un diseño en Figma, una biblioteca en Storybook y una aplicación existente. Escribís «haceme una tarjeta moderna para mostrar el pago». La primera versión viene con un degradado que tu marca jamás usó, un ícono de moneda que no agrega información y un botón verde que dice «Confirmar». El resultado puede estar bien compuesto y ser inservible. ¿Qué tendría que haber sabido el sistema para tomar mejores decisiones? Empecemos por revisar la información que vos, como diseñador y desarrollador, utilizarías casi sin darte cuenta.
+
+**Figura 26 · Automatización del diseño**
+
+![Los tokens conectan Figma con la biblioteca. El agente necesita ejemplos y pruebas para respetar ese sistema.](graficos/26.svg)
+
+Los tokens conectan Figma con la biblioteca. El agente necesita ejemplos y pruebas para respetar ese sistema.
 
 Mirarías si la pantalla tiene un título que ya identifica a la persona. Buscarías un componente equivalente antes de inventar otro. Revisarías el espaciado vertical, las variantes de texto, la jerarquía entre importe y explicación, el comportamiento con números largos, el orden de tabulación y la posibilidad de corregir un error. También preguntarías si el control «Confirmar» modifica un registro o apenas lleva a otra pantalla. Esas decisiones pertenecen a capas distintas. Cuando las reunís de forma explícita, podés decidir cuáles conviene escribir como instrucciones, cuáles entregar como materiales y cuáles convertir en pruebas automáticas.
 

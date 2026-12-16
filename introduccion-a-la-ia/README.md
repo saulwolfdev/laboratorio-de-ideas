@@ -1,5 +1,7 @@
 # Introducción a la IA
 
+[Ver los 30 gráficos](Graficos.md) · [Abrir galería web](https://laboratorio-de-ideas.netlify.app/graficos)
+
 Norte Tecnológico · IA aplicada a React, diseño de interfaces y arquitectura de producto.
 
 ## Libro y capítulos
