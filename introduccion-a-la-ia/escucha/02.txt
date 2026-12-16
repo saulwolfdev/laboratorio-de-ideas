@@ -1,0 +1,103 @@
+Sesión 2. Alan Turing, estado y memoria.
+
+1.4. Alan Turing y la máquina que nunca necesitó construirse
+
+En 1936, Alan Turing presentó un trabajo titulado On Computable Numbers, with an Application to the Entscheidungsproblem. En ese trabajo introdujo un modelo abstracto de computación que posteriormente sería conocido como máquina de Turing. Es importante entender que Turing no estaba diseñando una computadora comercial. No estaba pensando en una interfaz gráfica, un procesador moderno o un dispositivo electrónico. Estaba intentando responder una pregunta matemática: ¿qué significa que algo sea computable?
+
+Para hacerlo imaginó una máquina extremadamente sencilla. La máquina dispone de una cinta dividida en celdas. Cada celda puede contener un símbolo. La cinta puede extenderse tanto como sea necesario dentro del modelo teórico. Existe un cabezal capaz de leer el símbolo de una celda, modificarlo y desplazarse hacia la izquierda o hacia la derecha. Además, la máquina posee un conjunto finito de estados internos y una serie de reglas que determinan qué debe hacer ante cada combinación de estado y símbolo.
+
+Eso es todo. No hay inteligencia artificial. No hay redes neuronales. No hay imágenes. No hay una comprensión del lenguaje. Solamente símbolos, estados, memoria y reglas de transición. Sin embargo, con esos elementos Turing consiguió formular uno de los modelos fundamentales de la computación. Detengámonos en cada uno de esos conceptos. La cinta representa un espacio de almacenamiento. Allí puede existir información de entrada, información intermedia y resultados.
+
+El cabezal representa el mecanismo que accede a esa información. Los estados internos representan las diferentes situaciones en las que puede encontrarse la máquina durante la ejecución. Las reglas de transición establecen qué operación debe realizarse a continuación. Cuando la máquina lee un símbolo, su comportamiento no depende de una interpretación humana. Depende de la combinación entre ese símbolo y su estado actual. Esta combinación determina la siguiente operación.
+
+Por ejemplo, si la máquina se encuentra en el estado A y lee un cero, puede tener una regla que le indique escribir un uno, desplazarse hacia la derecha y pasar al estado B. Después repite el procedimiento. Una operación tras otra. Un estado tras otro. Una transformación tras otra. La complejidad emerge de la composición de operaciones elementales. Y esta idea sigue siendo fundamental en el desarrollo de software contemporáneo.
+
+Tu primera ejecución a mano
+
+Vamos a sumar uno al número once. Podríamos hacerlo con once rayitas y agregar una al final. Vamos a elegir otra representación porque nos permite ver para qué sirve cambiar de estado. En nuestro sistema decimal, el número once tiene un uno en el lugar de las decenas y otro en el de las unidades. En el sistema binario las posiciones, leídas desde la derecha, valen uno, dos, cuatro, ocho, dieciséis y así sucesivamente. Cada posición duplica el valor de la anterior. Un uno indica que usamos ese valor. Un cero indica que lo salteamos.
+
+Para formar once necesitamos ocho, dos y uno. Dejamos afuera el cuatro. Desde la izquierda escribimos uno, cero, uno, uno. Vamos a pronunciar los cuatro símbolos por separado para que puedas seguirlos de oído. Imaginá que el cabezal está sobre el primer uno de la izquierda. La máquina comienza en un estado al que llamaremos avanzar. Mientras encuentre un cero o un uno, conserva lo que ve y da un paso hacia la derecha. Tiene que encontrar el final del número.
+
+Primer paso. Lee uno y avanza. Segundo paso. Lee cero y avanza. Tercer paso. Lee uno y avanza. Cuarto paso. Lee uno y avanza. En el quinto paso encuentra una celda en blanco. Deja el blanco como estaba, retrocede una posición y cambia al estado que llamaremos llevar.
+
+¿Te acordás de lo que ocurre cuando a diecinueve le sumás uno en decimal? Las unidades vuelven a cero y te llevás una decena. En binario ese desborde sucede apenas intentás agregarle uno a otro uno. La posición pasa a cero y llevás una unidad a la posición siguiente.
+
+Sexto paso. Estamos sobre el último uno. Escribimos cero y retrocedemos. Seguimos llevando una unidad. Séptimo paso. Hay otro uno. Escribimos cero y volvemos a retroceder. Octavo paso. Encontramos el cero que ocupaba el lugar del cuatro. Escribimos uno y terminamos. Leamos lo que quedó. Uno, uno, cero, cero. Ocho más cuatro son doce. Volvé mentalmente al segundo paso y al octavo. En ambos casos la máquina leyó un cero. La primera vez lo dejó intacto. La segunda vez lo reemplazó por un uno. ¿Dónde estaba la diferencia? En la información que conservaba el estado de control acerca de lo que estaba haciendo.
+
+El caso que obliga a completar la regla
+
+Ahora probá con siete. En binario se escribe uno, uno, uno. Al sumar una unidad, los tres unos se convierten en ceros. Seguimos llevando una unidad y el cabezal acaba de salir por la izquierda. ¿Qué encuentra ahí? Un blanco. Si solo hubiéramos escrito las reglas que usamos para el once, nuestra máquina quedaría sin una instrucción adecuada. Agreguemos la regla que faltaba. En el estado llevar, si aparece un blanco, escribimos uno y terminamos. El resultado es uno, cero, cero, cero. Ocho.
+
+El blanco y el cero cumplen funciones distintas. El cero ocupa una posición del número. El blanco marca, en esta convención, el exterior de la representación. Si los tratáramos como equivalentes durante el recorrido inicial, la máquina confundiría el cero intermedio de once con el final de la entrada. Para esta versión asumimos una cinta que puede extenderse hacia ambos lados, un número binario finito sin espacios internos y una posición inicial conocida. Acabamos de formular las condiciones de entrada. Si mañana querés aceptar números negativos, primero vas a tener que explicar cómo se representan.
+
+1.5. Estado, memoria e instrucciones
+
+Quiero detenerme especialmente en el concepto de estado porque va a acompañarte desde React hasta los agentes de inteligencia artificial. El estado es una representación de la situación actual de un sistema. Imaginemos un pedido dentro de una aplicación de delivery. Inicialmente, el pedido puede encontrarse pendiente. Después puede ser confirmado. Luego preparado, enviado y finalmente entregado. Cada uno de esos momentos representa un estado.
+
+Las operaciones permitidas pueden depender del estado actual. No tendría sentido marcar un pedido como entregado si todavía no existe un pedido registrado. Tampoco debería permitirse cualquier transición arbitraria sin considerar las reglas del negocio. Cuando desarrollás software, una parte importante de tu trabajo consiste en definir estados, transiciones y restricciones. React utiliza el concepto de estado para representar información que puede cambiar y afectar el comportamiento o la representación de una interfaz.
+
+Un agente de inteligencia artificial también puede tener un estado administrado por el software que lo ejecuta. Puede encontrarse analizando una solicitud, buscando información, esperando el resultado de una herramienta, solicitando autorización o elaborando una respuesta. No significa que React, un agente y una máquina de Turing sean exactamente lo mismo. Significa que comparten conceptos computacionales fundamentales. Ahora bien, estado y memoria no son necesariamente sinónimos.
+
+La memoria permite almacenar información. El estado representa una configuración particular del sistema en un momento determinado. Una aplicación puede almacenar miles de registros históricos en una base de datos, mientras que su estado actual representa solamente el usuario autenticado, la pantalla activa y las operaciones pendientes. Más adelante, cuando estudiemos la memoria de los agentes, esta distinción será esencial. Porque un modelo de lenguaje no posee necesariamente una memoria persistente de todas sus conversaciones. Esa persistencia puede depender de una arquitectura externa que almacena y recupera información.
+
+La capacidad de recordar puede ser una propiedad del sistema completo, no exclusivamente del modelo.
+
+Dos relojes en una misma pantalla
+
+A las diez, una persona abre el detalle de diciembre. La aplicación pide los datos y la red demora la respuesta. Un instante después la persona toca enero. El pedido de enero vuelve enseguida y React muestra enero. Finalmente llega la primera respuesta, la de diciembre. Si el componente conserva una sola variable llamada saldo y cada respuesta la reemplaza, podrías terminar viendo el encabezado de enero con el importe de diciembre. Los dos servicios devolvieron números correctos. La secuencia en que llegaron hizo visible una combinación falsa.
+
+¿Qué faltaba representar? La relación entre el resultado y la consulta que lo originó. Podrías guardar cada respuesta bajo una clave que incluya persona y período. Podrías asociar cada solicitud con una versión y aceptar en la vista solo aquella que todavía corresponda. Cancelar una consulta anterior también evita trabajo cuando la infraestructura lo permite.
+
+Ahora agregá un asistente que redacta «Tu saldo de enero es…» a partir de lo que encuentra en la pantalla. Si recibe esa mezcla, puede convertir una inconsistencia transitoria en una frase muy convincente. Entrenar otro modelo resolvería poco en este caso. La primera corrección corresponde al manejo del estado.
+
+Qué tendría que sobrevivir a un reinicio
+
+Imaginá que un proceso se interrumpe justo después de asociar una transferencia y antes de mostrar la confirmación. Cuando la persona vuelve a abrir la página, ¿qué debería seguir existiendo? La asignación confirmada tiene que poder recuperarse. El estado visual de un botón presionado ya perdió interés. El texto de una aclaración que la persona estaba redactando quizás merezca conservarse como borrador. Para cada dato aparecen tres preguntas prácticas. ¿Quién tiene autoridad para cambiarlo? ¿Durante cuánto tiempo importa? ¿Cómo sabemos que sigue vigente?
+
+La misma distinción ayuda a entender una conversación con IA. El texto que ves en la pantalla, el historial almacenado por la aplicación y el conjunto de mensajes que llegan al modelo en una llamada concreta pueden ser tres colecciones diferentes. Que puedas desplazarte hacia arriba y leer una frase antigua no demuestra que esa frase haya sido incluida en la última consulta.
+
+1.6. La máquina universal de Turing
+
+El mismo trabajo de Turing incluía otra idea decisiva. Imaginó una máquina universal capaz de simular el comportamiento de otras máquinas de Turing. Para hacerlo, la máquina universal debía recibir una descripción de la máquina que quería simular, junto con los datos sobre los cuales esa máquina debía operar. Esto introduce una idea revolucionaria: las instrucciones de un procedimiento también pueden representarse como información. Pensalo detenidamente.
+
+Una máquina especializada podría estar construida exclusivamente para realizar una tarea. Otra máquina podría estar construida para realizar una tarea diferente. Pero una máquina universal podría recibir distintas descripciones de procedimientos y comportarse de maneras diferentes sin necesidad de reconstruir físicamente toda la máquina. Esta idea anticipa conceptualmente la separación entre hardware y software. Tu computadora no necesita convertirse físicamente en otra máquina cada vez que abrís una aplicación.
+
+Puede ejecutar un navegador, un editor de código, un programa de diseño o un sistema de gestión porque recibe diferentes instrucciones. El hardware proporciona capacidades de procesamiento y almacenamiento. El software organiza esas capacidades mediante procedimientos. Y los programas, a su vez, pueden almacenarse, copiarse, transmitirse y modificarse como información. Esto resulta tan habitual para nosotros que cuesta percibir la magnitud de la transformación. La humanidad consiguió construir máquinas de propósito general cuyo comportamiento podía modificarse mediante representaciones simbólicas.
+
+El comportamiento dejó de estar determinado exclusivamente por la estructura física del dispositivo. Ahora podía definirse mediante software. Décadas después, la inteligencia artificial introduciría otra transformación: algunos comportamientos podrían adquirirse mediante procesos de aprendizaje, en lugar de especificarse completamente mediante reglas escritas a mano.
+
+Cuando un programa se convierte en la entrada de otro
+
+Tomemos un archivo de TypeScript que contiene una función para calcular un saldo. Lo abrís en el editor. El editor lo trata como texto, reconoce estructuras y les asigna colores. Un formateador lee el archivo y cambia espacios. Un verificador de tipos examina si estás intentando sumar una cantidad con algo que podría ser indefinido. Una herramienta de compilación transforma el código para que pueda ejecutarse en el entorno elegido.
+
+En cada paso el archivo fue el objeto de trabajo de otro programa. Cuando ejecutás la función resultante con los datos de diciembre, parte de ese contenido pasa a determinar qué operaciones se realizan. Esta doble vida del software explica por qué podemos construir herramientas que trabajan sobre otras herramientas. Imaginá ahora que le entregás el archivo a un asistente de programación y le pedís que agregue pagos parciales. Puede producir una modificación que parezca razonable. Todavía quedan preguntas que pertenecen a etapas distintas. ¿La modificación se aplicó al archivo correcto? ¿El proyecto acepta el nuevo código? ¿La función da el saldo esperado? ¿La interfaz explica qué ocurrió con el importe restante?
+
+Incluso una máquina universal necesita una descripción adecuada de la tarea y recursos para ejecutarla. Universal significa acá que puede simular a cualquier máquina de la clase considerada. Esa propiedad deja abierta la cuestión de si la simulación será rápida, económica o útil. Hay otra distinción histórica que conviene conservar. La máquina universal es un resultado sobre un modelo matemático. Construir una computadora electrónica de programa almacenado exigió resolver problemas físicos de memoria, control y comunicación. La relación conceptual es poderosa, pero una descripción matemática por sí sola deja muchas decisiones de ingeniería pendientes.
+
+1.7. Los límites de la computación
+
+Turing no solamente contribuyó a establecer qué podían hacer las máquinas. También contribuyó a demostrar que existen problemas que no pueden resolverse mediante un algoritmo general. Uno de los ejemplos más conocidos es el problema de la parada. Imaginemos que tenemos un programa cualquiera y una determinada entrada. Queremos construir otro programa capaz de analizar ambos y determinar siempre si el primero terminará su ejecución o continuará ejecutándose indefinidamente.
+
+Para determinados programas concretos podemos responder esa pregunta. Sin embargo, no existe un algoritmo general que pueda responder correctamente para todos los programas y todas las entradas posibles. Este resultado tiene consecuencias profundas. La computación posee límites matemáticos. No todos los problemas se resuelven simplemente aumentando la potencia de procesamiento. No todo se soluciona incorporando más memoria. No todo se resuelve construyendo un modelo más grande.
+
+Existen diferencias entre un problema difícil, un problema computacionalmente costoso y un problema que no admite una solución algorítmica general. Esto es importante para nuestra relación contemporánea con la inteligencia artificial. Los avances tecnológicos pueden ampliar enormemente las capacidades prácticas de los sistemas. Pero no debemos confundir esa ampliación con la desaparición automática de todos los límites computacionales. Un agente puede analizar código, ejecutar pruebas y detectar errores. Eso no significa que pueda garantizar universalmente que cualquier programa arbitrario es correcto.
+
+La ingeniería sigue necesitando métodos de validación, restricciones, pruebas y decisiones humanas.
+
+La trampa de un programa que se mira a sí mismo
+
+Vamos a reconstruir una demostración moderna del problema de la parada. La versión de Turing de 1936 usaba una formulación técnica diferente. Para este argumento alcanza con recordar que un programa se puede representar como información. Supongamos por un momento que alguien inventó un analizador perfecto. Le entregás el texto de un programa y una entrada. El analizador siempre termina y acierta. Contesta «termina» o «sigue para siempre». Podés imaginar que tarda muchísimo. Lo único que exigimos es que alguna vez dé una respuesta correcta.
+
+Con ese analizador vamos a construir un programa nuevo llamado Contrario. Contrario recibe el texto de un programa. Le pide al analizador que averigüe qué ocurriría si ese programa recibiera su propio texto como entrada. Cuando el analizador responde «termina», Contrario entra en un ciclo infinito. Cuando responde «sigue para siempre», Contrario se detiene de inmediato. Hasta acá, Contrario parece un programa bastante caprichoso. Ahora viene el giro. Entreguémosle a Contrario el texto de Contrario.
+
+Tomate un momento. El analizador tiene que predecir qué hará exactamente la ejecución que estamos observando. Si pronostica que termina, Contrario obedece su regla y sigue para siempre. El pronóstico queda refutado. Si pronostica que sigue para siempre, Contrario se detiene. El segundo pronóstico también queda refutado. ¿Y si el analizador se queda pensando? Entonces incumple la condición de responder siempre. La contradicción nació de suponer que podía existir un analizador con esas garantías para todos los programas y todas las entradas. La autorreferencia hizo posible poner a prueba esa suposición desde adentro.
+
+Cuatro motivos distintos para no saber una respuesta
+
+Primero, puede faltar información. Si dos transferencias del mismo importe carecen de referencia y tenés dos posibles titulares, tal vez necesites pedir un dato adicional. Segundo, puede faltar una definición. Si te preguntan cuál es la mejor interfaz sin decirte para quién o para qué tarea, necesitás acordar un criterio. Una pantalla pensada para cargar cien movimientos por hora puede ser incómoda para quien entra una vez al mes.
+
+Tercero, puede faltar tiempo de cómputo. Imaginá doce entregas, un punto de partida fijo y libertad de elegir el orden. Tenés doce opciones para la primera parada, once para la segunda, diez para la tercera y así hasta llegar a una. Multiplicadas dan 479.001.600 órdenes posibles. Si evaluaras mil por segundo, revisar todos llevaría más de cinco días. Esto describe el costo de enumerarlos de esa manera. Un algoritmo mejor podría evitar examinar muchas alternativas.
+
+Cuarto, puede existir una imposibilidad matemática para el problema general que formulaste. Acabamos de ver una. Reducir el conjunto de programas aceptados, permitir que el analizador responda «desconocido» o pedir garantías sobre una propiedad más acotada cambia el problema y puede volverlo abordable.
+
+Pausa de la segunda sesión. Un agente lleva diez minutos trabajando y todavía no terminó. ¿Demostramos que entró en un ciclo infinito? Solo sabemos cuánto tiempo pasó. Podemos fijar un presupuesto, interrumpir la tarea y guardar el progreso. Esa decisión operativa es compatible con ignorar cuánto habría tardado si lo dejábamos continuar.

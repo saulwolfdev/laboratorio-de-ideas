@@ -1,0 +1,99 @@
+Sesión 3. Representación del lenguaje y significado.
+
+1.8. De los símbolos físicos a la información digital
+
+Para comprender cómo evolucionamos desde una máquina abstracta hasta un modelo de lenguaje, necesitamos introducir el concepto de representación digital. Las computadoras digitales representan información mediante estados discretos. Un bit es una unidad de información que puede adoptar dos valores, convencionalmente representados como cero y uno. Pero esos ceros y unos no tienen un significado intrínseco. Su significado depende del sistema de representación utilizado. Una secuencia de bits puede representar un número, un carácter, una instrucción, una parte de una imagen o una muestra de audio.
+
+El significado depende de las reglas que utilizamos para interpretar esa secuencia. Esto nos lleva al concepto de encoding, o codificación. Codificar significa transformar información desde una representación hacia otra mediante un conjunto de reglas. Por ejemplo, Unicode establece una manera de identificar caracteres mediante valores numéricos. UTF-8 define cómo representar esos valores mediante secuencias de bytes. Cuando escribís una palabra en un editor de código, la computadora no almacena esa palabra como una entidad lingüística abstracta.
+
+Almacena una representación codificada. El software puede recuperar esa representación y mostrar los caracteres correspondientes. El mismo principio general se aplica a las imágenes. Una imagen digital puede representarse mediante una matriz de píxeles. Cada píxel puede contener valores numéricos correspondientes a diferentes canales de color. Vos, como diseñador gráfico, observás una fotografía y reconocés composición, iluminación, contraste, figuras y relaciones espaciales. La computadora recibe una representación numérica.
+
+Durante mucho tiempo, uno de los grandes problemas de la inteligencia artificial fue precisamente cómo conseguir que una máquina pudiera identificar patrones relevantes dentro de esas representaciones.
+
+¿Cómo pasar de los valores de los píxeles al reconocimiento de un rostro?
+
+¿Cómo pasar de una secuencia de caracteres a la identificación de una intención?
+
+¿Cómo pasar de una señal sonora al reconocimiento de una palabra?
+
+Estas preguntas conectan la computación clásica con el aprendizaje automático. Y también nos permiten empezar a comprender por qué los modelos contemporáneos necesitan transformar el lenguaje en representaciones numéricas.
+
+Una letra que se puede guardar de dos maneras
+
+Escribí mentalmente la palabra «pagué». La última letra puede representarse con un único punto de código de Unicode para la e con acento agudo. También puede representarse con una e común seguida de un signo combinante que indica el acento. Una tipografía y un motor de composición adecuados pueden mostrar las dos versiones de manera prácticamente idéntica. Contemos. En su forma precompuesta, «pagué» tiene cinco puntos de código. Las primeras cuatro letras ocupan un byte cada una en UTF-8. La é ocupa dos. El total es seis bytes. En la versión descompuesta hay seis puntos de código. Las primeras cinco letras ocupan cinco bytes y el acento combinante ocupa dos más. El total es siete.
+
+Desde la lectura humana seguimos percibiendo cinco unidades gráficas. En este ejemplo las llamamos grupos de grafemas. Ya tenemos tres respuestas razonables a la pregunta «¿cuánto mide esta palabra?», según contemos unidades percibidas, puntos de código o bytes. Si una búsqueda literal falla con un nombre que se ve idéntico al registrado, una posibilidad es que las secuencias subyacentes sean distintas. La normalización de Unicode permite llevar formas equivalentes a una representación común. Eliminar todos los acentos es otra operación y tiene otras consecuencias. Basta comparar «pago» con «pagó».
+
+El mismo texto entra en un modelo de lenguaje
+
+Un tokenizador prepara el texto según las reglas de un modelo. Puede dividirlo en unidades que coinciden con palabras, partes de palabras, signos o secuencias que incluyen espacios. A esas unidades las llamamos tokens. El vocabulario les asigna identificadores numéricos. No podemos deducir cuántos tokens ocupará «pagué» con solo contar sus cinco letras. Necesitamos conocer el tokenizador y la cadena exacta. Incluso agregar un espacio al comienzo puede modificar la segmentación. Por eso, cuando presupuestes una consulta, te va a interesar medir el texto completo con el mecanismo correspondiente al modelo elegido.
+
+Un identificador funciona como el número de una entrada en un catálogo. Si dos entradas tienen números consecutivos, eso por sí mismo dice muy poco sobre su significado. Para empezar a trabajar con relaciones aprendidas, el modelo puede utilizar ese identificador para seleccionar una fila de una tabla de vectores. Vamos a entrar ahora en esa diferencia.
+
+1.9. La diferencia entre codificar y representar significado
+
+Este punto merece una atención especial porque suele generar confusión cuando empezamos a estudiar tokens y embeddings. Imaginemos dos palabras: automóvil y vehículo. Desde el punto de vista lingüístico, existe una relación entre ellas. Sin embargo, un sistema convencional de codificación de caracteres no tiene por qué representar esa relación. Unicode identifica caracteres. UTF-8 representa esos caracteres mediante bytes. Ninguno de esos sistemas necesita determinar si dos palabras poseen significados similares.
+
+La codificación resuelve un problema de representación y almacenamiento. No necesariamente resuelve un problema semántico. La semántica estudia el significado y las relaciones de significado. Para construir sistemas capaces de operar sobre relaciones semánticas, necesitamos mecanismos adicionales. Durante décadas, los investigadores intentaron representar esas relaciones mediante diccionarios, reglas, taxonomías y estructuras simbólicas. Posteriormente aparecieron técnicas estadísticas y representaciones aprendidas. Los embeddings pertenecen a esa evolución.
+
+Un embedding permite representar una entidad mediante un conjunto de valores numéricos organizados en un espacio vectorial. Dependiendo de cómo haya sido entrenado el modelo que genera esos embeddings, determinadas relaciones semánticas pueden quedar reflejadas en la proximidad o similitud entre vectores. No estamos todavía estudiando cómo se construyen esos vectores. Lo haremos en un capítulo completo. Lo que quiero que comprendas ahora es que existe una diferencia fundamental entre representar caracteres y construir representaciones que permitan establecer relaciones de significado.
+
+Esa diferencia será central cuando estudiemos la búsqueda semántica, los modelos de lenguaje y los sistemas RAG.
+
+Un buscador que encuentra algo muy parecido y se equivoca
+
+Imaginá tres mensajes de soporte. El primero dice «Ya pagué y todavía aparece pendiente». El segundo dice «Hice la transferencia pero me sigue figurando la deuda». El tercero dice «Todavía no pagué, ¿me pasás los datos para transferir?». Una búsqueda por coincidencias puede encontrar rápidamente la palabra «pagué» en el primero y el tercero. El segundo expresa una inquietud muy parecida al primero con otras palabras. Ahí aparece el atractivo de una búsqueda que compare representaciones aprendidas. Pero el tercero también habla de pagos y transferencias. Puede quedar cerca de los otros dos a pesar de expresar una situación operativa diferente.
+
+Para entender qué es un vector, imaginá primero un catálogo de afiches en el que anotás dos valores por pieza. El primero mide la proporción de superficie cubierta por texto. El segundo, la proporción ocupada por fotografías. Un afiche podría quedar representado por un par de números, por ejemplo 0,2 y 0,7. Dos piezas con valores cercanos pueden tener una distribución de superficies similar aunque una anuncie un recital y la otra una campaña institucional.
+
+En este ejemplo elegimos nosotros los ejes. En una representación aprendida, el entrenamiento ajusta cómo se construyen las coordenadas. Pueden intervenir centenares de dimensiones y a menudo resulta difícil ponerle un nombre comprensible a cada una. La utilidad depende de qué relaciones aprendió a conservar el sistema. Además, el vector asociado inicialmente a un token y el vector que representa una frase completa para buscar documentos cumplen trabajos diferentes. Entre ambos puede haber muchas transformaciones. Cuando estudiemos atención, vamos a ver cómo la representación de una palabra puede incorporar información de las palabras que la rodean.
+
+Una prueba que podés hacer antes de elegir tecnología
+
+Escribí diez maneras de decir que un pago ya se realizó. Después armá diez preguntas que incluyan las mismas palabras pero expresen otra necesidad. «Quiero pagar», «quiero saber si pagué» y «quiero anular el pago» sirven como comienzo. Para cada consulta elegí qué documento debería aparecer primero y qué resultado sería especialmente confuso. Esa pequeña colección te va a permitir comparar una búsqueda literal, una semántica y una combinación de ambas. También te va a mostrar cuándo conviene mantener un criterio exacto. Si alguien proporciona el identificador de un movimiento, el registro cuyo número se parece mucho al solicitado podría pertenecerle a otra persona.
+
+1.10. Alan Turing y la pregunta sobre la inteligencia
+
+En 1950, Turing publicó otro trabajo fundamental: Computing Machinery and Intelligence. En él planteó una pregunta que marcaría profundamente la historia de la inteligencia artificial.
+
+¿Pueden pensar las máquinas?
+
+El problema es que la palabra pensar resulta difícil de definir de manera universal.
+
+¿Qué significa pensar? ¿Resolver problemas? ¿Comprender el lenguaje? ¿Tener conciencia? ¿Aprender? ¿Adaptarse? ¿Construir explicaciones?
+
+Turing propuso reformular la discusión mediante un experimento basado en la comunicación, conocido posteriormente como test de Turing. En una de sus formulaciones, un evaluador mantiene intercambios escritos con interlocutores sin observarlos directamente e intenta distinguir a una persona de una máquina. Lo relevante es que el comportamiento comunicativo de la máquina se convierte en objeto de evaluación. No estamos observando directamente una supuesta conciencia interna.
+
+Estamos observando lo que el sistema es capaz de hacer. Esta distinción continúa siendo importante cuando conversamos con modelos de lenguaje actuales. Un sistema puede producir una explicación convincente, mantener una conversación, generar código o responder una pregunta filosófica. Pero esas capacidades, por sí solas, no demuestran que experimente conciencia, emociones o comprensión de la misma manera que una persona. La calidad de una respuesta y la naturaleza del mecanismo que la produce son cuestiones relacionadas, pero diferentes.
+
+Turing abrió una discusión que todavía no está completamente cerrada.
+
+Dos asistentes frente al mismo evaluador
+
+Imaginá que el primer asistente le responde a Elena con una frase muy natural. «Quedate tranquila, ya encontré tu transferencia y en unos minutos se actualiza». El segundo responde de forma más seca. «La cuota aparece pendiente. El servicio de movimientos está temporalmente fuera de línea. Podés volver a consultar sin cargar otro comprobante». Si el evaluador debe elegir cuál de los dos suena más humano, podría preferir el primero. Si sabe que el servicio efectivamente está caído y su tarea es verificar la fidelidad a los datos disponibles, probablemente elija el segundo.
+
+Lo interesante es que ambos evaluadores podrían haber hecho bien su trabajo. Recibieron preguntas distintas. El problema aparecería si usáramos la respuesta del primero para sacar conclusiones sobre la tarea del segundo. El artículo de Turing de 1950 comienza con un juego de imitación entre personas e introduce una variante en la que participa una máquina. La versión popular que acabamos de describir simplifica ese recorrido. Y hacia el final del artículo aparece otra idea que anticipa nuestra siguiente pregunta. Turing contempla la posibilidad de construir una máquina con capacidades iniciales más sencillas y someterla a un proceso educativo.
+
+Pensá en la diferencia entre describir cada movimiento de un bailarín experto y diseñar una secuencia de prácticas para que un principiante aprenda. En el primer caso tu problema consiste en especificar la ejecución. En el segundo necesitás elegir ejercicios, decidir cómo observar los errores y encontrar una forma de introducir correcciones. Queda abierta una pregunta crucial. ¿Cómo sabrás si aprendió a bailar o si memorizó una sola coreografía?
+
+1.11. El nacimiento de la inteligencia artificial como disciplina
+
+En 1956 se celebró el encuentro de Dartmouth, considerado habitualmente uno de los acontecimientos fundacionales de la inteligencia artificial como disciplina académica. John McCarthy, Marvin Minsky, Nathaniel Rochester y Claude Shannon estuvieron entre los organizadores de la iniciativa. La hipótesis que impulsaba aquella investigación era extraordinariamente ambiciosa: que determinados aspectos del aprendizaje y de la inteligencia podían describirse con suficiente precisión como para ser simulados mediante máquinas.
+
+A partir de ese momento comenzaron a consolidarse diferentes líneas de investigación. Algunos investigadores intentaban reproducir el razonamiento mediante símbolos y reglas lógicas. Otros estudiaban modelos inspirados en el funcionamiento de las neuronas. Otros desarrollaban métodos de búsqueda, resolución de problemas, planificación y reconocimiento de patrones. No existía una única inteligencia artificial. Existían diferentes intentos de mecanizar capacidades asociadas con la inteligencia. Y esta diversidad continúa existiendo.
+
+Un sistema experto, un modelo de clasificación de imágenes, un algoritmo de recomendación, un modelo de lenguaje y un agente autónomo no son necesariamente manifestaciones de una misma arquitectura. Son sistemas que pueden utilizar técnicas diferentes para resolver problemas diferentes. Por eso es incorrecto reducir toda la inteligencia artificial a ChatGPT o a los grandes modelos de lenguaje. Los LLM representan una etapa importante de una historia mucho más extensa.
+
+Cuatro equipos intentan resolver un mismo ensayo
+
+Imaginá que veinte personas deben pasar de una formación a otra durante ocho tiempos de música. Quienes están en las puntas necesitan cruzarse, nadie debería chocar y la figura final tiene que verse simétrica desde el frente. Entregamos el problema a cuatro equipos. El primero escribe restricciones. Dos personas no pueden ocupar el mismo lugar al mismo tiempo. La distancia que cada una puede recorrer en un tiempo tiene un límite. Algunas posiciones finales están reservadas. El equipo consigue una manera de comprobar si una propuesta respeta las reglas.
+
+El segundo genera movimientos posibles a partir de la posición actual. Descarta las secuencias que infringen restricciones y explora primero las que parecen acercarse al objetivo. Está haciendo búsqueda y planificación. Una estimación que orienta la exploración recibe el nombre de heurística. Puede ahorrar mucho trabajo. Según cómo se use, también puede hacer que pasemos por alto una solución mejor. El tercero observa grabaciones de ensayos anteriores e intenta anticipar en qué cruces suelen producirse demoras. Necesita ejemplos y una definición observable de demora. Descubre que el espacio entre dos filas ayuda a predecir el problema. Todavía habría que investigar si modificar ese espacio mejora el resultado.
+
+El cuarto construye una herramienta para que el guía pueda mover posiciones, reproducir la transición y escuchar una explicación de los cruces conflictivos. Puede combinar el verificador del primer equipo, la búsqueda del segundo y las estimaciones del tercero.
+
+Esa es una manera de ordenar el vocabulario. La inteligencia artificial abarca distintas estrategias. El aprendizaje automático reúne métodos que ajustan su comportamiento mediante datos o experiencia. El aprendizaje profundo trabaja con redes de múltiples capas de transformación. Un gran modelo de lenguaje, o LLM por sus iniciales en inglés, es un tipo de modelo de gran escala especializado en lenguaje. Cuando decimos generativo destacamos su capacidad para producir contenido. Cuando decimos agente estamos describiendo cómo un sistema observa, elige y realiza acciones en un entorno.
+
+Esos nombres responden preguntas distintas. Un planificador puede trabajar sin un modelo de lenguaje. Un modelo de lenguaje puede generar una explicación sin tomar ninguna acción externa. Una aplicación puede combinarlos.
+
+Pausa de la tercera sesión. Si el guía pregunta «¿podemos cruzarnos en ocho tiempos?», ¿qué le mostrarías para que pudiera comprobar la respuesta? Una posibilidad es reproducir la secuencia, señalar el instante más ajustado y permitirle modificar la velocidad máxima supuesta. El diseño acaba de convertir un resultado en algo que se puede discutir.

@@ -1,0 +1,119 @@
+Sesión 4. Cómo aprende un modelo.
+
+1.12. De programar reglas a aprender patrones
+
+Durante buena parte de la historia de la informática, el enfoque dominante consistió en definir explícitamente el comportamiento de un programa. El programador analizaba un problema, identificaba sus reglas y las convertía en instrucciones. Este enfoque continúa siendo indispensable. Si construís un sistema de tesorería, necesitás reglas precisas para calcular pagos, validar operaciones y controlar permisos. No querés que un modelo de lenguaje invente el importe de una deuda.
+
+Sin embargo, existen problemas cuyas reglas son extremadamente difíciles de describir manualmente. Imaginemos que queremos construir un sistema capaz de reconocer gatos en fotografías. Podríamos intentar escribir reglas sobre la forma de las orejas, el tamaño de los ojos, la presencia de bigotes y la estructura corporal. Pero rápidamente encontraríamos excepciones. Hay gatos de diferentes tamaños, colores y razas. Pueden estar parcialmente ocultos, fotografiados desde diferentes ángulos o iluminados de maneras distintas.
+
+Escribir manualmente todas las reglas necesarias sería extraordinariamente complejo. El aprendizaje automático propone otro enfoque. En lugar de especificar completamente las reglas que determinan la respuesta, construimos un modelo cuyos parámetros pueden ajustarse utilizando datos y un objetivo de aprendizaje. Durante ese proceso, el modelo adquiere regularidades estadísticas que pueden permitirle realizar predicciones sobre ejemplos nuevos. Esta transformación es fundamental. En la programación tradicional, una parte importante del conocimiento sobre cómo resolver el problema se expresa mediante instrucciones escritas por programadores.
+
+En el aprendizaje automático, una parte del comportamiento se adquiere mediante el ajuste de parámetros. Eso no significa que desaparezca la programación. Necesitamos programar la arquitectura, los procedimientos de entrenamiento, el procesamiento de datos, la evaluación y la integración del modelo. Lo que cambia es la manera en que se obtiene una parte del comportamiento del sistema. Esta evolución terminará conduciéndonos a las redes neuronales profundas y posteriormente a los Transformers.
+
+Un modelo diminuto que podemos entrenar de oído
+
+Vamos a crear un ejemplo con números inventados. Queremos estimar cuántos minutos requiere revisar un lote de comprobantes. Para empezar suponemos que todos llevan el mismo tiempo y que preparar el lote no agrega demora. Es una simplificación deliberada. Tomamos un solo parámetro, los minutos por comprobante. Elegimos un valor inicial de dos. Para un lote de cuatro comprobantes el modelo predice ocho minutos. Observamos que la revisión llevó doce. Nos quedamos cortos por cuatro.
+
+¿Cómo le explicamos matemáticamente al modelo que preferimos otra predicción? Podríamos calcular la diferencia entre la estimación y el tiempo observado y elevarla al cuadrado. Ocho menos doce da menos cuatro. Menos cuatro multiplicado por sí mismo da dieciséis. Ese número es una medida del error que vamos a intentar reducir. La función que lo calcula recibe el nombre de función de pérdida.
+
+Probemos dos minutos y medio por comprobante. Para cuatro comprobantes predecimos diez minutos. La diferencia es menos dos y la pérdida es cuatro. Mejoramos. Con tres minutos por comprobante llegamos a doce y la pérdida baja a cero. Si termináramos acá, tendríamos una regla perfecta para el único lote que observamos. Llega un segundo lote de ocho comprobantes y tarda veinte minutos. Con nuestro parámetro de tres predecimos veinticuatro. La pérdida vuelve a ser dieciséis.
+
+Probemos ahora con 2,6 minutos por comprobante. En el primer lote estimamos 10,4 minutos. El error al cuadrado es 2,56. En el segundo estimamos 20,8 y el error al cuadrado es 0,64. El promedio de ambas pérdidas es 1,6. Con el parámetro anterior, tres minutos, el promedio era ocho. Aceptar cierto error en el primer lote permitió mejorar el ajuste conjunto.
+
+De probar valores a seguir una pendiente
+
+Imaginá un gráfico donde la posición horizontal es el valor que elegiste para el parámetro y la altura representa la pérdida promedio. En nuestro ejemplo la curva tiene forma de cuenco. A la izquierda de su fondo, aumentar el parámetro ayuda. A la derecha, conviene reducirlo. La derivada mide la pendiente local. Si es positiva, un pequeño paso hacia valores menores puede reducir la pérdida. Si es negativa, podemos probar hacia valores mayores. El tamaño de la actualización se controla con una cantidad llamada tasa de aprendizaje. Un paso excesivo puede hacernos cruzar el fondo y terminar cada vez más lejos. Un paso diminuto puede exigir demasiadas actualizaciones.
+
+Con muchos parámetros necesitamos saber cómo cambia la pérdida al variar cada uno. El conjunto de esas derivadas parciales forma el gradiente. El descenso por gradiente usa la dirección opuesta al gradiente para buscar valores que reduzcan la pérdida. En una red profunda, la retropropagación permite calcular esas derivadas a través de las capas. El algoritmo de optimización usa esa información para actualizar los parámetros.
+
+Lo que el ejemplo escondía
+
+¿Y si abrir la aplicación y preparar el lote llevara cuatro minutos, y revisar cada comprobante llevara otros dos? Para cuatro comprobantes eso daría doce. Para ocho daría veinte. Esa segunda explicación encaja perfectamente con los dos ejemplos.
+
+Ahora tenemos dos parámetros. Uno representa el tiempo fijo de preparación. El otro representa el costo por unidad. Cambiamos la familia de funciones que el entrenamiento puede considerar. En la primera familia, cualquier lote de cero comprobantes obligatoriamente daba cero minutos. En la segunda puede existir un tiempo de preparación independiente del tamaño.
+
+¿Cuál describe mejor el proceso real? Busquemos otro lote antes de decidir. Si revisamos diez comprobantes, el primer modelo predice veintiséis minutos y el segundo veinticuatro. Si los datos nuevos se parecen a una de esas predicciones, empezamos a reunir evidencia. Un solo lote adicional todavía puede estar afectado por una interrupción, la experiencia de la persona o la calidad de las fotos.
+
+Acabás de recorrer el ciclo básico de un proyecto de aprendizaje automático. Elegimos qué medir, propusimos una familia de funciones, ajustamos valores con ejemplos y diseñamos una observación futura que podría hacernos cambiar de opinión.
+
+1.13. Qué significa que una máquina adquiera conocimiento
+
+Cuando decimos que un modelo aprende, debemos tener cuidado con el significado de esa palabra. No estamos afirmando necesariamente que aprende de la misma manera que una persona. En muchos sistemas de aprendizaje automático, aprender significa modificar parámetros internos para mejorar el desempeño respecto de un objetivo determinado. Un parámetro es un valor numérico que influye sobre el comportamiento del modelo. Durante el entrenamiento, esos valores se ajustan mediante procedimientos matemáticos.
+
+En una red neuronal pueden existir millones o miles de millones de parámetros. La interacción entre esos parámetros permite transformar información de entrada y producir resultados. El conocimiento adquirido no suele almacenarse como una biblioteca de frases organizadas en carpetas. En un modelo neuronal, parte de ese conocimiento queda distribuido en las relaciones matemáticas entre sus parámetros. Esto explica por qué no debemos imaginar un LLM simplemente como una enorme base de datos de preguntas y respuestas.
+
+Un modelo de lenguaje aprende regularidades presentes en los datos de entrenamiento. Esas regularidades pueden permitirle generar textos nuevos, establecer relaciones, reproducir estructuras lingüísticas y resolver determinadas tareas. Pero también puede generar afirmaciones incorrectas. La capacidad de producir lenguaje plausible no garantiza automáticamente la verdad de cada afirmación. Precisamente por eso aparecen arquitecturas que incorporan fuentes externas de conocimiento, herramientas de verificación, recuperación de documentos y mecanismos de evaluación.
+
+RAG y MCP, aunque resuelven problemas diferentes, forman parte de esa evolución hacia sistemas que no dependen exclusivamente de las capacidades internas de un modelo.
+
+Entrenamiento, inferencia y memoria
+
+Mientras ajustábamos los minutos por comprobante estábamos entrenando. Cuando llegó un lote nuevo y usamos el valor aprendido para estimar su duración hicimos inferencia. Si guardamos el resultado de esa consulta en una base de datos, agregamos un registro. El parámetro sigue valiendo lo mismo hasta que algún mecanismo lo actualice. Traslademos la distinción a un modelo de lenguaje. Durante una etapa habitual de preentrenamiento, un modelo autorregresivo recibe una secuencia previa e intenta anticipar el token siguiente. El propio texto proporciona el objetivo. Por eso se habla de aprendizaje autosupervisado. Podemos ocultar al modelo lo que sigue y después comparar su predicción con el token que realmente estaba en el texto.
+
+Imaginá que el contexto termina en «La persona adjuntó el comprobante de». Entre las continuaciones plausibles podrían estar «pago» y «transferencia». El modelo produce valores para los tokens del vocabulario. Una operación matemática llamada softmax permite convertir esos valores en una distribución de probabilidades. Durante el entrenamiento, asignar poca probabilidad al token que efectivamente seguía produce una penalización mayor bajo una pérdida habitual llamada entropía cruzada.
+
+Durante la generación, el sistema selecciona un token de acuerdo con una estrategia de decodificación, lo agrega a la secuencia y vuelve a calcular la continuación. Repetir ese proceso permite construir una respuesta larga. La probabilidad que tenga una continuación lingüística y la probabilidad de que una transferencia haya llegado al banco son cantidades diferentes. Para estimar la segunda necesitamos evidencia sobre el movimiento.
+
+Cómo un modelo puede sacar un diez copiándose
+
+Queremos clasificar mensajes de personas que dicen haber pagado y todavía ven deuda. Reunimos conversaciones históricas y marcamos cuáles corresponden a esa categoría. En aprendizaje supervisado, esa respuesta esperada recibe el nombre de etiqueta. Por comodidad exportamos cada conversación con el mensaje original y la respuesta del operador. En muchos casos, cuando el reclamo es válido, el operador escribe «asignación corregida». El modelo aprende a reconocer esas dos palabras. Obtiene resultados excelentes en las conversaciones históricas. El día del lanzamiento recibe por primera vez mensajes recién llegados, todavía sin respuesta del operador. Su desempeño se desploma.
+
+A este problema lo llamamos fuga de información. El entrenamiento o la evaluación tuvieron acceso a una pista que en el momento real de predecir todavía no existía. Para corregirlo tenemos que reconstruir qué podía observar el sistema en ese instante. Otro problema aparece si repartimos partes de una conversación entre entrenamiento y prueba. El modelo podría reconocer un caso casi repetido. Conviene separar conversaciones completas y, según lo que queramos medir, reservar usuarios o períodos enteros. Usamos entrenamiento para ajustar parámetros, validación para elegir alternativas y una prueba reservada para estimar el desempeño una vez tomadas esas decisiones.
+
+El sistema que acertaba el 95 por ciento y no ayudaba a nadie
+
+Supongamos que entran mil mensajes. Cincuenta son reclamos de pagos realizados que aún figuran pendientes. Los otros 950 tratan sobre horarios, indumentaria y temas diversos. Un clasificador que siempre responda «otro tema» acierta 950 veces. Su exactitud global alcanza el 95 por ciento. Se le escapan todos los reclamos que queríamos encontrar. Ahora probamos otro clasificador. Marca ochenta mensajes para revisar. Cuarenta son reclamos reales y cuarenta son falsas alarmas. De los cincuenta reclamos reales quedan diez sin detectar.
+
+Preguntémonos primero cuánto trabajo útil produce la bandeja de revisión. De ochenta mensajes señalados, cuarenta corresponden al problema. La precisión positiva es del 50 por ciento. Ahora preguntemos cuántos de los reclamos existentes logramos rescatar. Encontramos cuarenta de cincuenta. La sensibilidad, también llamada recall, es del 80 por ciento. Hagamos una cuenta más. El segundo clasificador comete cuarenta errores por falsas alarmas y diez por omisiones. Cincuenta errores en mil mensajes. Su exactitud global también es del 95 por ciento. Dos productos con el mismo número en la portada del informe generan experiencias radicalmente diferentes.
+
+¿Lo pondrías en producción? Si solo ordena una bandeja y el equipo puede revisar ochenta casos, quizá valga la pena probarlo. Si además envía una confirmación de pago a cada mensaje detectado, las consecuencias serían muy distintas. Aun entre los cuarenta reclamos reales, detectar lo que una persona afirma deja pendiente verificar si el movimiento existe.
+
+Pausa. Preguntate qué etiqueta aprendió a predecir el modelo. «Alguien reclama por un pago» y «el pago está acreditado» podrían aparecer juntas muchas veces. En nuestro experimento solo entrenamos y evaluamos la primera.
+
+1.14. La continuidad entre Turing y la inteligencia artificial contemporánea
+
+Cuando hoy abrís Codex, Claude Code o Antigravity y le pedís a un agente que construya una aplicación en React, estás utilizando el resultado de muchas décadas de evolución científica y tecnológica. Debajo de esa experiencia existen sistemas operativos, procesadores, memoria, redes de comunicación, protocolos, lenguajes de programación, compiladores, intérpretes y estructuras de datos. Existen modelos neuronales entrenados mediante procedimientos matemáticos. Existen mecanismos de representación del lenguaje.
+
+Existen sistemas capaces de ejecutar herramientas y recuperar información. Y existen aplicaciones que coordinan todas esas capacidades. La inteligencia artificial contemporánea no aparece como una tecnología aislada. Es una construcción que se apoya sobre la historia de la computación. Cuando un agente modifica un componente de React, no está sustituyendo los fundamentos computacionales. Está utilizándolos. Cuando consulta una base de datos, utiliza sistemas de almacenamiento y recuperación.
+
+Cuando se conecta mediante MCP, utiliza un protocolo de comunicación. Cuando genera código, produce una representación simbólica que posteriormente puede ser interpretada, compilada o ejecutada. Cuando utiliza una herramienta, existe software encargado de validar la solicitud, realizar la operación y devolver el resultado. La aparente simplicidad de una conversación esconde una arquitectura extraordinariamente compleja. Y tu objetivo como Product Engineer especializado en inteligencia artificial será comprender esa arquitectura.
+
+No solamente aprender a conversar con ella.
+
+El recorrido completo de «Pero si ya pagué»
+
+Retomemos el caso inicial con una arquitectura posible para practicar. Todos los registros son ficticios. Elena abre el detalle de diciembre. La interfaz indica una obligación de 35.000 pesos y ninguna asignación visible. En ese contexto escribe el mensaje. El primer trabajo del frontend es conservar la referencia de lo que Elena estaba mirando. Si el mensaje sale desde una pantalla específica, tenemos una pista valiosa sobre el período. Si sale desde un chat general y hay varias obligaciones abiertas, quizá necesitemos preguntarle a cuál se refiere. Una buena entrada a la conversación puede evitar una pregunta incómoda.
+
+La solicitud llega al servidor. Podemos tener una capa adaptada a las necesidades de la interfaz, conocida como Backend for Frontend o BFF. Esa capa obtiene la identidad de la sesión y comprueba qué información puede consultar la persona. Puede reunir resultados de distintos servicios para devolver una respuesta que la pantalla pueda representar sin reinventar las reglas de tesorería. En este punto podemos pedirle a un modelo que proponga una interpretación estructurada. La intención probable es revisar un pago informado. El período viene del detalle abierto. El mensaje carece de un identificador de movimiento. El servidor valida esos campos. Aunque la estructura sea impecable, necesitamos comprobar aparte qué hechos están respaldados.
+
+Qué se consulta y por qué
+
+Hay dos preguntas escondidas en el reclamo. Una es «¿qué hacen ustedes cuando una transferencia queda sin identificar?». La otra es «¿qué pasó con mi transferencia?». Para la primera podríamos recuperar la política vigente y darle al modelo el fragmento aplicable antes de redactar. A esa combinación de recuperación y generación se la conoce como RAG. Para la segunda necesitamos registros actualizados. Una función del servicio podría consultar las obligaciones y asignaciones disponibles para la sesión. Si el modelo propone llamar a esa función con determinados argumentos, estamos ante un ejemplo de llamada a herramientas. El programa que recibe la propuesta controla si la operación está habilitada y ejecuta la consulta cuando corresponde.
+
+Una API es la interfaz definida para que un programa utilice capacidades de otro. MCP, sigla de Model Context Protocol, ofrece una forma estandarizada de exponer herramientas y otros recursos a aplicaciones compatibles. Podríamos conectar directamente el servicio de tesorería desde el backend de nuestro prototipo. Si más adelante varios asistentes necesitan descubrir y utilizar las mismas herramientas, podemos evaluar qué aporta ofrecerlas mediante MCP.
+
+¿Dónde aparecería un agente? Imaginá que el programa permite al modelo elegir el próximo paso según lo que encontró. Primero consulta la obligación. Al detectar una asignación parcial, revisa el detalle permitido. Si quedan varios movimientos posibles, decide pedir una referencia. El software controla qué herramientas están disponibles, cuántos pasos se permiten y cuándo debe cerrar o derivar el caso. Si la secuencia siempre es idéntica, podemos escribirla directamente como un flujo de trabajo.
+
+Tres desenlaces y tres interfaces
+
+En el primero, el servicio confirma una asignación completa y la vista estaba desactualizada. Volvemos a consultar el detalle, reemplazamos la versión anterior y mostramos «Tu cuota de diciembre está cubierta. Actualizamos el saldo». Debajo dejamos disponible el movimiento asociado. La persona puede verificar el resultado aunque cierre el chat. En el segundo, la consulta funciona y encuentra 20.000 pesos asignados a una cuota de 35.000. La interfaz puede decir «Hay 20.000 pesos aplicados a diciembre. Quedan 15.000 por cubrir según los registros actuales. Si transferiste el resto, podés pedir una revisión». El servicio calcula la diferencia. La pantalla presenta importe, período y una acción concreta.
+
+En el tercero, el servicio de movimientos falla. La pantalla todavía conserva la última consulta exitosa. Conocemos la hora de esa consulta y podemos comunicarla. «No pudimos verificar tu pago ahora. El último saldo disponible es de las 10.15. Volvé a consultar en unos minutos». Si el producto permite dejar un reclamo, ofrecemos esa opción y confirmamos su creación únicamente cuando el servidor devuelve una referencia.
+
+Fijate en el costo de una mala abstracción de interfaz. Si los casos de saldo cero, lista vacía y error de conexión terminan representados por una misma lista vacía, un componente perfectamente alineado y accesible podría comunicar una falsedad. La calidad del diseño depende también de conservar las diferencias que importan.
+
+Qué pasó finalmente con Elena
+
+En nuestra historia elegimos una cuarta variante. El movimiento de 50.000 pesos del comienzo había ingresado. Quince mil se aplicaron a noviembre. Los otros 35.000 quedaron disponibles porque faltaba confirmar a qué concepto correspondían. Elena había enviado el dinero suficiente y el sistema mostraba correctamente que diciembre todavía estaba abierto. Elena aporta una referencia. Una persona autorizada verifica la identidad del movimiento, revisa la distribución y confirma la asignación pendiente. El servidor comprueba que el importe sigue disponible y registra el cambio. La interfaz vuelve a leer el saldo. Recién entonces puede decirle que diciembre está cubierto.
+
+¿En qué instante se resolvió el problema? Hubo al menos tres momentos significativos. El dinero llegó. La organización identificó cómo distribuirlo. La aplicación pudo mostrar el resultado. La frase «ya pagué» describía el primero. El saldo correspondía al segundo. La conversación hizo visible la distancia entre ambos.
+
+Laboratorio de Ideas. Una práctica en tres rondas
+
+En la primera ronda, prepará cinco historias con datos ficticios. Una cuota cubierta, una parcial, un movimiento sin asignar, una consulta fallida y una acreditación que llegó después de abrir la pantalla. Escribí para cada una qué conoce el sistema, qué ignora y qué acción tiene disponible la persona. Si dos historias requieren acciones distintas y tu componente se ve exactamente igual, revisá qué información perdiste.
+
+En la segunda ronda, construí una vista en React con datos simulados. Hacé que diciembre tarde dos segundos en responder y enero apenas una fracción de segundo. Abrí diciembre y enseguida pasá a enero. La prueba se considera superada cuando el resultado tardío de diciembre jamás se presenta como resultado de enero. Repetí el ejercicio simulando una caída del servicio y verificá que el saldo conserve su contexto temporal.
+
+En la tercera ronda, incorporá texto libre. Prepará variantes como «ya lo mandé», «me sigue saliendo diciembre», «no pagué todavía» y «pagué noviembre, diciembre no». Antes de integrar un modelo, anotá la interpretación esperada y cuándo corresponde pedir una aclaración. Después compará el resultado de un formulario con opciones, una búsqueda por palabras y un clasificador. Registrá especialmente las negaciones y los cambios de período.
+
+Para contar este proyecto en tu portfolio, elegí un error que hayas encontrado. Mostrá la secuencia que lo produce, explicá qué decisión de representación lo hizo posible y presentá una prueba que compruebe la corrección. Esa historia permite ver al mismo tiempo cómo pensás una interacción y cómo verificás el comportamiento del software.

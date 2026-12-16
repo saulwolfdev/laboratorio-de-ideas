@@ -1,0 +1,131 @@
+Sesión 1. El pago que desapareció y los algoritmos.
+
+Norte Tecnológico · Inteligencia artificial para ingeniería de producto
+
+De Alan Turing a las arquitecturas agénticas · Volumen 1
+
+Capítulo I. ¿Qué puede hacer una máquina con un símbolo?
+
+Prólogo. El día que desapareció un pago
+
+Una persona abre una aplicación y lee que todavía debe la cuota de diciembre. Busca el comprobante de la transferencia. Lo tiene. Abre el chat y escribe cuatro palabras.
+
+«Pero si ya pagué».
+
+Ahora imaginá que sos vos quien construyó esa aplicación. Tenés la pantalla de React, el servicio que calcula los saldos y la posibilidad de conectar un modelo de lenguaje. Antes de tocar el código, hacé el intento de contestarle.
+
+¿Le dirías que se quede tranquila? ¿Le pedirías que vuelva a pagar? ¿Le mostrarías el mismo saldo que acaba de cuestionar? ¿Le preguntarías la fecha de la transferencia?
+
+Cada respuesta da por cierta una historia diferente. Podría haber una demora en la acreditación. Podría haberse aplicado el dinero a noviembre. Tal vez dos personas comparten apellido y alguien eligió la fila equivocada. Incluso es posible que el pago esté perfecto y que la pantalla siga mostrando datos viejos. Vamos a acompañar este caso ficticio a lo largo del capítulo. Hay una razón para elegir una situación tan cotidiana. Si entendemos qué ocurre entre esas cuatro palabras y una respuesta responsable, vamos a encontrar, en escala pequeña, buena parte de los problemas que dieron origen a la inteligencia artificial.
+
+Qué vamos a llamar inteligencia artificial
+
+Usaremos una definición de trabajo. La inteligencia artificial es el campo que investiga y construye sistemas capaces de realizar tareas que asociamos con capacidades como percibir, aprender, razonar, interpretar lenguaje, planificar y elegir acciones para alcanzar objetivos. La lista queda abierta porque las capacidades se pueden estudiar por separado y porque hay desacuerdos razonables sobre cómo reunirlas bajo una definición única. Pensemos en alguien que organiza un ensayo. Reconoce una voz en un audio con ruido. Interpreta que «me complicó el tren» probablemente significa que una persona va a llegar tarde. Reorganiza las posiciones de baile. Escucha una corrección y cambia la formación. Hay percepción, interpretación, planificación y aprendizaje. Cada tarea plantea una dificultad diferente para quien quiera construir un programa capaz de realizarla.
+
+Una forma de estudiar la inteligencia consiste en observar cómo resolvemos esos problemas las personas. Otra consiste en buscar cualquier procedimiento que consiga buenos resultados bajo condiciones precisas. Si te interesa la memoria humana, importa mucho que el mecanismo propuesto explique nuestros olvidos. Si te interesa encontrar una ruta corta entre direcciones, podés aceptar un mecanismo muy diferente del que usaría un conductor. Según la pregunta cambia lo que cuenta como una buena explicación.
+
+Hay una tercera posibilidad que interesa especialmente a quien diseña productos. Podés repartir el trabajo. Un programa encuentra tres rutas posibles, una persona conoce una restricción temporal del barrio y la interfaz le permite incorporarla. Para evaluar el resultado tenés que observar qué ocurre cuando trabajan juntos. A lo largo de este libro vamos a movernos entre tres escalas. La primera es la operación elemental, como cambiar una marca en una cinta. La segunda es el procedimiento completo, como encontrar una ruta o reconocer una frase. La tercera es el producto que pone ese procedimiento en manos de alguien. Cuando aparezca una palabra técnica, vamos a preguntarnos en cuál de esas escalas tiene sentido.
+
+Cómo recorrer el capítulo
+
+Podés escuchar el capítulo en seis sesiones. La primera va de la representación a la lógica, hasta el apartado 1.3. En la segunda vas a ejecutar una máquina imaginaria y explorar sus límites, del 1.4 al 1.7. En la tercera vas a seguir el viaje de una palabra desde los bytes hasta una conversación, del 1.8 al 1.11. La cuarta reúne el aprendizaje, la evaluación y la resolución del caso inicial, del 1.12 al 1.14. La quinta sigue el texto desde React hasta el modelo, del 1.15 al 1.17. La sexta recorre RAG, herramientas y automatización, del 1.18 al 1.20. Las pausas tienen respuesta en el propio texto. Al final vas a encontrar el índice de los doce capítulos y las lecturas para profundizar.
+
+1.1. ¿Puede mecanizarse el pensamiento humano?
+
+Antes de que existiera la inteligencia artificial, antes de que existieran las computadoras personales, antes de que existieran los lenguajes de programación y mucho antes de que alguien imaginara una conversación con una máquina, existía una pregunta profundamente filosófica.
+
+¿Puede el razonamiento humano convertirse en un procedimiento mecánico?
+
+Esta pregunta es mucho más antigua que la informática. Durante siglos, filósofos, matemáticos y científicos intentaron comprender si el pensamiento podía descomponerse en operaciones elementales. Si aquello que nosotros llamamos razonar podía representarse mediante símbolos, reglas y procedimientos. Cuando una persona resuelve una operación matemática, está realizando una serie de transformaciones sobre símbolos. Cuando un abogado interpreta una norma, establece relaciones entre conceptos. Cuando un médico analiza síntomas, relaciona observaciones con conocimientos previamente adquiridos.
+
+Cuando un diseñador organiza una interfaz, establece jerarquías, relaciones, patrones y criterios de interpretación. Todas estas actividades son diferentes. Sin embargo, comparten algo: existe información que se transforma mediante algún proceso. La gran pregunta era si parte de esos procesos podía ser formalizada. Formalizar significa expresar algo mediante reglas suficientemente precisas como para que su interpretación no dependa exclusivamente de la intuición humana. Por ejemplo, cuando decimos que dos más dos es igual a cuatro, estamos utilizando un sistema de símbolos y reglas matemáticas.
+
+No necesitamos conocer la intención emocional de quien escribió esa operación. Tampoco necesitamos saber si estaba pensando en cuatro manzanas, cuatro personas o cuatro componentes de una aplicación. La operación tiene una estructura abstracta. Y esa abstracción es fundamental para comprender el nacimiento de la computación. Porque una computadora no necesita comprender qué es una manzana para realizar una operación sobre la cantidad de manzanas.
+
+Necesita una representación de esa cantidad y un conjunto de instrucciones que le permitan operar sobre ella. Acá aparece una primera separación que nos acompañará durante todo el aprendizaje de inteligencia artificial: la diferencia entre la realidad y su representación. Una computadora no trabaja directamente con la realidad. Trabaja con representaciones de la realidad. Una fotografía digital no es una persona. Es una representación numérica de una imagen.
+
+Un archivo de audio no es una voz. Es una representación digital de determinadas variaciones sonoras. Un texto almacenado en una computadora no es directamente una idea. Es una secuencia de símbolos codificados. Y un embedding, que estudiaremos profundamente más adelante, tampoco es el significado mismo. Es una representación matemática aprendida que permite establecer determinadas relaciones entre contenidos. Esta distinción parece sencilla, pero es una de las bases intelectuales de toda la inteligencia artificial contemporánea.
+
+El primer acto de diseño ocurre antes de dibujar la pantalla
+
+Volvamos a «ya pagué». En la conversación cotidiana, pagar puede significar que toqué el botón de transferir, que mi banco aceptó la operación, que el dinero llegó a la cuenta de destino o que la organización canceló mi deuda. Generalmente nos entendemos porque esas cosas suelen ocurrir juntas. Cuando se separan, descubrimos cuánta información escondía el verbo. Si al diseñar la base de datos elegís un único campo que se llama pagado y admite sí o no, acabás de tomar una decisión sobre el mundo. Decidiste que todas las situaciones relevantes caben en dos categorías. ¿Dónde guardás una transferencia recibida cuyo titular aún no identificaste? ¿Qué valor le das a un pago parcial? ¿Y a un comprobante que está esperando revisión?
+
+Probemos otra representación. De un lado hay una obligación, por ejemplo la cuota de diciembre. Del otro hay un movimiento de dinero. Entre ambos hay una asignación, que indica qué parte de ese movimiento se aplicó a esa obligación. Un comprobante es una evidencia que puede ayudar a identificar el movimiento. Con esas cuatro piezas podés describir situaciones que antes resultaban imposibles. Supongamos que entran 50.000 pesos y que faltaban 15.000 de noviembre y 35.000 de diciembre. Hay un movimiento y dos asignaciones posibles. Si la política permite esa distribución y se registran ambas, las dos obligaciones quedan cubiertas. Si solo se registra la primera, quedan 35.000 sin asignar. La cuenta recibió exactamente la misma cantidad en ambas historias. Lo que cambió fue la relación entre los registros.
+
+A esa selección de entidades, propiedades y relaciones la llamamos modelo del dominio. Dominio significa acá el pedacito del mundo que la aplicación intenta describir. Más adelante vamos a hablar de un modelo de aprendizaje automático. La palabra se repite, aunque en ese caso nos referiremos a una función cuyos valores internos se ajustan a partir de datos.
+
+Una lección que viene del diseño gráfico
+
+Pensá en el plano de una red de subte. El diseñador puede modificar distancias y ángulos con tal de que las combinaciones entre líneas resulten fáciles de seguir. Si querés saber dónde cambiar de tren, esa deformación te ayuda. Si querés saber cuál de dos estaciones queda más cerca caminando, el mismo plano puede confundirte. Una representación se evalúa en función de las preguntas que debería permitir contestar. El mapa conserva ciertas relaciones y sacrifica otras. Para diseñarlo bien necesitás anticipar qué va a querer averiguar la persona.
+
+Ahora trasladá esa idea a una imagen que se usa para entrenar un sistema. Si reducís la resolución de un afiche, quizás todavía puedas distinguir una composición centrada de otra asimétrica. Al mismo tiempo podés perder la diferencia entre dos fechas impresas en el pie. Una decisión que parecía puramente técnica acaba de determinar qué tarea seguirá siendo posible.
+
+Pausa. Si conservás únicamente el saldo actual de cada persona, ¿podrías reconstruir cuánto tardaron en registrarse sus últimos tres pagos?
+
+Podrías tener el saldo correcto de todos los usuarios y aun así carecer de la respuesta. Muchas historias de pagos terminan en el mismo saldo. Para conocer las demoras necesitabas conservar los acontecimientos y sus fechas. Cuando distintas historias dejan la misma huella, mirar esa huella con más atención tiene un límite.
+
+1.2. La aparición del algoritmo
+
+Para entender qué hizo Alan Turing, primero necesitamos entender qué es un algoritmo. Para empezar, llamaremos algoritmo a una descripción finita de pasos precisos que permiten realizar una tarea. Cuando se exige una respuesta para cada entrada admitida, también debemos garantizar que el procedimiento termine en cada una de ellas. No es necesariamente código. No necesita existir una computadora para que exista un algoritmo. Mucho antes de la informática moderna, los seres humanos ya utilizaban algoritmos.
+
+El algoritmo de Euclides, desarrollado en la antigüedad, permite encontrar el máximo común divisor entre dos números. El procedimiento consiste en realizar determinadas operaciones de manera repetida hasta alcanzar una condición de finalización. Lo importante no es solamente el resultado matemático. Lo importante es que el procedimiento puede describirse de manera suficientemente precisa como para que otra persona lo ejecute sin necesidad de inventar nuevamente la solución.
+
+Esa es una propiedad extraordinaria. El conocimiento sobre cómo resolver un problema puede separarse de la persona que originalmente descubrió la solución. Puede convertirse en instrucciones. Puede transmitirse. Puede reproducirse. Y eventualmente puede ejecutarse mediante una máquina. Cuando escribís una función en JavaScript para calcular el saldo pendiente de un usuario, estás haciendo algo conceptualmente parecido. Estás convirtiendo una regla del mundo real en un procedimiento formal.
+
+El usuario tiene obligaciones económicas. Tiene pagos registrados. Existe una diferencia entre ambos valores. Vos representás esas entidades mediante estructuras de datos y establecés operaciones sobre ellas. La computadora ejecuta el procedimiento sin necesitar comprender la naturaleza social o económica de una deuda. Esto nos lleva a una distinción importante: ejecutar un procedimiento no equivale necesariamente a comprenderlo. Una calculadora puede realizar una multiplicación correctamente sin poseer una comprensión humana de los números.
+
+Y esta diferencia entre ejecución, representación y comprensión volverá a aparecer cuando analicemos los grandes modelos de lenguaje.
+
+Ejecutemos el algoritmo de Euclides
+
+Imaginá que tenés 84 tarjetas azules y 30 rojas. Querés armar la mayor cantidad posible de paquetes idénticos, sin que sobre una sola tarjeta. Cada paquete debe tener la misma cantidad de azules que los demás y también la misma cantidad de rojas. Podrías probar primero con treinta paquetes, después con veintinueve y así sucesivamente. Euclides nos ofrece una forma de achicar el problema mientras conservamos la respuesta.
+
+Ochenta y cuatro contiene dos grupos de treinta y deja un resto de veinticuatro. Si una cantidad de paquetes permite distribuir exactamente las treinta tarjetas, también permite distribuir sesenta. Si además permite distribuir ochenta y cuatro, tiene que permitir repartir la diferencia entre ochenta y cuatro y sesenta. Esa diferencia es veinticuatro. El argumento funciona de vuelta. Si podés repartir treinta y veinticuatro, podés repartir dos veces treinta más veinticuatro. Por eso las cantidades de paquetes que sirven para ochenta y cuatro y treinta son exactamente las que sirven para treinta y veinticuatro.
+
+Volvemos a empezar con números más chicos. Treinta contiene una vez veinticuatro y sobran seis. Ahora trabajamos con veinticuatro y seis. Veinticuatro contiene cuatro veces seis y no sobra nada. Llegamos a seis paquetes. Cada paquete recibe catorce tarjetas azules y cinco rojas. Detengámonos en lo que acabás de hacer. Encontraste una propiedad que se conserva mientras todo lo demás cambia. En computación se llama invariante. En este caso se conserva el conjunto de divisores comunes. También encontraste una razón para saber que el proceso termina. Cada resto distinto de cero es un entero positivo menor que el divisor anterior. Resulta imposible seguir bajando entre enteros positivos para siempre.
+
+Estas dos ideas responden preguntas independientes. ¿Por qué el resultado, si llegamos a él, es correcto? ¿Por qué vamos a llegar alguna vez? Cuando puedas contestar las dos, vas a tener algo más fuerte que una lista de ejemplos que funcionaron.
+
+Un procedimiento que termina y da mal
+
+Probemos con una regla inventada para la aplicación. Cada vez que llega un comprobante, se resta su importe de la deuda. Llega una foto de una transferencia por 35.000. Se registra. La conexión se corta antes de que aparezca el mensaje de éxito y la persona vuelve a enviar la foto. El programa termina las dos veces. El saldo queda mal.
+
+¿Qué debería conservarse? La suma de las asignaciones activas de un movimiento nunca debería superar el importe disponible de ese movimiento. Además, la misma operación de negocio, reenviada por una falla de comunicación, debería dejar el mismo efecto que una sola ejecución. A esta última propiedad la llamamos idempotencia.
+
+Un detalle importante es decidir qué identifica a la operación. Dos transferencias reales pueden compartir fecha e importe. Dos fotos diferentes pueden mostrar una misma transferencia. Comparar píxeles o cantidades puede servir para buscar candidatos. Para decidir qué movimiento se está aplicando hace falta una referencia confiable y una regla que se mantenga incluso si dos solicitudes llegan al mismo tiempo. Ahí aparece una buena pregunta para revisar código generado por un asistente. ¿Qué propiedad sigue siendo cierta cuando el usuario hace algo que el autor del ejemplo nunca imaginó?
+
+1.3. El problema matemático que dio origen a la computación moderna
+
+A principios del siglo veinte, la matemática atravesaba una transformación intelectual muy importante. Los matemáticos buscaban construir sistemas formales capaces de expresar el conocimiento matemático mediante axiomas y reglas lógicas. Un axioma es una proposición que se acepta como punto de partida dentro de un sistema. A partir de esos axiomas, mediante reglas de inferencia, pueden construirse demostraciones. La aspiración era encontrar fundamentos suficientemente sólidos para organizar la matemática como un sistema riguroso.
+
+David Hilbert fue una de las figuras centrales de este movimiento. En 1928, Hilbert y Wilhelm Ackermann formularon el llamado problema de decisión, conocido en alemán como Entscheidungsproblem. La pregunta, simplificada, era si podía existir un procedimiento mecánico general capaz de determinar si cualquier fórmula de la lógica de primer orden era universalmente válida. No estaban preguntando simplemente si una máquina podía sumar. Estaban preguntando si existía un método general para resolver mecánicamente una clase fundamental de problemas lógicos.
+
+Para responder a esa pregunta era necesario definir qué significaba exactamente un procedimiento mecánico. Esa pregunta reunió varias líneas de investigación.
+
+Una conclusión puede ser válida y llevarte a reclamarle a la persona equivocada
+
+Considerá este razonamiento. Toda cuota sin asignación registrada está impaga. La cuota de Elena carece de asignación registrada. Por lo tanto, la cuota de Elena está impaga. La forma del razonamiento es válida. Si aceptás las dos premisas, la conclusión se sigue de ellas. Ahora recordá el movimiento que llegó a la cuenta y quedó pendiente de identificación. La primera premisa podía ser una descripción equivocada de lo que ocurre en la organización. La lógica preservó la consecuencia de una suposición que alguien introdujo al principio.
+
+Cambiemos una sola frase. Toda cuota sin asignación registrada figura pendiente en el sistema. Ahora la conclusión describe algo que la aplicación está en condiciones de verificar. Esa modificación podría parecer una decisión de redacción. En realidad cambiaste el alcance de la afirmación.
+
+En lógica de primer orden podemos hablar de objetos y propiedades, relacionar objetos y usar expresiones como «para todos» y «existe al menos uno». Escuchá estas dos afirmaciones con cuidado. «Cada cuota tiene algún pago que la cubre». «Existe un pago que cubre todas las cuotas». En la primera, cada cuota podría tener su propio pago. En la segunda exigimos que un mismo pago alcance para todas. Con dos cuotas abonadas por separado ya tenés un ejemplo donde la primera oración es verdadera y la segunda es falsa.
+
+Un ejemplo que vuelve falsa una afirmación general se llama contraejemplo. Una manera de estudiar si una fórmula es universalmente válida consiste en preguntar si existe alguna interpretación en la que falle. El problema histórico era encontrar un procedimiento que siempre terminara con la respuesta correcta, incluso cuando no existía tal interpretación.
+
+Cómo llegamos a imaginar instrucciones para una máquina
+
+En el siglo XIX, Charles Babbage trabajó en el diseño de la máquina analítica. El proyecto contemplaba almacenar cantidades y efectuar operaciones bajo el control de instrucciones. Ada Lovelace vio una posibilidad que merece especial atención si venís del mundo del diseño. Si ciertas relaciones entre sonidos podían expresarse mediante operaciones adecuadas, una máquina de ese tipo podría trabajar incluso con música.
+
+Hacé el experimento con una melodía de tres notas. Tomá como referencia una nota inicial. Representá la segunda como un ascenso de dos semitonos y la tercera como un ascenso adicional de tres. Si cambiás la nota inicial pero conservás los saltos, trasladás el dibujo melódico a otra altura. Si omitiste la duración de cada nota, en cambio, perdiste el ritmo. Acabamos de descubrir una operación posible y otra información que necesitamos incorporar.
+
+En otra línea de trabajo, George Boole investigó cómo expresar relaciones lógicas mediante operaciones algebraicas. Décadas más tarde, Claude Shannon mostró cómo aplicar el álgebra booleana al análisis de circuitos de conmutación. Imaginemos dos interruptores ideales conectados en serie. Para que circule corriente, los dos deben cerrar el camino. Acabás de construir una versión física de la operación lógica «y». Si disponés dos caminos en paralelo, alcanza con que uno esté cerrado. Eso se parece al «o» inclusivo, que también admite ambos a la vez.
+
+La melodía y los interruptores muestran dos direcciones de una misma relación. Podemos traducir un fenómeno a símbolos para operar con él. También podemos construir un mecanismo físico que se comporte de acuerdo con una operación simbólica. Esa posibilidad de ir en ambas direcciones ayuda a entender cómo una idea abstracta termina haciendo algo en el mundo.
+
+La respuesta de Church y la de Turing
+
+En los años treinta, Alonzo Church estudió la computación mediante un formalismo llamado cálculo lambda. Su punto de partida eran funciones y reglas para transformar expresiones. Turing llegó por otro camino, preguntándose qué movimientos elementales podía realizar alguien que calculase cuidadosamente sobre papel. Ambos obtuvieron respuestas negativas al problema de decisión general. Que formalismos tan diferentes coincidan en la clase de funciones que pueden calcular es un resultado matemático. Hay además una propuesta más amplia, conocida como tesis de Church y Turing. En su formulación clásica sostiene que todo procedimiento efectivo, entendido en el sentido intuitivo de un método mecánico, puede ser realizado por una máquina de Turing.
+
+¿Por qué hablamos de tesis? Porque uno de los lados de la comparación es una idea informal, la de cualquier método mecánico que podamos considerar efectivo. Cuando comparamos dos sistemas definidos con precisión podemos demostrar su equivalencia. Cuando afirmamos que uno de ellos captura por completo esa intuición general, damos un paso conceptual adicional.
+
+Pausa de la primera sesión. Hasta acá aprendimos a elegir qué conservar, a describir una transformación y a justificar por qué debería funcionar. En la próxima sesión vamos a dejar de mirar la máquina desde afuera. Vas a ocupar el lugar de quien ejecuta cada instrucción.
