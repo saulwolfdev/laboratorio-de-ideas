@@ -1,0 +1,79 @@
+Sesión 29. Capítulo IX. APIs, BFF, herramientas y MCP.
+
+Capítulo IX. ¿Quién ejecuta la consulta?
+
+APIs, Backend for Frontend, llamadas de función y Model Context Protocol
+
+9.1. La misma pregunta en tres productos
+
+Una persona abre GIRA, busca agua sin gas de medio litro y toca el selector de cantidad hasta llegar a seis. La ficha le informa que quedan cinco unidades. Dos minutos después abre el asistente de la tienda y escribe «¿Me alcanzan para seis del agua chica?». El asistente responde que sí. El operador de atención al cliente abre su propia herramienta, busca el artículo y encuentra ocho. Son las siete de la tarde. Las tres pantallas están conectadas, el sitio carga rápido y el sistema de monitoreo acaba de terminar una ronda de consultas HTTP exitosas. El problema se manifiesta recién cuando alguien intenta cumplir el pedido.
+
+Dejemos abiertas las tres pantallas. Supongamos que podés sentarte un rato con cada equipo y hacerles una sola pregunta antes de mirar el código. Yo les preguntaría qué significa exactamente el número que están mostrando. El primer equipo explica que calculó cuántas botellas puede vender el local que entrega en el domicilio elegido. El segundo cuenta que recuperó una página del catálogo donde se anuncia una promoción de seis botellas. El tercero confirma que consultó cuántas unidades físicas había en el estante al cerrar el último recuento. Hay tres operaciones distintas escondidas detrás de una palabra que todos creíamos entender. Stock.
+
+En este ejemplo ficticio, el local recibió ocho botellas. Hay tres comprometidas en pedidos anteriores que todavía esperan al repartidor. El sitio vende la unidad individual y permite agregar hasta seis al carrito, siempre que estén disponibles. La promoción existe y describe las condiciones comerciales del paquete. Pueden quedar publicados el precio y la fotografía incluso cuando el local carece de la cantidad necesaria. Entonces la pregunta de la persona requiere dos cosas que podemos separar con bastante precisión. Identificar qué producto está nombrando y consultar si el local puede entregar seis unidades en este momento.
+
+En el capítulo anterior aprendiste a encontrar un documento relevante y a comprobar que respalde una afirmación. Si la persona preguntara «¿Qué incluye la promo de agua?», esa arquitectura podría resolver buena parte de la tarea. Ahora imaginá que en este preciso instante otra persona confirma una compra. La guía de promociones permanece igual. Cambió la respuesta correcta a una pregunta sobre disponibilidad. Ese acontecimiento nos obliga a estudiar cómo se comunica un programa con otro durante la ejecución de una tarea.
+
+Hay una manera muy productiva de abordarlo desde React. Pensá en el selector de cantidad como un componente que ya sabe expresar una intención muy específica. La ficha del artículo le proporcionó el identificador. El usuario eligió seis. El sistema conoce la zona de entrega. Cuando se dispara el evento, disponemos de suficiente información para consultar la disponibilidad. Incorporar un modelo de lenguaje en ese punto agregaría una oportunidad de error y un tiempo de espera para reconstruir una decisión que acaba de tomarse delante de nuestros ojos.
+
+En cambio, en el chat aparece «agua chica». Tal vez la persona acaba de abrir una botella en la ficha de producto y todavía tenemos acceso a esa selección. Tal vez escribió desde la portada y existen dos presentaciones que los clientes llaman chicas. Si una tiene gas y la otra no, adivinar cuál quiso decir afecta la compra. Este es un excelente lugar para ensayar una combinación de interpretación del lenguaje, búsqueda en el catálogo y una pregunta visual con dos opciones. El momento en que la intención se vuelve precisa marca un límite que podemos utilizar para organizar el código.
+
+La tercera pantalla nos permite estudiar otra necesidad. El operador tiene un asistente de trabajo distinto del que usa el comprador. Quizás la empresa también quiera consultar inventario desde una herramienta de planificación y desde el entorno de desarrollo donde ensaya productos nuevos. Volver a escribir la descripción de la operación, el formato de los argumentos y la interpretación de los resultados para cada aplicación empieza a resultar costoso. Ahí aparece la posibilidad de compartir una capacidad mediante un protocolo.
+
+Una prueba antes de programar
+
+Agarrá una hoja y dibujá tres columnas. Arriba de la primera escribí «ficha de producto». Arriba de la segunda, «chat». Arriba de la tercera, «asistente de operaciones». Debajo de cada título anotá qué dato distingue a una botella de otra, cómo se decide desde qué local se entrega y dónde se averigua cuántas unidades están comprometidas. Si estás escuchando, quedate con tres preguntas. Qué artículo, qué local y qué cantidad puede venderse.
+
+Al final de la hoja vamos a hacer que los tres caminos desemboquen en la misma operación del negocio. Las entradas pueden provenir de un gesto, de una frase o de una solicitud enviada por otra aplicación. Hay detalles que deben permanecer constantes. Cuando el producto, el local, los permisos y la versión de inventario son los mismos, la cantidad disponible debe ser la misma. Esta propiedad se puede convertir en una prueba automatizada. Es también una buena respuesta cuando en una entrevista te preguntan cómo comprobarías que una integración con inteligencia artificial respeta el comportamiento del producto anterior.
+
+En estas páginas vamos a construir esa prueba. Primero necesitamos darle un nombre preciso a lo que hasta ahora venimos llamando «la operación».
+
+9.2. El contrato que existe antes de la red
+
+API significa Application Programming Interface. Una interfaz de programación es la parte de un programa que otro programa puede conocer y utilizar. Incluye las operaciones que ofrece, las entradas que acepta, los resultados que devuelve y las condiciones bajo las cuales tiene sentido utilizarlo. Una API puede vivir enteramente en el mismo archivo que la consume. En cuanto una función tiene un nombre, ciertos argumentos y un comportamiento del que dependen otras partes de la aplicación, empezás a enfrentarte a problemas de diseño de interfaces de programación.
+
+Por ejemplo, cuando decidís que un componente acepta una propiedad llamada cantidad y otra llamada alCambiar, estás diseñando un pequeño contrato. Si el hijo llama a la función cada vez que cambia el texto, el padre tiene una responsabilidad diferente que si la llama únicamente cuando la persona confirma un número válido. El tipo de la propiedad podría ser idéntico en ambas versiones. La diferencia está en la promesa sobre el momento en que sucede algo. En sistemas distribuidos aparecen decisiones parecidas alrededor de la vigencia de un dato, los errores y las consecuencias de repetir una operación.
+
+Veamos una primera firma posible para nuestro negocio.
+
+Estos tipos forman el primer bloque de un pequeño laboratorio acumulativo. Conservá en orden los bloques de TypeScript de este capítulo que se indiquen como parte del laboratorio. En la última sección vamos a reunirlos y ejecutar pruebas. Los ejemplos de HTTP, Express y React ilustran cómo conectarlo y se presentan aparte.
+
+SKU es una abreviatura que proviene de stock keeping unit. En nuestro catálogo identificará una presentación comercial concreta. Dos botellas de la misma marca con distinto contenido tienen códigos distintos. El local llega mediante una estructura separada, a la que llamamos alcance. En este ejercicio el servidor ya resolvió qué local corresponde a la operación a partir de una sesión y una zona de entrega válidas. Situar esa decisión en una capa distinta permite que la persona escriba «buscá seis» sin dejar en manos de un generador de texto la elección de qué datos está autorizada a consultar.
+
+En la lectura del inventario conservamos dos cantidades. El ejemplo supone que todos los compromisos se refieren a unidades físicas de ese mismo local y que se obtuvieron juntos en una lectura consistente. Si el sistema de preparación de pedidos informara una reserva después de que descontamos una botella del recuento físico, podríamos restar dos veces la misma unidad. Antes de correr a corregir una fórmula, verificá cómo se sincronizan las operaciones que producen sus entradas. Una resta sencilla puede depender de un acuerdo bastante sofisticado entre servicios.
+
+La revisión identifica una versión del estado observado. En la historia vamos a usar etiquetas como r17 y r18. No suponemos que ordenar esos textos alfabéticamente determine cuál es más reciente. La hora observada indica cuándo se obtuvo el dato y la representamos como texto con fecha, hora y zona horaria. Mostrar la hora en la zona de la persona es una decisión de presentación. Para comparar hechos ocurridos en varios sistemas necesitamos conservar referencias temporales inequívocas y comprender qué reloj produjo cada marca.
+
+Fijate ahora en la salida. Alguien podría proponer que la función devuelva solamente verdadero o falso. Es tentador porque la pregunta original pedía saber si alcanzaba. ¿Cómo construirías después el control que ofrece cambiar seis por cinco? Habría que volver a consultar o resignarse a mostrar un mensaje genérico. Devolver la cantidad permite resolver una segunda tarea que ya aparecía en las observaciones de uso. También permite probar la relación entre la cantidad solicitada, la cantidad disponible y la afirmación que mostramos.
+
+Una regla y dos casos frontera
+
+Este es el segundo bloque del laboratorio. Vamos a admitir cantidades enteras entre uno y seis. Elegimos ese límite para el ejercicio. Un negocio real podría definir máximos por artículo, promoción o canal.
+
+Imaginá que las ocho botellas se encuentran comprometidas. La función devuelve cero disponibles y una respuesta negativa para cualquier cantidad admisible. Ahora imaginá que hay nueve comprometidas y ocho físicas. En nuestro mundo de ejemplo, esa situación viola el acuerdo de lectura. Devolver cero borraría la oportunidad de distinguir falta de mercadería de un problema de datos. La interfaz puede deshabilitar la compra en ambos casos y ofrecer acciones diferentes. En el primero puede sugerir otra presentación. En el segundo puede permitir reintentar y conservar el pedido sin afirmar que el local está agotado.
+
+La prueba más fácil de olvidar es pedir exactamente cinco cuando quedan cinco. El operador mayor o igual tiene un motivo comercial concreto. Un único carácter separa una venta posible de un aviso de falta de inventario. En un equipo que aprovecha herramientas de generación de código, este borde es una buena oportunidad para escribir el ejemplo antes de pedir la implementación.
+
+9.3. HTTP, Express y el escritorio que prepara la pantalla
+
+Llegó el momento de repartir el trabajo entre dos programas. React se ejecuta en una pestaña del navegador y la información de inventario se encuentra del lado del servidor. Necesitamos acordar cómo viaja una solicitud. HTTP es un protocolo de intercambio de mensajes que nos permite expresar, entre otras cosas, qué recurso queremos consultar, qué operación solicitamos y qué resultado obtuvo el servidor al procesarla.
+
+Una posible representación abreviada del intercambio sería la siguiente. Omitimos las cabeceras de sesión y los detalles de transporte.
+
+GET expresa en este caso la lectura de una representación. La ruta identifica el recurso de disponibilidad y los parámetros de consulta indican sobre qué artículo y cantidad estamos preguntando. Accept expresa que el cliente sabe recibir JSON. Un servidor que acepta el pedido puede devolver esta respuesta ilustrativa.
+
+Observá la convivencia de dos resultados. El código de estado HTTP 200 indica que la consulta se procesó con éxito. Dentro del objeto, el valor falso indica que las unidades resultan insuficientes para esa cantidad. Si programás un manejador que trata cualquier resultado negativo del negocio como una caída de infraestructura, vas a terminar ofreciéndole a la persona reintentar una operación que ya se completó correctamente. La diferencia entre «consulté y quedan cinco» y «todavía no pude consultar» merece atravesar todas las capas del sistema.
+
+En este ejemplo elegimos evitar que las cachés HTTP almacenen la respuesta. Es una decisión conservadora para un dato de corta duración que depende de una sesión. Un producto de mayor escala puede mantener cachés por local, variante y versión con políticas de invalidación más elaboradas. En cualquier caso, recordá que una biblioteca de estado remoto en el navegador también puede conservar durante un tiempo el resultado de una consulta. Cambiar una cabecera del servidor por sí solo no rediseña el ciclo de vida de los objetos que tu aplicación ya guardó en memoria.
+
+¿Dónde queda el BFF?
+
+Supongamos que el servicio de inventario devuelve una lista de depósitos, cada uno con sus reservas. El servicio de catálogo maneja familias de artículos. El servicio de entregas determina qué local corresponde a cada zona. Para mostrar una sola línea en la ficha de GIRA podrías pedirle al navegador que consulte los tres servicios y reconstruya la respuesta. Pensá qué ocurre cuando agregás otra pantalla que necesita la misma combinación, cuando cambia el identificador del depósito o cuando el teléfono tiene una conexión inestable.
+
+Un Backend for Frontend, abreviado BFF, organiza en el servidor operaciones adaptadas a las necesidades de una interfaz o grupo de clientes. La pantalla puede pedir una disponibilidad y recibir una respuesta que ya incorporó los datos permitidos del local. Si mañana otra aplicación necesita una vista operativa de todos los depósitos, tendrá requisitos diferentes. Ambas experiencias pueden compartir la función de cálculo y conservar adaptadores distintos. El BFF se entiende por su responsabilidad. Puede vivir en una aplicación Express, en rutas del servidor de Next.js o en otro entorno que el equipo pueda mantener.
+
+Node.js proporciona un entorno de ejecución para JavaScript. Express ofrece utilidades para registrar rutas y funciones intermedias que procesan solicitudes. Pensemos en una ruta de integración. Este fragmento es un esquema de conexión separado del laboratorio ejecutable. Supone que el proyecto ya configuró Express, la sesión y un manejador de errores, además de las funciones que vamos a desarrollar.
+
+El navegador envió un seis textual. La ruta espera exactamente un dígito permitido y recién después lo convierte en número. La función de negocio recibe una estructura que ya tiene el tipo esperado. Cuando te preguntes por qué aparece dos veces una comprobación parecida, mirá qué problema resuelve en cada lugar. El adaptador verifica la representación del protocolo. La operación del negocio conserva una regla que también tiene que respetar cualquier otro consumidor.
+
+El manejador de errores del proyecto debería distinguir una solicitud mal formada, un artículo inexistente dentro del catálogo visible y una fuente temporalmente indisponible. Es razonable utilizar, respectivamente, 400, 404 y 503 en este diseño. Un fallo inesperado exige investigar la causa. Devolver la traza interna del servidor al navegador revelaría detalles que no ayudan a quien intenta comprar. Una alternativa es ofrecer una referencia de incidente y dejar los detalles técnicos en los registros correspondientes, con información personal y credenciales excluidas.

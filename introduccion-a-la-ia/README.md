@@ -1,6 +1,6 @@
 # Introducción a la IA
 
-[Ver los 48 gráficos](Graficos.md) · [Abrir galería web](https://laboratorio-de-ideas.netlify.app/graficos)
+[Ver los 60 gráficos](Graficos.md) · [Abrir galería web](https://laboratorio-de-ideas.netlify.app/graficos)
 
 Norte Tecnológico · IA aplicada a React, diseño de interfaces y arquitectura de producto.
 
@@ -14,6 +14,10 @@ Norte Tecnológico · IA aplicada a React, diseño de interfaces y arquitectura 
 - [Capítulo VI · Transformers y mecanismos de atención](Norte-06.md)
 - [Capítulo VII · LLM, entrenamiento e inferencia](Norte-07.md)
 - [Capítulo VIII · Búsqueda híbrida y RAG](Norte-08.md)
+- [Capítulo IX · APIs, BFF, herramientas y MCP](Norte-09.md)
+- [Capítulo X · Agentes, skills, memoria y orquestación](Norte-10.md)
+- [Capítulo XI · Prompts, contexto y automatización del diseño](Norte-11.md)
+- [Capítulo XII · Arquitectura de producto con React e IA](Norte-12.md)
 - [Descargar el libro para Apple Books (EPUB)](https://raw.githubusercontent.com/saulwolfdev/laboratorio-de-ideas/main/introduccion-a-la-ia/Norte-Tecnologico.epub)
 - [Lector HTML con ejercicios y síntesis de voz](Norte-Tecnologico.html). Descargá el archivo y abrilo en un navegador compatible. La vista de código de GitHub no ejecuta el lector.
 
@@ -58,7 +62,31 @@ Las sesiones son texto para la voz del dispositivo. Omiten código, tablas, mapa
 - [25 · Desde el primer byte hasta la última línea de React](escucha/25.txt) · 20 min
 - [26 · Una pregunta que necesita una biblioteca y otra que necesita una consulta](escucha/26.txt) · 16 min
 - [27 · El buscador que empieza por las palabras](escucha/27.txt) · 15 min
-- [28 · Qué entra en el contexto y cómo se sostiene una afirmación](escucha/28.txt) · 17 min
+- [28 · Qué entra en el contexto y cómo se sostiene una afirmación](escucha/28.txt) · 20 min
+
+### Capítulo IX
+
+- [29 · La misma pregunta en tres productos](escucha/29.txt) · 15 min
+- [30 · Las dos preguntas que llegan en el orden equivocado](escucha/30.txt) · 13 min
+- [31 · MCP y el problema de compartir una capacidad](escucha/31.txt) · 21 min
+
+### Capítulo X
+
+- [32 · El botón que desapareció después de hacer bien su trabajo](escucha/32.txt) · 18 min
+- [33 · El estado de una ejecución y la diferencia entre intentar y conseguir](escucha/33.txt) · 16 min
+- [34 · Orquestar trabajo en paralelo sin perder el control de la versión](escucha/34.txt) · 19 min
+
+### Capítulo XI
+
+- [35 · Una pantalla perfecta durante tres segundos](escucha/35.txt) · 17 min
+- [36 · Leer Figma como una descripción parcial de un sistema](escucha/36.txt) · 15 min
+- [37 · Storybook como banco de situaciones que se pueden repetir](escucha/37.txt) · 20 min
+
+### Capítulo XII
+
+- [38 · La pantalla que Elena necesitaba abrir](escucha/38.txt) · 17 min
+- [39 · Cómo diseñar un BFF que podamos explicar con un contrato](escucha/39.txt) · 14 min
+- [40 · Llevar el aprendizaje a GIRA y dejar caer dos servicios a propósito](escucha/40.txt) · 22 min
 
 ## Práctica
 

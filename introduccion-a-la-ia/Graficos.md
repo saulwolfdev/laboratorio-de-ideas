@@ -52,6 +52,19 @@
 - [47 · Recuperación híbrida](#figura-47)
 - [48 · Diagnóstico de RAG](#figura-48)
 
+- [49 · La respuesta que necesita la ficha](#figura-49)
+- [50 · Ciclo de una llamada de función](#figura-50)
+- [51 · La misma consulta por dos caminos](#figura-51)
+- [52 · Flujo fijo y decisión agéntica](#figura-52)
+- [53 · Memoria de una tarea](#figura-53)
+- [54 · Presupuesto de un agente](#figura-54)
+- [55 · De un pedido a una especificación](#figura-55)
+- [56 · El viaje de un token de diseño](#figura-56)
+- [57 · Revisión de una interfaz asistida](#figura-57)
+- [58 · Del movimiento al saldo de Elena](#figura-58)
+- [59 · Cuando un servicio falla](#figura-59)
+- [60 · Una demo para una entrevista](#figura-60)
+
 ## Figura 01
 
 **Tu recorrido profesional**
@@ -435,4 +448,100 @@ Acotá las fuentes permitidas antes de combinar coincidencias exactas y resultad
 ![Repetir la prueba con el pasaje correcto ayuda a aislar fallos de recuperación y generación.](graficos/48.svg)
 
 Repetir la prueba con el pasaje correcto ayuda a aislar fallos de recuperación y generación.
+
+## Figura 49
+
+**La respuesta que necesita la ficha**
+
+![El BFF establece el alcance de la consulta y reúne los datos que React necesita para mostrar la disponibilidad.](graficos/49.svg)
+
+El BFF establece el alcance de la consulta y reúne los datos que React necesita para mostrar la disponibilidad.
+
+## Figura 50
+
+**Ciclo de una llamada de función**
+
+![El modelo propone una operación. El backend valida sus argumentos y conserva la relación entre la llamada y su resultado.](graficos/50.svg)
+
+El modelo propone una operación. El backend valida sus argumentos y conserva la relación entre la llamada y su resultado.
+
+## Figura 51
+
+**La misma consulta por dos caminos**
+
+![El cliente MCP y la API directa pueden reutilizar la misma función de dominio.](graficos/51.svg)
+
+El cliente MCP y la API directa pueden reutilizar la misma función de dominio.
+
+## Figura 52
+
+**Flujo fijo y decisión agéntica**
+
+![En el flujo fijo se conoce el paso siguiente. El agente elige a partir de las observaciones disponibles.](graficos/52.svg)
+
+En el flujo fijo se conoce el paso siguiente. El agente elige a partir de las observaciones disponibles.
+
+## Figura 53
+
+**Memoria de una tarea**
+
+![Una preferencia persistente y un resultado temporal tienen distinta vigencia. Revisá el origen antes de reutilizarlos.](graficos/53.svg)
+
+Una preferencia persistente y un resultado temporal tienen distinta vigencia. Revisá el origen antes de reutilizarlos.
+
+## Figura 54
+
+**Presupuesto de un agente**
+
+![Si la comprobación falla y se agotaron los intentos, el resultado debe señalar qué sigue pendiente.](graficos/54.svg)
+
+Si la comprobación falla y se agotaron los intentos, el resultado debe señalar qué sigue pendiente.
+
+## Figura 55
+
+**De un pedido a una especificación**
+
+![Una tarea de UI se vuelve comprobable cuando se especifican estados, componentes y criterios de aceptación.](graficos/55.svg)
+
+Una tarea de UI se vuelve comprobable cuando se especifican estados, componentes y criterios de aceptación.
+
+## Figura 56
+
+**El viaje de un token de diseño**
+
+![El nombre semántico conserva su propósito aunque cambie el color concreto entre temas.](graficos/56.svg)
+
+El nombre semántico conserva su propósito aunque cambie el color concreto entre temas.
+
+## Figura 57
+
+**Revisión de una interfaz asistida**
+
+![Una captura muestra apariencia. El teclado, el foco y las pruebas de estado aportan evidencia complementaria.](graficos/57.svg)
+
+Una captura muestra apariencia. El teclado, el foco y las pruebas de estado aportan evidencia complementaria.
+
+## Figura 58
+
+**Del movimiento al saldo de Elena**
+
+![El ingreso y la asignación tienen registros separados. La cuota se cubre cuando el servicio confirma la asignación.](graficos/58.svg)
+
+El ingreso y la asignación tienen registros separados. La cuota se cubre cuando el servicio confirma la asignación.
+
+## Figura 59
+
+**Cuando un servicio falla**
+
+![Si falla la interpretación, quedan los filtros manuales. Si falla el catálogo, evitá prometer disponibilidad.](graficos/59.svg)
+
+Si falla la interpretación, quedan los filtros manuales. Si falla el catálogo, evitá prometer disponibilidad.
+
+## Figura 60
+
+**Una demo para una entrevista**
+
+![Mostrá el problema original, una decisión técnica y evidencia que permita verificar el cambio.](graficos/60.svg)
+
+Mostrá el problema original, una decisión técnica y evidencia que permita verificar el cambio.
 

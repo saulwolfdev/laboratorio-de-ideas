@@ -96,7 +96,67 @@ const added = [
  [
   8,
   "Qué entra en el contexto y cómo se sostiene una afirmación",
+  20
+ ],
+ [
+  9,
+  "La misma pregunta en tres productos",
+  15
+ ],
+ [
+  9,
+  "Las dos preguntas que llegan en el orden equivocado",
+  13
+ ],
+ [
+  9,
+  "MCP y el problema de compartir una capacidad",
+  21
+ ],
+ [
+  10,
+  "El botón que desapareció después de hacer bien su trabajo",
+  18
+ ],
+ [
+  10,
+  "El estado de una ejecución y la diferencia entre intentar y conseguir",
+  16
+ ],
+ [
+  10,
+  "Orquestar trabajo en paralelo sin perder el control de la versión",
+  19
+ ],
+ [
+  11,
+  "Una pantalla perfecta durante tres segundos",
   17
+ ],
+ [
+  11,
+  "Leer Figma como una descripción parcial de un sistema",
+  15
+ ],
+ [
+  11,
+  "Storybook como banco de situaciones que se pueden repetir",
+  20
+ ],
+ [
+  12,
+  "La pantalla que Elena necesitaba abrir",
+  17
+ ],
+ [
+  12,
+  "Cómo diseñar un BFF que podamos explicar con un contrato",
+  14
+ ],
+ [
+  12,
+  "Llevar el aprendizaje a GIRA y dejar caer dos servicios a propósito",
+  22
  ]
 ]
 const roman = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
@@ -113,14 +173,25 @@ el('chapter').onchange=()=>{
 }
 const synth = window.speechSynthesis
 const play = el('play'), seek = el('seek'), speed = el('speed')
-let chunks = [], active = false, generation = 0, request = 0
+let sessionCode, chunks = [], active = false, generation = 0, request = 0
 function pause(){
   generation++
   active = false
   synth?.cancel()
   play.textContent = +seek.value ? 'Continuar' : 'Reproducir'
 }
+function recall(key){
+  try{return localStorage.getItem(key)}catch{return null}
+}
+const last = recall('norte:lectura')
+if(last && /^c[0-9]+-[^/]+$/.test(last)){
+  const resume=el('resume')
+  resume.href='/libro#'+encodeURIComponent(last)
+  resume.textContent='Retomar lectura · Cap. '+last.slice(1,last.indexOf('-'))+' →'
+  resume.hidden=false
+}
 function progress(){
+  try{localStorage.setItem('norte:voz:'+sessionCode,seek.value)}catch{}
   el('status').textContent = 'Fragmento '+(+seek.value+1)+' de '+chunks.length
 }
 function speak(){
@@ -139,6 +210,7 @@ function speak(){
     }else{
       seek.value=0
       pause()
+      progress()
       el('status').textContent = 'Sesión terminada'
     }
   }
@@ -160,7 +232,13 @@ async function route(){
   document.querySelectorAll('nav a').forEach(link=>link.classList.toggle('active',link.hash===(code?'#escuchar':location.hash)))
   pause()
   if(!code || !names[Number(code)-1]){el('player').hidden=true;return}
+  sessionCode=code
   el('player').hidden=false
+  for(const [id,delta] of [['prev',-1],['next',1]]){
+    const index=Number(code)-1+delta
+    el(id).hidden=!names[index]
+    el(id).href='#sesion-'+number(index)
+  }
   el('title').textContent=code+' · '+names[Number(code)-1]
   el('player').scrollIntoView()
   el('transcript').textContent=''
@@ -174,8 +252,8 @@ async function route(){
     el('transcript').textContent=text
     chunks=text.match(/[^\n]{1,190}(?:\s|$)|\S+/g).map(t=>t.trim()).filter(Boolean)
     seek.max=chunks.length-1
-    seek.value=0
-    play.textContent='Reproducir'
+    seek.value=Math.max(0,Math.min(chunks.length-1,Number(recall('norte:voz:'+code))||0))
+    play.textContent=+seek.value ? 'Continuar':'Reproducir'
     if(!synth || !window.SpeechSynthesisUtterance){
       el('status').textContent='Abrí el texto para usar la lectura en voz alta del dispositivo.'
       return

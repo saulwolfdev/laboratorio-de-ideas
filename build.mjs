@@ -18,7 +18,27 @@ const illustrated = book.replace(/<figure[^>]*>/g, () => {
   return '<figure id="fig-'+id+'"><a href="/graficos#mapa-'+id+'" style="color:#284bef;font:600 14px system-ui;display:block;padding:9px">Ampliar gráfico '+id+' ↗</a>'
 })
 if (!current || current!==figures.length) throw Error('Revisá el índice de gráficos')
-writeFileSync('dist/libro.html',illustrated)
+const bookmark = `<script>
+const headings = Array.from(document.querySelectorAll('main h1[id],main h2[id]'))
+let lastScroll
+function remember(){
+  let low=0,high=headings.length
+  while(low<high){
+    const mid=(low+high)>>1
+    if(headings[mid].getBoundingClientRect().top<165)low=mid+1
+    else high=mid
+  }
+  try{localStorage.setItem('norte:lectura',headings[Math.max(0,low-1)].id)}catch{}
+}
+addEventListener('scroll',()=>{clearTimeout(lastScroll);lastScroll=setTimeout(remember,350)})
+addEventListener('pagehide',remember)
+</script>`
+const chapterLinks = illustrated.replace(/<h1 id="c(\d+)-[^"]+">.*?<\/h1>/g, (heading, n) => {
+  const session=Number(n)===1?1:Number(n)===2?7:11+(Number(n)-3)*3
+  const chapter=String(n).padStart(2,'0')
+  return heading+'<div class="materials"><a href="/#sesion-'+String(session).padStart(2,'0')+'">Primera sesión de voz</a> · <a href="/graficos#mapa-'+String(n==1?1:n==2?28:31+(Number(n)-3)*3).padStart(2,'0')+'">Gráficos</a> · <a href="https://github.com/saulwolfdev/laboratorio-de-ideas/blob/main/introduccion-a-la-ia/Norte-'+chapter+'.md">Markdown ↗</a></div>'
+})
+writeFileSync('dist/libro.html',chapterLinks.replace('</html>',bookmark+'</html>').replace('<style>', '<style>.materials{font:600 15px/2 system-ui;margin:1em 0 2em}'))
 cpSync(root+'/graficos','dist/figuras',{recursive:true})
 const html = readFileSync('index.html','utf8')
 const cards = figures.map(([,id,title,caption,file]) => {

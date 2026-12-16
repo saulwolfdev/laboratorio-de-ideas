@@ -101,3 +101,10 @@ header{margin-bottom:35px}:root{scroll-padding-top:150px}
 .selector select{border:1px solid var(--line);min-width:115px}
 
 .north img{max-width:640px;margin:24px auto;border-radius:14px}.north a{color:var(--blue)}
+[hidden]{display:none!important}
+.selector{display:flex;align-items:center;gap:15px;margin:20px 0}
+.selector select{border:1px solid var(--line);min-width:115px}
+#resume{display:inline-block;padding:8px 14px;color:#173bbd;background:#e9edff;border-radius:6px;margin-bottom:18px;font-size:15px}
+.switch{display:flex;justify-content:space-between;gap:12px;font-weight:bold;font-size:15px;margin:10px 0;color:#173bbd}
+.switch a{padding:7px 0}
+#next{margin-left:auto}
