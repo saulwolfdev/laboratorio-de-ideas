@@ -23,6 +23,12 @@
 <div class="heading"><h2>Teoría</h2><a href="/libro.epub" download="Norte-Tecnologico.epub">Descargar EPUB ↓</a></div>
 <a class="row" href="/libro.html#capitulo-1"><b>01</b><div><strong>¿Qué puede hacer una máquina con un símbolo?</strong><p>Computación, lenguaje, embeddings, RAG y arquitectura de IA.</p></div><span>90–110 min</span></a>
 <a class="row" href="/libro.html#capitulo-2"><b>02</b><div><strong>¿Quién escribe la regla?</strong><p>IA simbólica, perceptrón, ELIZA y aprendizaje automático.</p></div><span>48–60 min</span></a>
+<a class="row" href="/libro.html#capitulo-3"><b>03</b><div><strong>Redes neuronales y aprendizaje profundo</strong><p>¿Cómo aprende una capa que nadie corrigió?</p></div><span>43–53 min</span></a>
+<a class="row" href="/libro.html#capitulo-4"><b>04</b><div><strong>Unicode, encoding y tokenización</strong><p>¿Cuánto mide una palabra?</p></div><span>40–49 min</span></a>
+<a class="row" href="/libro.html#capitulo-5"><b>05</b><div><strong>Embeddings y espacios vectoriales</strong><p>¿Qué significa que dos ideas estén cerca?</p></div><span>41–50 min</span></a>
+<a class="row" href="/libro.html#capitulo-6"><b>06</b><div><strong>Transformers y mecanismos de atención</strong><p>¿A qué se refiere «el que lo abrió»?</p></div><span>43–52 min</span></a>
+<a class="row" href="/libro.html#capitulo-7"><b>07</b><div><strong>LLM, entrenamiento e inferencia</strong><p>La próxima palabra y la próxima decisión</p></div><span>40–49 min</span></a>
+<a class="row" href="/libro.html#capitulo-8"><b>08</b><div><strong>Búsqueda híbrida y RAG</strong><p>¿En qué página dice eso?</p></div><span>39–48 min</span></a>
 </section>
 <section id="practica">
 <div class="heading"><h2>Práctica</h2><a href="https://github.com/saulwolfdev/laboratorio-de-ideas/tree/main/02-conceptos-locales">Ver código ↗</a></div>
@@ -38,7 +44,7 @@
 <a class="row" href="https://github.com/saulwolfdev/laboratorio-de-ideas/tree/main/01-react-llm-mcp"><b>07</b><div><strong>Integración de React, LLM y MCP ↗</strong><p>Guía y código para ejecutar con Node.js, servidor propio y clave de OpenAI.</p></div><span>En tu equipo</span></a>
 </section>
 <section id="escuchar">
-<div class="heading"><h2>Escuchar</h2><small>10 sesiones</small></div>
+<div class="heading"><h2>Escuchar</h2><small>28 sesiones</small></div>
 <p>Lectura con la voz de tu dispositivo. Elegí una sesión y tocá Reproducir.</p>
 <div id="player" hidden>
 <strong id="title"></strong>
@@ -47,6 +53,7 @@
 <input id="seek" aria-label="Posición de lectura" type="range" min="0" value="0">
 <div id="status" role="status"></div><details><summary>Ver texto</summary><div id="transcript"></div></details>
 </div>
+<label class="selector">Filtrar por capítulo <select id="chapter"><option value="0">Todos</option><option value="1">I</option><option value="2">II</option><option value="3">III</option><option value="4">IV</option><option value="5">V</option><option value="6">VI</option><option value="7">VII</option><option value="8">VIII</option></select></label>
 <div id="sessions"></div>
 </section>
 <footer>Laboratorio de ideas &nbsp; / &nbsp; Saúl Alejos Garay <a href="#inicio">Volver arriba ↑</a></footer>

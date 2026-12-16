@@ -1,6 +1,6 @@
 # Introducción a la IA
 
-[Ver los 30 gráficos](Graficos.md) · [Abrir galería web](https://laboratorio-de-ideas.netlify.app/graficos)
+[Ver los 48 gráficos](Graficos.md) · [Abrir galería web](https://laboratorio-de-ideas.netlify.app/graficos)
 
 Norte Tecnológico · IA aplicada a React, diseño de interfaces y arquitectura de producto.
 
@@ -8,6 +8,12 @@ Norte Tecnológico · IA aplicada a React, diseño de interfaces y arquitectura 
 
 - [Capítulo I · ¿Qué puede hacer una máquina con un símbolo?](Norte-01.md)
 - [Capítulo II · ¿Quién escribe la regla?](Norte-02.md)
+- [Capítulo III · Redes neuronales y aprendizaje profundo](Norte-03.md)
+- [Capítulo IV · Unicode, encoding y tokenización](Norte-04.md)
+- [Capítulo V · Embeddings y espacios vectoriales](Norte-05.md)
+- [Capítulo VI · Transformers y mecanismos de atención](Norte-06.md)
+- [Capítulo VII · LLM, entrenamiento e inferencia](Norte-07.md)
+- [Capítulo VIII · Búsqueda híbrida y RAG](Norte-08.md)
 - [Descargar el libro para Apple Books (EPUB)](https://raw.githubusercontent.com/saulwolfdev/laboratorio-de-ideas/main/introduccion-a-la-ia/Norte-Tecnologico.epub)
 - [Lector HTML con ejercicios y síntesis de voz](Norte-Tecnologico.html). Descargá el archivo y abrilo en un navegador compatible. La vista de código de GitHub no ejecuta el lector.
 
@@ -32,6 +38,27 @@ Las sesiones son texto para la voz del dispositivo. Omiten código, tablas, mapa
 - [08 · El perceptrón y las redes neuronales](https://raw.githubusercontent.com/saulwolfdev/laboratorio-de-ideas/main/introduccion-a-la-ia/escucha/08.txt) · 18 min
 - [09 · ELIZA, sistemas expertos y aprendizaje](https://raw.githubusercontent.com/saulwolfdev/laboratorio-de-ideas/main/introduccion-a-la-ia/escucha/09.txt) · 17 min
 - [10 · El inspector de decisiones en React](https://raw.githubusercontent.com/saulwolfdev/laboratorio-de-ideas/main/introduccion-a-la-ia/escucha/10.txt) · 6 min
+
+### Sesiones de los capítulos III a VIII
+
+- [11 · Dos botones idénticos y cuatro maneras de equivocarse](escucha/11.txt) · 18 min
+- [12 · De una alarma encendida a una medida que podamos mejorar](escucha/12.txt) · 16 min
+- [13 · Cuando cuatro ejemplos comparten los mismos pesos](escucha/13.txt) · 20 min
+- [14 · Cinco letras, seis bytes y una discusión entre equipos](escucha/14.txt) · 15 min
+- [15 · La palabra correcta en el lugar equivocado](escucha/15.txt) · 13 min
+- [16 · Del identificador de entrada al texto recuperado](escucha/16.txt) · 19 min
+- [17 · La búsqueda que terminó en un componente duplicado](escucha/17.txt) · 16 min
+- [18 · De elegir los ejes a aprender una geometría](escucha/18.txt) · 16 min
+- [19 · Cómo se evalúa una lista cuando hay varias respuestas aceptables](escucha/19.txt) · 20 min
+- [20 · Dos botones iguales y una historia diferente](escucha/20.txt) · 17 min
+- [21 · Una cabeza de atención calculada de principio a fin](escucha/21.txt) · 16 min
+- [22 · Tres maneras de organizar un Transformer](escucha/22.txt) · 21 min
+- [23 · La noche en que un asistente prometió demasiado](escucha/23.txt) · 17 min
+- [24 · Qué hace falta para convertir un continuador de texto en un asistente](escucha/24.txt) · 16 min
+- [25 · Desde el primer byte hasta la última línea de React](escucha/25.txt) · 20 min
+- [26 · Una pregunta que necesita una biblioteca y otra que necesita una consulta](escucha/26.txt) · 16 min
+- [27 · El buscador que empieza por las palabras](escucha/27.txt) · 15 min
+- [28 · Qué entra en el contexto y cómo se sostiene una afirmación](escucha/28.txt) · 17 min
 
 ## Práctica
 

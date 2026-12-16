@@ -1,6 +1,6 @@
 # Índice visual · Introducción a la IA
 
-[Galería web](https://laboratorio-de-ideas.netlify.app/graficos) · [Capítulo I](Norte-01.md) · [Capítulo II](Norte-02.md)
+[Galería web](https://laboratorio-de-ideas.netlify.app/graficos) · [Capítulo I](Norte-01.md) · [Capítulo II](Norte-02.md) · [Todos los capítulos](README.md)
 
 - [01 · Tu recorrido profesional](#figura-01)
 - [02 · De la realidad a React](#figura-02)
@@ -32,6 +32,25 @@
 - [28 · Búsqueda y poda de alternativas](#figura-28)
 - [29 · Una red para detectar diferencias](#figura-29)
 - [30 · Encadenamiento hacia atrás](#figura-30)
+
+- [31 · Anatomía de una neurona](#figura-31)
+- [32 · Retropropagación](#figura-32)
+- [33 · Separar los datos para evaluar](#figura-33)
+- [34 · Una vocal con dos representaciones](#figura-34)
+- [35 · Construir un vocabulario BPE](#figura-35)
+- [36 · Texto que llega en fragmentos](#figura-36)
+- [37 · Del nombre al componente](#figura-37)
+- [38 · Comparar por dirección](#figura-38)
+- [39 · Cambiar el modelo de embeddings](#figura-39)
+- [40 · Una máscara causal](#figura-40)
+- [41 · Una cabeza de atención](#figura-41)
+- [42 · Un bloque Transformer](#figura-42)
+- [43 · Predicción desplazada](#figura-43)
+- [44 · De los puntajes a la elección](#figura-44)
+- [45 · Medir la calidad de una respuesta](#figura-45)
+- [46 · La unidad de recuperación](#figura-46)
+- [47 · Recuperación híbrida](#figura-47)
+- [48 · Diagnóstico de RAG](#figura-48)
 
 ## Figura 01
 
@@ -272,4 +291,148 @@ El problema XOR requiere distinguir qué lado está deshabilitado y combinar las
 ![Un sistema experto parte del objetivo y busca las condiciones que lo justifican.](graficos/30.svg)
 
 Un sistema experto parte del objetivo y busca las condiciones que lo justifican.
+
+## Figura 31
+
+**Anatomía de una neurona**
+
+![Cada señal se multiplica por su peso. El sesgo desplaza el resultado antes de la activación.](graficos/31.svg)
+
+Cada señal se multiplica por su peso. El sesgo desplaza el resultado antes de la activación.
+
+## Figura 32
+
+**Retropropagación**
+
+![En la ida calculamos el error. En la vuelta calculamos cuánto cambia si modificamos un peso.](graficos/32.svg)
+
+En la ida calculamos el error. En la vuelta calculamos cuánto cambia si modificamos un peso.
+
+## Figura 33
+
+**Separar los datos para evaluar**
+
+![Agrupá las variantes de un mismo caso antes de dividir el conjunto para evitar que el examen contenga copias.](graficos/33.svg)
+
+Agrupá las variantes de un mismo caso antes de dividir el conjunto para evitar que el examen contenga copias.
+
+## Figura 34
+
+**Una vocal con dos representaciones**
+
+![El carácter é puede escribirse con uno o dos puntos de código. Normalizar en NFC permite comparar estas dos variantes.](graficos/34.svg)
+
+El carácter é puede escribirse con uno o dos puntos de código. Normalizar en NFC permite comparar estas dos variantes.
+
+## Figura 35
+
+**Construir un vocabulario BPE**
+
+![En este laboratorio el vocabulario inicial cubre los 256 bytes. Cada fusión agrega una pieza al final de la tabla.](graficos/35.svg)
+
+En este laboratorio el vocabulario inicial cubre los 256 bytes. Cada fusión agrega una pieza al final de la tabla.
+
+## Figura 36
+
+**Texto que llega en fragmentos**
+
+![El decodificador conserva bytes incompletos entre lecturas. Al cerrar el flujo se vacía el búfer.](graficos/36.svg)
+
+El decodificador conserva bytes incompletos entre lecturas. Al cerrar el flujo se vacía el búfer.
+
+## Figura 37
+
+**Del nombre al componente**
+
+![Un identificador exacto y una descripción informal requieren estrategias de búsqueda complementarias.](graficos/37.svg)
+
+Un identificador exacto y una descripción informal requieren estrategias de búsqueda complementarias.
+
+## Figura 38
+
+**Comparar por dirección**
+
+![La consulta (3, 4) y Combobox (6, 8) apuntan en la misma dirección. Select está más cerca en distancia euclídea.](graficos/38.svg)
+
+La consulta (3, 4) y Combobox (6, 8) apuntan en la misma dirección. Select está más cerca en distancia euclídea.
+
+## Figura 39
+
+**Cambiar el modelo de embeddings**
+
+![Antes de cambiar de índice compará ambas versiones sobre las mismas preguntas y respuestas esperadas.](graficos/39.svg)
+
+Antes de cambiar de índice compará ambas versiones sobre las mismas preguntas y respuestas esperadas.
+
+## Figura 40
+
+**Una máscara causal**
+
+![Cada posición puede consultar su propio token y los anteriores. Los siguientes permanecen ocultos.](graficos/40.svg)
+
+Cada posición puede consultar su propio token y los anteriores. Los siguientes permanecen ocultos.
+
+## Figura 41
+
+**Una cabeza de atención**
+
+![Las tres posiciones aportan uno, dos y tres sextos de sus respectivos valores. La mezcla produce el vector (2, 3).](graficos/41.svg)
+
+Las tres posiciones aportan uno, dos y tres sextos de sus respectivos valores. La mezcla produce el vector (2, 3).
+
+## Figura 42
+
+**Un bloque Transformer**
+
+![Esquema con normalización previa. Los caminos residuales suman la señal de entrada a cada transformación.](graficos/42.svg)
+
+Esquema con normalización previa. Los caminos residuales suman la señal de entrada a cada transformación.
+
+## Figura 43
+
+**Predicción desplazada**
+
+![Cada posición aprende a predecir la unidad siguiente. Las palabras ilustran tokens de un vocabulario de juguete.](graficos/43.svg)
+
+Cada posición aprende a predecir la unidad siguiente. Las palabras ilustran tokens de un vocabulario de juguete.
+
+## Figura 44
+
+**De los puntajes a la elección**
+
+![Una vez ajustada la distribución, la estrategia de decodificación define cómo seleccionar el token.](graficos/44.svg)
+
+Una vez ajustada la distribución, la estrategia de decodificación define cómo seleccionar el token.
+
+## Figura 45
+
+**Medir la calidad de una respuesta**
+
+![Separar la comprobación de datos, el contrato de salida y la utilidad permite ubicar el origen del fallo.](graficos/45.svg)
+
+Separar la comprobación de datos, el contrato de salida y la utilidad permite ubicar el origen del fallo.
+
+## Figura 46
+
+**La unidad de recuperación**
+
+![Separar una condición de su excepción puede volver engañosa una respuesta aunque cite una frase auténtica.](graficos/46.svg)
+
+Separar una condición de su excepción puede volver engañosa una respuesta aunque cite una frase auténtica.
+
+## Figura 47
+
+**Recuperación híbrida**
+
+![Acotá las fuentes permitidas antes de combinar coincidencias exactas y resultados por similitud.](graficos/47.svg)
+
+Acotá las fuentes permitidas antes de combinar coincidencias exactas y resultados por similitud.
+
+## Figura 48
+
+**Diagnóstico de RAG**
+
+![Repetir la prueba con el pasaje correcto ayuda a aislar fallos de recuperación y generación.](graficos/48.svg)
+
+Repetir la prueba con el pasaje correcto ayuda a aislar fallos de recuperación y generación.
 

@@ -7,8 +7,7 @@ copyFileSync(root+'/Norte-Tecnologico.epub','dist/libro.epub')
 const book = readFileSync(root+'/Norte-Tecnologico.html','utf8')
   .replace('<header>', '<header style="flex-wrap:wrap"><a href="/#teoria" aria-label="Volver al inicio" style="font-size:20px;text-decoration:none">←</a>')
   .replace('id="tema">Contraste','id="tema" aria-label="Contraste">◐')
-  .replace(/<h1 id="c([12])-/, '<span id="capitulo-1"></span><h1 id="c1-')
-  .replace('<h1 id="c2-', '<span id="capitulo-2"></span><h1 id="c2-')
+  .replace(/<h1 id="c(\d+)-/g, (_,n)=>'<span id="capitulo-'+n+'"></span><h1 id="c'+n+'-')
 
 // Cada figura de la galería enlaza a su lugar en la lectura.
 const atlas = readFileSync(root+'/Graficos.md','utf8')
@@ -24,7 +23,7 @@ cpSync(root+'/graficos','dist/figuras',{recursive:true})
 const html = readFileSync('index.html','utf8')
 const cards = figures.map(([,id,title,caption,file]) => {
   if(id!==file) throw Error('Archivo de gráfico incorrecto')
-  return `<article id="mapa-${id}"><small>Capítulo ${Number(id)<28?'I':'II'} · Figura ${id}</small>
+  return `<article id="mapa-${id}"><small>Capítulo ${Number(id)<28?'I':Number(id)<31?'II':["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"][3+Math.floor((Number(id)-31)/3)]} · Figura ${id}</small>
   <h2>${title}</h2><p>${caption}</p>
   <a href="/figuras/${id}.svg" aria-label="Abrir gráfico ${id} a tamaño completo"><img src="/figuras/${id}.svg" alt="${caption}"></a>
   <div class="heading"><a href="/libro.html#fig-${id}">Leer en contexto →</a><a href="#indice">Índice ↑</a></div></article>`
@@ -41,3 +40,4 @@ const north=readFileSync('norte-tecnologico/contenido.html','utf8')
 const profile=page.replace(/<title>.*?<\/title>/,'<title>Norte Tecnológico · Laboratorio de ideas</title>')
   .replace(/<main[\s\S]*?<\/main>/,()=>'<main class="wrap north">'+north+'</main>')
 writeFileSync('dist/norte-tecnologico.html',profile)
+for(const name of ['perfil.svg','arquitectura.svg']) copyFileSync('norte-tecnologico/'+name,'dist/'+name)

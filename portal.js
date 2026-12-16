@@ -7,11 +7,110 @@ const names = [
   'ELIZA, sistemas expertos y aprendizaje','El inspector de decisiones en React'
 ]
 const minutes = [22,18,15,20,21,22,18,18,17,6]
+const added = [
+ [
+  3,
+  "Dos botones idénticos y cuatro maneras de equivocarse",
+  18
+ ],
+ [
+  3,
+  "De una alarma encendida a una medida que podamos mejorar",
+  16
+ ],
+ [
+  3,
+  "Cuando cuatro ejemplos comparten los mismos pesos",
+  20
+ ],
+ [
+  4,
+  "Cinco letras, seis bytes y una discusión entre equipos",
+  15
+ ],
+ [
+  4,
+  "La palabra correcta en el lugar equivocado",
+  13
+ ],
+ [
+  4,
+  "Del identificador de entrada al texto recuperado",
+  19
+ ],
+ [
+  5,
+  "La búsqueda que terminó en un componente duplicado",
+  16
+ ],
+ [
+  5,
+  "De elegir los ejes a aprender una geometría",
+  16
+ ],
+ [
+  5,
+  "Cómo se evalúa una lista cuando hay varias respuestas aceptables",
+  20
+ ],
+ [
+  6,
+  "Dos botones iguales y una historia diferente",
+  17
+ ],
+ [
+  6,
+  "Una cabeza de atención calculada de principio a fin",
+  16
+ ],
+ [
+  6,
+  "Tres maneras de organizar un Transformer",
+  21
+ ],
+ [
+  7,
+  "La noche en que un asistente prometió demasiado",
+  17
+ ],
+ [
+  7,
+  "Qué hace falta para convertir un continuador de texto en un asistente",
+  16
+ ],
+ [
+  7,
+  "Desde el primer byte hasta la última línea de React",
+  20
+ ],
+ [
+  8,
+  "Una pregunta que necesita una biblioteca y otra que necesita una consulta",
+  16
+ ],
+ [
+  8,
+  "El buscador que empieza por las palabras",
+  15
+ ],
+ [
+  8,
+  "Qué entra en el contexto y cómo se sostiene una afirmación",
+  17
+ ]
+]
+const roman = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
+const chapters = [1,1,1,1,1,1,2,2,2,2]
+for(const [n,name,time] of added){chapters.push(n);names.push(name);minutes.push(time)}
 const number = i => String(i+1).padStart(2,'0')
 el('sessions').innerHTML = names.map((name,i) =>
-  '<a class="row" href="#sesion-'+number(i)+'"><b>'+number(i)+'</b><strong>'+name+'</strong><span>Cap. '+(i<6?'I':'II')+' · '+minutes[i]+' min</span></a>'
+  '<a class="row" href="#sesion-'+number(i)+'"><b>'+number(i)+'</b><strong>'+name+'</strong><span>Cap. '+roman[chapters[i]]+' · '+minutes[i]+' min</span></a>'
 ).join('')
 
+el('chapter').onchange=()=>{
+  const chapter=Number(el('chapter').value)
+  Array.from(el('sessions').children).forEach((row,i)=>row.hidden=chapter>0 && chapters[i]!==chapter)
+}
 const synth = window.speechSynthesis
 const play = el('play'), seek = el('seek'), speed = el('speed')
 let chunks = [], active = false, generation = 0, request = 0
@@ -57,10 +156,10 @@ speed.onchange = () => {if(active){pause();speak()}}
 window.addEventListener('pagehide',pause)
 async function route(){
   const seq = ++request
-  const code = location.hash.match(/^#sesion-(0[1-9]|10)$/)?.[1]
+  const code = location.hash.match(/^#sesion-([0-9]{2})$/)?.[1]
   document.querySelectorAll('nav a').forEach(link=>link.classList.toggle('active',link.hash===(code?'#escuchar':location.hash)))
   pause()
-  if(!code){el('player').hidden=true;return}
+  if(!code || !names[Number(code)-1]){el('player').hidden=true;return}
   el('player').hidden=false
   el('title').textContent=code+' · '+names[Number(code)-1]
   el('player').scrollIntoView()
