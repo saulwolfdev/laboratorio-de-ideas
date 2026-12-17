@@ -422,15 +422,54 @@ audio.onloadedmetadata=()=>{
   audio.playbackRate=Number(speed.value)
 }
 audio.ontimeupdate=audio.onpause=guardar
-audio.onended=()=>{guardar();el('status').textContent='Sesión terminada.'}
+const continuo=el('continuar')
+continuo.checked=recall('norte:continuar')!=='no'
+continuo.onchange=()=>{try{localStorage.setItem('norte:continuar',continuo.checked?'si':'no')}catch{}}
+const nav=window.navigator
+const media=nav?.mediaSession
+function estado(s){if(media){try{media.playbackState=s}catch{}}}
+function activar(){
+  const id=solicitud
+  audio.play().catch(()=>{
+    if(id===solicitud)el('status').textContent='Tu navegador requiere que toques reproducir para continuar.'
+  })
+}
+function mover(delta){
+  const i=Number(actual)-1+delta
+  if(!actual || !names[i])return
+  history.replaceState(null,'','#sesion-'+number(i))
+  return route(true)
+}
+audio.onplay=()=>{
+  estado('playing')
+  el('status').textContent=''
+  try{if(nav?.audioSession)nav.audioSession.type='playback'}catch{}
+}
+audio.onpause=()=>{guardar();estado('paused')}
+audio.onended=()=>{
+  guardar()
+  if(continuo.checked && names[Number(actual)])return mover(1)
+  estado('paused')
+  el('status').textContent=names[Number(actual)]?'Sesión terminada.':'Terminaste el libro.'
+}
+document.addEventListener?.('visibilitychange',guardar)
+if(media){
+  for(const [accion,fn] of Object.entries({
+    play:activar,pause:()=>audio.pause(),nexttrack:()=>mover(1),previoustrack:()=>mover(-1),
+    seekto:e=>{if(Number.isFinite(e.seekTime))audio.currentTime=e.seekTime},
+    seekbackward:e=>{audio.currentTime=Math.max(0,audio.currentTime-(e.seekOffset||15))},
+    seekforward:e=>{if(Number.isFinite(audio.duration))audio.currentTime=Math.min(audio.duration,audio.currentTime+(e.seekOffset||15))}
+  }))try{media.setActionHandler(accion,fn)}catch{}
+}
 audio.onerror=()=>{if(actual)el('status').textContent='No se pudo cargar el audio. Probá descargar el MP3 o abrir el texto.'}
 el('stop').onclick=()=>{audio.pause();audio.currentTime=0;guardar()}
 window.addEventListener('pagehide',guardar)
-async function route(){
+async function route(avanzar=false){
   const seq=++solicitud
   const code=location.hash.match(/^#sesion-([0-9]{2})$/)?.[1]
   document.querySelectorAll('nav a').forEach(link=>link.classList.toggle('active',link.hash===(code?'#escuchar':location.hash)))
-  audio.pause();guardar();actual=''
+  if(avanzar!==true)audio.pause()
+  guardar();actual=''
   if(!code || !names[Number(code)-1]){el('player').hidden=true;return}
   const i=Number(code)-1
   el('player').hidden=false
@@ -445,9 +484,11 @@ async function route(){
   const url='/audio/'+code+'.mp3'
   el('descarga').href=url
   el('descarga').download='Norte-'+code+'.mp3'
+  if(avanzar===true){try{localStorage.removeItem('norte:mp3:'+code)}catch{}}
   audio.src=url
   actual=code
   audio.load()
+  if(avanzar===true)activar()
   if(window.navigator?.mediaSession && window.MediaMetadata){
     try{window.navigator.mediaSession.metadata=new MediaMetadata({title:titulo,artist:'Norte Tecnológico',album:'Capítulo '+chapters[i]})}catch{}
   }
@@ -459,7 +500,7 @@ async function route(){
     if(seq===solicitud)el('transcript').textContent=t
   }catch{if(seq===solicitud)el('transcript').textContent='Texto no disponible.'}
 }
-window.addEventListener('hashchange',route)
+window.addEventListener('hashchange',()=>route())
 route()
 // Cortes de un toro ondulado, proyectados en dos dimensiones.
 for(let i=0;i<86;i++){

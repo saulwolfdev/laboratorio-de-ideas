@@ -71,12 +71,13 @@
 </section>
 <section id="escuchar">
 <div class="heading"><h2>Escuchar</h2><small>85 sesiones</small></div>
-<p>Voz masculina sintética en español. Elegí una sesión e iniciá el audio antes de bloquear la pantalla. También podés descargar el MP3 para escucharlo sin conexión.</p>
+<p>Voz masculina sintética en español. Tocá reproducir antes de bloquear la pantalla. La siguiente sesión empieza automáticamente. También podés descargar el MP3 para escucharlo sin conexión.</p>
 <div id="player" hidden>
 <strong id="title"></strong>
 <audio controls preload="metadata" id="narracion" style="display:block;width:100%;margin:16px 0"></audio>
 <div class="controls"><a id="descarga" style="font-weight:bold;color:var(--blue)" download>Descargar MP3 ↓</a><button id="stop">Reiniciar</button>
 <select id="speed" aria-label="Velocidad"><option>0.9</option><option selected>1</option><option>1.15</option><option>1.3</option><option>1.5</option></select> ×</div>
+<label><input id="continuar" type="checkbox" checked> Continuar con la siguiente sesión</label>
 <div id="status" role="status"></div>
 <div class="switch"><a id="prev">← Anterior</a><a id="next">Siguiente →</a></div><details><summary>Ver texto</summary><div id="transcript"></div></details>
 </div>
