@@ -1,0 +1,97 @@
+<p>En una entrevista te preguntan por qué elegiste MongoDB para un producto con inteligencia artificial. Podrías contestar que trabajás en JavaScript y te resulta familiar leer documentos. Es una razón legítima para aprender rápido, aunque todavía no explica si el diseño va a resistir un cambio de negocio. Probá una respuesta distinta. «Empecé por las tres operaciones que necesita la pantalla, definí qué cambios debían ocurrir juntos y comprobé qué pasaba si dos personas editaban al mismo tiempo». Ahora tenés una conversación de arquitectura.</p>
+<p>En este capítulo empezamos con MongoDB porque te permite aprovechar tu experiencia con objetos y APIs. Después vamos a mirar la misma decisión desde Cloud Firestore, PostgreSQL y Supabase. La meta es que puedas distinguir una base de datos, una plataforma de servicios y una estrategia de búsqueda. Una aplicación que usa un modelo de lenguaje no necesita automáticamente una base vectorial. Una aplicación que usa React tampoco está obligada a elegir una base documental.</p>
+<h3 id="v56-de-la-pantalla-a-las-consultas">De la pantalla a las consultas</h3>
+<p>Fraternity App presenta un grupo, un período y una lista de cuotas. Una persona necesita abrir las cuotas que requieren revisión, preparar borradores de saldo y detectar si una cuota cambió mientras editaba un texto. La primera consulta filtra por organización, grupo, período y situación. La segunda recupera datos de una cuota concreta dentro del alcance permitido. La tercera compara una versión conocida con la versión vigente. Ninguna necesita entender semejanzas semánticas.</p>
+<p>Aparece una petición nueva. «¿Qué hacemos si una persona presenta un comprobante dividido en dos transferencias?». Ahora la respuesta puede depender de un procedimiento documentado en un manual. Es razonable buscar el instructivo por términos y significado, mostrar su vigencia y citar el fragmento correspondiente. Sigue siendo otra operación. Recuperar la regla dice qué corresponde hacer. Determinar si dos transferencias ya se imputaron a la misma cuota exige consultar registros específicos.</p>
+<p>Separar estas preguntas reduce el contexto que recibe el modelo y evita que una coincidencia aproximada se convierta en un saldo. Podés guardar documentos operativos y material de consulta bajo una misma infraestructura si te conviene. Lo importante es distinguir la fuente de verdad, la forma de búsqueda y el permiso de cada operación.</p>
+<h3 id="v56-un-documento-por-cuota">Un documento por cuota</h3>
+<p>Un documento es una unidad de datos con campos y valores. Puede incluir objetos anidados y arreglos. Para el laboratorio vamos a representar una cuota mediante un documento con su situación actual. Es una proyección destinada a la lectura de la pantalla. La palabra proyección significa que seleccionamos y organizamos una parte de la información de origen para responder eficientemente a una necesidad. Un registro contable completo necesitaría conservar movimientos, correcciones y evidencia histórica que acá dejamos fuera.</p>
+<pre class="json"><code>{
+  &quot;_id&quot;: &quot;cuota-sur-azul-2026-11-rio&quot;,
+  &quot;organizacion&quot;: &quot;sur&quot;,
+  &quot;grupo&quot;: &quot;azul&quot;,
+  &quot;periodo&quot;: &quot;2026-11&quot;,
+  &quot;personaId&quot;: &quot;p-rio&quot;,
+  &quot;concepto&quot;: &quot;mensualidad&quot;,
+  &quot;alias&quot;: &quot;Río&quot;,
+  &quot;cargo&quot;: 10000,
+  &quot;imputado&quot;: 6000,
+  &quot;moneda&quot;: &quot;ARS&quot;,
+  &quot;enRevision&quot;: false,
+  &quot;version&quot;: 4
+}</code></pre>
+<p>La identidad de la persona es estable mientras el alias puede cambiar. Elegimos guardar una copia del alias para evitar una segunda consulta en esta pantalla. ¿Qué significa esa copia? Si representa el alias vigente, necesitás actualizarla cuando cambie el perfil. Si representa el nombre utilizado al emitir la cuota, la copia histórica puede ser intencional. Las dos opciones son defendibles. La peor consiste en dejar indefinido su significado y permitir que dos equipos la usen de maneras incompatibles.</p>
+<p>¿Por qué no guardar todas las cuotas dentro de un único documento de organización? Para una demo con tres personas parece muy sencillo. Con el tiempo crecerían por cada grupo, período y concepto. Varias personas podrían competir por modificar el mismo registro gigante aunque trabajaran sobre asuntos distintos. Además, una vista de una sola cuota quedaría ligada a una estructura mucho mayor. Por el otro extremo, separar cada propiedad en un documento diferente haría costoso reconstruir una sola fila. Elegir el límite del documento implica observar qué datos se leen juntos, cuáles cambian juntos y cuánto pueden crecer.</p>
+<h3 id="v56-dos-índices-para-problemas-diferentes">Dos índices para problemas diferentes</h3>
+<p>Un índice es una estructura adicional que permite localizar registros sin recorrer necesariamente toda la colección. Pensá en un archivo físico ordenado por organización, después por período y finalmente por grupo. Es cómodo entrar con los primeros criterios y continuar dentro de un conjunto acotado. Resulta menos conveniente buscar únicamente por un alias que no participa del orden. El costo aparece cuando escribís. Cada cambio relevante puede requerir actualizar índices, que también ocupan espacio.</p>
+<p>En el laboratorio suponemos una cuota por persona, concepto, organización y período. Si alguien cambia de grupo a mitad de mes, esa elección evita emitir dos veces la misma obligación. Si el negocio permitiera varias cuotas del mismo concepto en un mes, tendrías que incluir un identificador de vencimiento o cuota parcial. La restricción debe representar una regla acordada.</p>
+<pre class="js"><code>// En mongosh, sobre una colección ficticia de laboratorio
+db.cuotas.createIndex(
+  { organizacion: 1, personaId: 1, concepto: 1, periodo: 1 },
+  { unique: true, name: &quot;una_obligacion&quot; }
+)
+
+db.cuotas.createIndex(
+  { organizacion: 1, grupo: 1, periodo: 1, enRevision: 1, _id: 1 },
+  { name: &quot;bandeja_revision&quot; }
+)
+
+db.cuotas.find(
+  { organizacion: &quot;sur&quot;, grupo: &quot;azul&quot;, periodo: &quot;2026-11&quot;, enRevision: true },
+  { alias: 1, version: 1 }
+).sort({ _id: 1 }).limit(20).explain(&quot;executionStats&quot;)</code></pre>
+<p>El primer índice protege la unicidad. El segundo acompaña una consulta de bandeja que ordena por identificador después de fijar los cuatro campos anteriores. El identificador da un orden estable, aunque en este ejemplo sus cadenas no representan necesariamente orden cronológico. Si querés mostrar primero los comprobantes más antiguos, incorporá la fecha de recepción y usá un identificador como desempate. Cambiar el orden visual de una tabla puede implicar cambiar la estrategia de acceso a datos.</p>
+<p>Cuando leas el plan de ejecución, compará cuántos documentos se examinaron con cuántos se devolvieron y observá si hubo una ordenación adicional. Probá con datos ficticios de distintos períodos y proporciones de revisiones. Con cuatro filas, recorrer la colección entera puede ser una decisión sensata del motor. No presentes una diferencia diminuta de milisegundos como una victoria universal. El ejercicio busca explicar por qué una consulta se comporta de cierta forma al crecer el conjunto.</p>
+<h3 id="v56-dos-personas-editan-al-mismo-tiempo">Dos personas editan al mismo tiempo</h3>
+<p>Río tiene una cuota en versión cuatro. Una operadora abre el registro para marcarlo en revisión y otra acaba de actualizarlo. Si la primera guarda una copia completa del documento que recibió, podría borrar el cambio de la segunda. Una forma de evitarlo es condicionar la escritura a que la versión siga coincidiendo. La escritura sobre un documento individual en MongoDB es atómica. Al incluir la versión esperada en el filtro y aumentarla en la misma modificación, limitamos qué escritor puede actuar sobre esa versión.</p>
+<pre class="js"><code>const cambio = db.cuotas.updateOne(
+  { _id: &quot;cuota-sur-azul-2026-11-rio&quot;,
+    organizacion: &quot;sur&quot;, grupo: &quot;azul&quot;, version: 4 },
+  { $set: { enRevision: true }, $inc: { version: 1 } }
+)
+print(cambio.matchedCount)</code></pre>
+<p>En tu colección de prueba, con el documento original cargado, ejecutá la operación dos veces. La primera encuentra una coincidencia y la segunda ya no encuentra la versión cuatro. El cero de la segunda respuesta puede significar varias cosas. El registro cambió, dejó de estar en ese grupo o ya no existe. La aplicación debe volver a consultar dentro del alcance permitido y resolver qué puede informar. Si perdió acceso, no reveles los datos nuevos para explicar el conflicto. Si conserva el acceso, mostrale la versión vigente y permitile decidir si su intención sigue teniendo sentido.</p>
+<p>El mecanismo funciona si las operaciones relevantes actualizan la versión de manera consistente. Si otro proceso cambia el saldo sin incrementarla, la protección es incompleta. También hay una frontera importante. Si además de modificar la cuota necesitás registrar un movimiento en otra colección y ambas cosas deben ocurrir juntas, la atomicidad de un documento ya no alcanza. Podrías utilizar una transacción multidocumento en una configuración que la admita o reorganizar el diseño alrededor de un registro de movimientos y una proyección reconstruible. Esta última puede demorar en actualizarse. La interfaz tendría que comunicar esa demora.</p>
+<h3 id="v56-cuándo-usar-firebase-y-qué-significa-comparar-con-supabase">Cuándo usar Firebase y qué significa comparar con Supabase</h3>
+<p>Firebase agrupa varios servicios. Para hacer una comparación concreta vamos a hablar de Cloud Firestore, su base de datos documental. Un equipo que ya trabaja con autenticación de Firebase y necesita escuchar cambios en pantallas abiertas puede encontrar conveniente integrar documentos y suscripciones del mismo entorno. A cambio, necesita diseñar rutas de acceso, índices y reglas que acompañen la estructura de las consultas. Si una pantalla escucha cambios constantemente, también conviene medir cuántas lecturas genera y qué ocurre cuando la conexión se recupera.</p>
+<p>Imaginá que usás una transacción de Firestore para comprobar un estado y modificarlo. La función de transacción puede volver a ejecutarse si hay cambios concurrentes en los documentos leídos. No coloques adentro una llamada paga al modelo ni un mensaje externo. Repetir el cálculo es una cosa. Repetir un efecto fuera de la base es otra. Prepará el resultado que debe quedar persistido y diseñá por separado cualquier operación externa con su propia identidad y recuperación.</p>
+<p>PostgreSQL es un motor relacional. Sus tablas, claves y restricciones permiten representar relaciones explícitas. Supabase ofrece una plataforma alrededor de PostgreSQL con servicios adicionales. Si elegís Supabase seguís tomando decisiones sobre tablas, índices y políticas del motor. Por eso comparar MongoDB, Firebase, PostgreSQL y Supabase como si fueran cuatro piezas intercambiables del mismo nivel puede confundirte. Preguntá primero qué modelo de datos necesitás y después quién se hará cargo de alojarlo, exponerlo y administrarlo.</p>
+<h3 id="v56-el-mismo-dominio-visto-desde-una-relación">El mismo dominio visto desde una relación</h3>
+<p>Supongamos que una transferencia puede aplicarse a varias cuotas y una cuota puede recibir varias transferencias. Esa relación de muchos a muchos te obliga a representar una asignación con su propio importe. En una base relacional podés hacerla visible mediante una tabla intermedia. El ejemplo usa claves compuestas para conservar la organización en ambos extremos. Los importes se expresan en una unidad entera acordada y el laboratorio asume una moneda común.</p>
+<pre class="sql"><code>CREATE TABLE cuota (
+  org text NOT NULL,
+  id text NOT NULL,
+  cargo bigint NOT NULL CHECK (cargo &gt;= 0),
+  PRIMARY KEY (org, id)
+);
+
+CREATE TABLE pago (
+  org text NOT NULL,
+  id text NOT NULL,
+  importe bigint NOT NULL CHECK (importe &gt; 0),
+  PRIMARY KEY (org, id)
+);
+
+CREATE TABLE asignacion (
+  org text NOT NULL,
+  pago_id text NOT NULL,
+  cuota_id text NOT NULL,
+  importe bigint NOT NULL CHECK (importe &gt; 0),
+  PRIMARY KEY (org, pago_id, cuota_id),
+  FOREIGN KEY (org, pago_id) REFERENCES pago(org, id),
+  FOREIGN KEY (org, cuota_id) REFERENCES cuota(org, id)
+);</code></pre>
+<p>La clave compuesta de asignación permite una fila por par dentro de la organización. Las referencias exigen que ambos extremos existan en esa organización. Hay algo que el ejemplo todavía no resuelve. Una transferencia de seis mil podría recibir dos asignaciones de cuatro mil a cuotas distintas. Ambas filas serían positivas y tendrían referencias válidas. Para evitar exceder el total necesitás controlar el conjunto y la concurrencia, por ejemplo mediante una operación transaccional que bloquee el pago correspondiente, compruebe asignaciones existentes y escriba la nueva siguiendo un protocolo común. Una restricción de fila no reemplaza esa regla.</p>
+<p>En una plataforma que expone tablas al cliente, revisá además quién puede leer o editar cada fila. Las políticas de seguridad por fila de PostgreSQL permiten restringir operaciones según la identidad y el contexto. Probá dos organizaciones y un usuario sin membresía. No des por hecho que una condición escrita en el filtro de React protege la tabla. Y si un servicio utiliza una identidad privilegiada que puede omitir políticas, la validación explícita de alcance en ese servicio sigue siendo crucial.</p>
+<h3 id="v56-qué-recordar-y-qué-volver-a-calcular">Qué recordar y qué volver a calcular</h3>
+<p>En una aplicación con IA aparecen objetos nuevos que conviene clasificar. Los documentos de procedimiento tienen autor, fecha y versión. Los vectores derivados se pueden volver a generar si conservás el texto, la política de fragmentación y la identificación del modelo. El estado de revisión requiere un origen confiable. Una sugerencia generada puede ser efímera. Un borrador que alguien editó tiene trabajo humano y quizá merezca persistencia con una política de acceso y retención. No guardes automáticamente todas las conversaciones solo porque existe un campo de texto disponible.</p>
+<p>Si reemplazás el modelo de embeddings, prepará una colección o índice separado para la nueva representación, evaluá consultas conocidas y conservá una forma de volver al sistema anterior. Dos modelos pueden producir vectores con la misma cantidad de dimensiones y aun así utilizar espacios incompatibles. La igualdad de longitud permite hacer una operación matemática. No demuestra que el resultado tenga un significado útil.</p>
+<h3 id="v56-una-decisión-escrita-que-pueda-cambiar">Una decisión escrita que pueda cambiar</h3>
+<p>Para Fraternity App, empezaría el ejercicio con MongoDB, documentos por cuota, filtros explícitos y versiones para detectar cambios. Agregaría una evaluación relacional si aparecen asignaciones cruzadas, conciliaciones complejas e informes que requieren combinar varias entidades continuamente. En GIRA, si ya hay un catálogo operativo sobre Firestore, primero mediría el comportamiento actual y el costo de mantenimiento. Cambiar de base solo para sumar un asistente puede multiplicar los problemas que tenés que resolver.</p>
+<p>Usá este encargo en el laboratorio.</p>
+<blockquote>
+<p>Tomá la misma consulta de revisión y proponé dos implementaciones detrás de una función de repositorio. Usá un arreglo local y MongoDB. Especificá qué devuelve cada una ante un grupo vacío, una versión anterior y una cuenta ajena. Separá los ensayos de rendimiento de las pruebas de corrección. Documentá una condición concreta que justificaría evaluar PostgreSQL.</p>
+</blockquote>
+<p>Probá el mismo conjunto de casos contra las dos implementaciones. Si el arreglo devuelve tres filas y MongoDB dos, investigá antes de conectar un modelo. Puede haber una diferencia de mayúsculas, un período mal normalizado o un alias duplicado. El aprendizaje transferible consiste en descubrir cuál de esas diferencias altera una promesa que ya le hiciste a la persona en la pantalla.</p>
+<h3 id="v56-lecturas-técnicas">Lecturas técnicas</h3>
+<p><a href="https://www.mongodb.com/docs/manual/core/write-operations-atomicity/">Atomicidad en MongoDB</a> · <a href="https://firebase.google.com/docs/firestore/manage-data/transactions">Transacciones de Firestore</a> · <a href="https://www.postgresql.org/docs/current/ddl-constraints.html">Restricciones de PostgreSQL</a> · <a href="https://supabase.com/docs/guides/database/postgres/row-level-security">Políticas por fila en Supabase</a></p>

@@ -1,0 +1,11 @@
+:root{--lima:#bef264;--bosque:#24532a;--papel:#fafaf5;--carbon:#161b17}
+main{--superficie:var(--papel);--texto:var(--carbon);--accion:var(--bosque);--sobre-accion:var(--papel);
+  background:var(--superficie);color:var(--texto);padding:clamp(1rem,4vw,3rem);font:1rem/1.5 system-ui;min-height:90vh}
+main[data-tema=noche]{--superficie:var(--carbon);--texto:var(--papel);--accion:var(--lima);--sobre-accion:var(--carbon)}
+main article, main form{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid}
+main article h2{flex:1 1 12rem;margin:0;font-size:1.2rem;overflow-wrap:anywhere}
+main article.amplia h2{flex-basis:100%;font-size:1.7rem}
+main button,main input{box-sizing:border-box;max-width:100%;padding:.8rem;font:inherit;border-radius:.6rem;border:1px solid}
+main button{background:var(--accion);color:var(--sobre-accion);cursor:pointer}
+main button:disabled{color:inherit;background:transparent;cursor:default}
+main :focus-visible{outline:3px solid var(--texto);outline-offset:3px}

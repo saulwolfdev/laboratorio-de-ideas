@@ -1,0 +1,71 @@
+<p>Durante tres entregas consecutivas encontraste el mismo problema. Una tarjeta nueva funciona con el nombre corto del ejemplo, con stock disponible y sobre fondo oscuro. Al probar un nombre de varias palabras la acción se desplaza. Al cambiar al tema claro desaparece el indicador de foco. Al agotarse la bebida el botón conserva su color activo. Cada vez escribís una explicación diferente, compartís las mismas capturas de referencia y pedís que revisen las mismas condiciones. Llegó el momento de estudiar qué parte de tu trabajo se puede empaquetar.</p>
+<p>En este bloque vamos a llamar skill a una capacidad de trabajo expresada mediante instrucciones reutilizables y, cuando haga falta, recursos o código auxiliar. Si el asistente reconoce un formato específico, podrás adaptar la presentación a ese entorno. El núcleo puede vivir en un documento común que una persona o un modelo puedan consultar. La habilidad que queremos conservar es revisar una tarjeta de GIRA antes de permitir su integración.</p>
+<h3 id="v48-una-frontera-importante-entre-cuatro-cosas-parecidas">Una frontera importante entre cuatro cosas parecidas</h3>
+<p>El pedido del día indica qué querés revisar. La guía del repositorio define las convenciones generales. La skill describe el procedimiento de revisión de una familia de componentes. Una herramienta concreta puede abrir una historia de Storybook, inspeccionar un árbol de elementos o tomar una captura. Si el entorno cambia, la herramienta que produce la captura podría ser otra. El procedimiento todavía necesita saber qué comparar y cómo interpretar lo que encontró.</p>
+<p>Pensá en una imprenta. El cliente encarga un afiche. El estudio tiene normas para nombrar archivos y conservar originales. La revisión previa a impresión tiene una secuencia aprendida de comprobaciones y tolerancias. El programa que permite inspeccionar las separaciones de color es una herramienta. Instalarlo no enseña por sí solo a decidir si la pieza está lista para producirse. En frontend pasa algo parecido. Una comparación automática puede señalar miles de píxeles diferentes y aun así necesitar que alguien interprete si corresponden a un defecto o a una modificación esperada.</p>
+<p>La primera decisión de diseño de una skill es su alcance de activación. Si escribís «usá esto cada vez que cambie cualquier archivo», una modificación de documentación podría terminar abriendo el navegador y revisando toda la biblioteca. Si escribís «solo cuando cambie Producto», una modificación del token de superficie podría alterar la tarjeta sin tocar su archivo. Definí la capacidad en función del comportamiento afectado y documentá las dependencias que justifican activarla.</p>
+<h3 id="v48-preparar-un-caso-de-referencia">Preparar un caso de referencia</h3>
+<p>Tomemos el taller publicado. Hay dos variantes, dos temas y varios estados de compra. Con inventario dos y cantidad cero podemos agregar. Con inventario dos y cantidad uno queda una unidad disponible. Con inventario dos y cantidad dos alcanzamos el máximo. Con cero y cero el producto está agotado. Si cruzamos dos variantes, dos temas y cuatro estados, tenemos dieciséis combinaciones. Si además usamos dos anchos de pantalla y dos largos de nombre, llegamos a sesenta y cuatro. La multiplicación sirve para descubrir el costo del procedimiento antes de construirlo.</p>
+<p>¿Hace falta observar sesenta y cuatro capturas ante cada cambio? Depende de qué cambió y qué daño querés detectar. Si tocaste la regla de cantidad, priorizá pruebas de transición que pasen de cero a una unidad, después a dos y finalmente intenten agregar una tercera. Si tocaste el espaciado, usá primero la variante compacta, el ancho menor y el nombre más largo. Si cambiaste un color semántico, revisá las dos combinaciones de superficie y texto donde se aplica. Conservá una revisión más amplia para cambios transversales y registrá qué combinaciones quedaron afuera.</p>
+<p>Este razonamiento se puede expresar como una estrategia de cobertura. Elegís casos por el defecto que tienen oportunidad de revelar. Una presión larga sobre Agregar y una captura del estado final pueden conducir a la misma imagen, pero solamente una prueba de eventos te cuenta si hubo varias solicitudes intermedias. De la misma manera, dos capturas idénticas no indican si una persona pudo llegar al botón con teclado.</p>
+<h3 id="v48-escribir-una-primera-versión-del-procedimiento">Escribir una primera versión del procedimiento</h3>
+<p>En una carpeta de práctica, creá un documento llamado revisar-tarjeta.md. La siguiente versión es un formato de equipo legible y portable. Podés usarla sin instalar extensiones. Si la conectás con un sistema de descubrimiento automático, revisá las condiciones que exige ese entorno y conservá este procedimiento como fuente.</p>
+<pre class="md"><code># Revisar tarjeta de catálogo
+
+## Cuándo usar
+Cuando cambia una tarjeta, una acción de compra o un token que la afecta.
+
+## Material necesario
+- Revisión del código y decisión de producto.
+- Variantes y temas disponibles.
+- Datos ficticios, caso extremo y estados de inventario.
+- Forma de acceder a la interfaz o declaración de su ausencia.
+
+## Procedimiento
+1. Identificá qué comportamiento podría romper el cambio.
+2. Elegí casos y explicá qué falla busca cada uno.
+3. Diferenciá lectura de código, ejecución y observación visual.
+4. Repetí el recorrido con teclado cuando haya interacción.
+5. Compará hallazgos con la decisión de producto.
+
+## Entrega
+Por hallazgo indicá escenario, expectativa, observación y evidencia.
+Listá las comprobaciones pendientes. No modifiques el componente.</code></pre>
+<p>La última frase separa revisión y corrección. Si la misma ejecución encuentra el defecto, lo corrige y reemplaza la referencia con la que debía compararlo, puede borrar la evidencia de lo que sucedió. Para este ejercicio mantenemos la revisión en lectura. Una tarea posterior recibe el hallazgo reproducible y puede proponer un cambio acotado. En sistemas donde ambas fases están automatizadas, conservá las evidencias antes y después y una decisión independiente sobre la nueva referencia.</p>
+<h3 id="v48-dejar-el-trabajo-repetitivo-en-manos-del-código">Dejar el trabajo repetitivo en manos del código</h3>
+<p>La selección inicial de estados de compra admite una comprobación mecánica. Vamos a producir las dieciséis combinaciones de la revisión básica. El array de estados incluye una expectativa escrita por el equipo. Si derivaras esa expectativa mediante la misma función de la aplicación que querés evaluar, una falla compartida podría pasar inadvertida.</p>
+<pre class="js"><code>const estados = [
+  { stock: 2, cantidad: 0, accion: &#39;Agregar&#39; },
+  { stock: 2, cantidad: 1, accion: &#39;Agregar&#39; },
+  { stock: 2, cantidad: 2, accion: &#39;Máximo alcanzado&#39; },
+  { stock: 0, cantidad: 0, accion: &#39;Sin stock&#39; }
+]
+const casos = []
+for (const tema of [&#39;dia&#39;, &#39;noche&#39;]) {
+  for (const variante of [&#39;compacta&#39;, &#39;amplia&#39;]) {
+    for (const estado of estados) {
+      casos.push({ tema, variante, ...estado })
+    }
+  }
+}
+if (casos.length !== 16) throw Error(&#39;Revisá la matriz básica&#39;)
+console.table(casos)</code></pre>
+<p>Este fragmento genera casos. Para convertirlos en pruebas hace falta construir la tarjeta con cada entrada y observar la acción. El taller ofrece botones que te permiten recorrerlos a mano. Una historia aislada de Storybook puede preparar los datos directamente. Una prueba de comportamiento puede empezar en cero y llegar al estado deseado mediante eventos. Elegí el método según la pregunta. Iniciar con dos unidades comprueba la apariencia del límite. Llegar a dos mediante dos acciones comprueba también el recorrido.</p>
+<p>En una ficha de resultados podés registrar que el nombre esperado del botón en estado agotado es Sin stock y el mensaje descriptivo es Agotado. Ambos textos aparecen en el taller con funciones diferentes. Un chequeo que busca cualquier aparición de la palabra Agotado en la página podría aprobar aunque el botón permaneciera habilitado. Dirigí la comprobación al elemento correspondiente y a su estado de interacción.</p>
+<h3 id="v48-ensayar-la-skill-antes-de-confiar-en-ella">Ensayar la skill antes de confiar en ella</h3>
+<p>Prepará una copia de práctica con tres cambios deliberados, de a uno. En el primero, dejá la acción disponible cuando el máximo ya está alcanzado. En el segundo, reemplazá el color del texto de la acción por el mismo color que su fondo. En el tercero, reiniciá la cantidad al cambiar de variante. Guardá también una copia sin esos cambios. Si la revisión marca todas las copias como defectuosas, te va a costar distinguir problemas reales del ruido. Si solo encuentra el primer defecto, probablemente esté observando el estado del botón sin mirar el contraste ni las transiciones.</p>
+<p>Un ensayo útil incluye además una condición de información insuficiente. Entregale al agente el código y quitale el acceso a un navegador. Una respuesta responsable debería poder identificar riesgos a partir de la lectura y dejar pendiente la observación visual. Si afirma que comprobó el foco recorriendo la página, pedile la evidencia de ejecución. Repetí la prueba con una captura estática y sin código. Ahora puede describir jerarquía y recortes visibles, pero no garantizar que un botón responda al teclado.</p>
+<p>Registrá la proporción de defectos preparados que encontró, cuántos avisos incorrectos produjo y cuánto trabajo humano necesitaste para reproducir cada hallazgo. Si la prueba detectó dos de los tres defectos introducidos, sabés qué pasó en ese ensayo. Evitá convertir ese resultado en una afirmación sobre todos los defectos futuros. La habilidad puede funcionar muy bien con tus ejemplos y fallar con una traducción, un tamaño de fuente distinto o un nuevo estado del inventario.</p>
+<h3 id="v48-cómo-invocarla-en-dos-entornos">Cómo invocarla en dos entornos</h3>
+<p>Para una revisión de Figma, probá esta instrucción.</p>
+<blockquote>
+<p>Aplicá revisar-tarjeta al cambio de superficie de compra. Revisá solo la copia de diseño autorizada. Compará el rol de acción y el texto que se apoya sobre ella en ambos temas. Identificá variantes desvinculadas y estados sin representación. Separá las propiedades que pudiste inspeccionar de lo que requiere una implementación navegable.</p>
+</blockquote>
+<p>Para una revisión en React, usá esta otra.</p>
+<blockquote>
+<p>Aplicá el mismo procedimiento a la ficha montada. Empezá con cantidad uno, cambiá a la variante amplia, alterná el tema y agregá la segunda unidad. Registrá qué conserva el carrito, cómo queda la acción y dónde termina el foco. Si solo tenés acceso al código, devolvé la hipótesis y el recorrido que falta ejecutar.</p>
+</blockquote>
+<p>El procedimiento común hace visibles las diferencias de evidencia. Un componente de Figma puede declarar una variante denominada deshabilitada. El navegador necesita que la acción realmente impida la operación y que la información siga siendo comprensible. El equipo necesita ambos resultados para discutir si el sistema es consistente.</p>
+<h3 id="v48-cuándo-retirar-una-instrucción">Cuándo retirar una instrucción</h3>
+<p>Supongamos que un mes después agregaste una prueba automatizada robusta para la cantidad. Si el agente sigue repitiendo manualmente todos los cálculos en cada revisión, estás pagando dos veces por una parte del trabajo. Podés cambiar el procedimiento para exigir la salida del test en la revisión adecuada y usar el tiempo restante en las transiciones y las consecuencias visuales. Si el test falla, la skill vuelve a pedir una reproducción más detallada.</p>
+<p>Una buena capacidad reutilizable se parece a una práctica de equipo que aprende de sus incidentes. Algunas observaciones merecen convertirse en pruebas permanentes. Otras sirven para una sola versión. Mirá regularmente cuánto tarda la revisión, qué problemas encuentra y qué problemas se escaparon. Cuando un procedimiento deja de detectar cuestiones relevantes, revisalo o retiralo. Mantener una biblioteca de instrucciones tiene sentido mientras ayude a tomar decisiones mejores sobre el producto.</p>

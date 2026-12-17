@@ -1,0 +1,112 @@
+<h3 id="v31-lo-que-la-persona-espera-al-tocar-un-botón">Lo que la persona espera al tocar un botón</h3>
+<p>En la portada de GIRA aparece una limonada recomendada. La agregás, entrás en la categoría de bebidas y volvés a encontrarla. La tarjeta de la categoría muestra una unidad, el encabezado también y el resumen del pedido indica una unidad de la misma bebida. Aunque la interfaz te ofreció tres lugares para mirar la compra, para vos hubo una sola decisión. El desafío de la arquitectura es conseguir que esa intuición siga siendo cierta cuando aparecen filtros, recomendaciones, búsquedas por voz y respuestas generadas por un modelo.</p>
+<p>Imaginá una primera implementación. Cada tarjeta administra su propio contador. Para mantenerlos sincronizados, alguien escribe un efecto en cada tarjeta que avisa al encabezado cuando cambia el número. El encabezado recalcula el total y manda un evento a las demás tarjetas. El sistema parece funcionar con un producto en pantalla. Cuando la misma limonada aparece en dos secciones, el encabezado cuenta dos veces la primera unidad. Acaba de confundir la cantidad de representaciones con la cantidad comprada.</p>
+<p>En el capítulo anterior trabajamos con claves para preservar la identidad dentro de una lista. Ahora necesitás resolver una pregunta distinta. ¿Qué parte del árbol sigue existiendo durante todo el tiempo que debe durar una decisión? Para este ejemplo la portada, la categoría y el resumen viven debajo de una misma página React. La página será dueña de las cantidades. Si más adelante la navegación reemplaza la página completa, tendremos que buscar otro lugar que sobreviva a esa navegación.</p>
+<h3 id="v31-qué-significa-componer">Qué significa componer</h3>
+<p>Diseñá primero la tarjeta sobre papel. Arriba aparece el nombre. Debajo, una indicación de disponibilidad. En el extremo inferior hay una zona de acciones. En el catálogo puede haber un botón para agregar. En el panel de comparación podría haber una casilla para seleccionar. En la confirmación quizá solo quieras mostrar la cantidad reservada. El nombre y la superficie comparten una estructura visual. Las acciones responden a decisiones diferentes.</p>
+<p>Una opción sería agregar a la tarjeta una propiedad booleana por cada uso. Es una solución razonable mientras los casos sean pocos y compatibles. Después de varias incorporaciones, el componente puede aceptar simultáneamente compra rápida, comparación, solo lectura y edición de cantidad. Si el equipo nunca definió qué pasa cuando las cuatro opciones están activas, la interfaz publicada depende del orden accidental de las condiciones.</p>
+<p>Componer permite describir una estructura estable y dejar un espacio para el contenido que varía. En React, las propiedades que recibe un componente se llaman props. Una de ellas, children, suele transportar aquello que el padre colocó dentro del componente. Para imaginarlo, pensá en una plantilla editorial con un área de fotografía de tamaño conocido. El editor entrega la fotografía. La plantilla define su ubicación. El mismo principio funciona con un control interactivo, aunque ahí también tenés que revisar el orden de lectura y el comportamiento del foco.</p>
+<pre class="jsx"><code>function Superficie({ nombre, children }) {
+  return (
+    &lt;article&gt;
+      &lt;h3&gt;{nombre}&lt;/h3&gt;
+      &lt;div&gt;{children}&lt;/div&gt;
+    &lt;/article&gt;
+  );
+}</code></pre>
+<p>Esta superficie puede alojar demasiadas cosas si la exponés sin límites. Por eso conviene distinguir la pieza interna flexible de la tarjeta pública que el agente está autorizado a utilizar. El equipo de diseño puede componer una tarjeta de compra y una de comparación usando la misma base. El modelo que elige una vista en tiempo de ejecución recibe un catálogo limitado a esas combinaciones comprobadas.</p>
+<h3 id="v31-el-viaje-de-una-intención-desde-el-hijo-al-padre">El viaje de una intención desde el hijo al padre</h3>
+<p>La página conoce la cantidad actual. La tarjeta muestra ese valor y recibe una función que puede llamar cuando alguien toca el botón. Esa función fue creada por el padre y viajó hacia abajo junto con los demás datos. Cuando el hijo la invoca, el padre procesa la intención y actualiza la cantidad. React calcula otra representación en la que los hijos reciben el dato actualizado. La expresión «el hijo le pasa el estado al padre» oculta lo más importante del recorrido. El hijo invoca una capacidad que el padre le entregó.</p>
+<p>Decidí con cuidado qué representa esa capacidad. Si le entregás al hijo una función que permite reemplazar todo el carrito, una tarjeta de limonada podría borrar una compra de agua. Si le entregás una función para pedir una unidad adicional de la bebida que ya tiene asignada, reducís el alcance del cambio y facilitás las pruebas. La misma idea apareció en el volumen II cuando definimos qué puede pedir una herramienta.</p>
+<pre class="jsx"><code>function Compra({ producto, cantidad, pedir }) {
+  const disponibles = Math.max(0, producto.stock - cantidad);
+  return (
+    &lt;Superficie nombre={producto.nombre}&gt;
+      &lt;p&gt;En tu carrito: {cantidad}&lt;/p&gt;
+      &lt;button onClick={pedir} disabled={disponibles === 0}&gt;
+        {producto.stock === 0 ? &#39;Agotado&#39;
+          : disponibles === 0 ? &#39;Máximo alcanzado&#39;
+          : &#39;Agregar &#39; + producto.nombre}
+      &lt;/button&gt;
+    &lt;/Superficie&gt;
+  );
+}</code></pre>
+<p>Observá la diferencia entre informar que se agotó el producto e informar que ya alcanzaste el máximo. En el segundo caso la persona ya tiene unidades en su carrito. Comunicar que no hay stock podría hacerle creer que perdió esas unidades. En un producto real faltaría explicar si el carrito reserva inventario o si la disponibilidad se confirma al finalizar. Ninguna etiqueta puede resolver una política comercial que todavía no fue acordada.</p>
+<h3 id="v31-una-página-que-controla-el-recorrido-completo">Una página que controla el recorrido completo</h3>
+<p>Usá los dos fragmentos anteriores junto con este tercero en un módulo JSX de práctica. Para mantener acotado el caso vamos a asumir un catálogo fijo de dos bebidas con identificadores únicos y cantidades válidas. La recomendación y la lista completa presentan la misma limonada.</p>
+<pre class="jsx"><code>import { useState } from &#39;react&#39;;
+
+const bebidas = [
+  { id: &#39;L1&#39;, nombre: &#39;Limonada&#39;, stock: 2 },
+  { id: &#39;A1&#39;, nombre: &#39;Agua&#39;, stock: 3 }
+];
+
+function agregarUnidad(actuales, producto) {
+  const cantidad = actuales[producto.id] ?? 0;
+  if (cantidad &gt;= producto.stock) return actuales;
+  return { ...actuales, [producto.id]: cantidad + 1 };
+}
+
+export default function Tienda() {
+  const [cantidades, cambiar] = useState({});
+  const [filtro, escribir] = useState(&#39;&#39;);
+
+  const total = Object.values(cantidades).reduce((a, b) =&gt; a + b, 0);
+  const visibles = bebidas.filter(p =&gt;
+    p.nombre.toLowerCase().includes(filtro.trim().toLowerCase())
+  );
+
+  function tarjeta(p) {
+    return (
+      &lt;Compra key={p.id} producto={p}
+        cantidad={cantidades[p.id] ?? 0}
+        pedir={() =&gt; cambiar(prev =&gt; agregarUnidad(prev, p))} /&gt;
+    );
+  }
+
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;GIRA&lt;/h1&gt;
+      &lt;p role=&quot;status&quot;&gt;Unidades en el carrito: {total}&lt;/p&gt;
+      &lt;section&gt;
+        &lt;h2&gt;Recomendación&lt;/h2&gt;
+        {tarjeta(bebidas[0])}
+      &lt;/section&gt;
+      &lt;section&gt;
+        &lt;h2&gt;Catálogo&lt;/h2&gt;
+        &lt;label&gt;Buscar
+          &lt;input value={filtro} onChange={e =&gt; escribir(e.target.value)} /&gt;
+        &lt;/label&gt;
+        {visibles.map(tarjeta)}
+        {!visibles.length &amp;&amp; &lt;p&gt;Sin coincidencias&lt;/p&gt;}
+      &lt;/section&gt;
+    &lt;/main&gt;
+  );
+}</code></pre>
+<p>El objeto de cantidades empieza vacío. La expresión que usa dos signos de pregunta lee cero cuando todavía no hay una entrada para ese identificador. Al pedir una unidad, el padre recibe el estado previo, busca la cantidad y produce otro objeto con la entrada modificada. Tanto la recomendación como el catálogo reciben el nuevo valor. El total se calcula recorriendo las cantidades del carrito. Mostrar una segunda o tercera copia de la misma tarjeta no modifica la suma.</p>
+<p>Probá este recorrido. Agregá una limonada desde recomendados y otra desde catálogo. Buscá agua. Mientras la limonada de catálogo está ausente, agregá un agua. Limpiá el campo. El total esperado es tres, las dos tarjetas de limonada muestran dos y el agua muestra uno. Si algún total cambia al filtrar, buscá una dependencia accidental entre el total y la colección de filas visibles.</p>
+<p>Hay una decisión pequeña pero relevante en el ejemplo. La función tarjeta devuelve elementos y se llama directamente para armar las filas. El tipo de componente efectivo sigue siendo Compra, definido fuera de la página. Si definieras una función de componente dentro de Tienda y la usaras como un tipo JSX nuevo en cada render, podrías provocar reinicios inesperados de estado local. Al revisar una extracción realizada por IA, verificá qué identidad está creando el cambio.</p>
+<h3 id="v31-extraer-comportamiento-sin-duplicar-la-compra">Extraer comportamiento sin duplicar la compra</h3>
+<p>Cuando un componente crece, un agente puede proponer un hook personalizado. Un hook es una función que participa en el mecanismo de React para administrar estado u otras capacidades del componente. Un hook personalizado agrupa esa lógica para poder usarla desde un componente o desde otro hook. El nombre empieza habitualmente con use, de manera que las herramientas puedan reconocer ese uso.</p>
+<pre class="jsx"><code>function useCarritoLocal() {
+  const [cantidades, cambiar] = useState({});
+  function agregar(producto) {
+    cambiar(prev =&gt; agregarUnidad(prev, producto));
+  }
+  return { cantidades, agregar };
+}</code></pre>
+<p>Si invocás este hook en el encabezado y también en el catálogo, obtenés dos estados separados. Extraer la receta permite repetir el comportamiento. La instancia de estado pertenece a cada invocación. Para conservar una sola compra, llamalo una vez en Tienda y distribuí sus resultados. Esta diferencia suele quedar oculta cuando el agente explica que «centralizó el estado en un hook». Pedile que dibuje cuántas veces se invoca y dónde vive cada valor.</p>
+<p>Los hooks de estado deben ejecutarse en un orden estable en cada render del componente. Si querés que cada fila tenga su propia expansión de detalles, extraé un componente de fila y llamá al hook en su nivel superior. Evitá llamar al hook de estado dentro del recorrido de un array cuyo tamaño cambia. Al filtrar, el orden de esas invocaciones dejaría de representar la misma secuencia de decisiones.</p>
+<p>Otro error habitual es conservar en un estado adicional el total de unidades y actualizarlo mediante un efecto cuando cambian las cantidades. Ahora existen dos registros de algo que ya podés calcular. Por un instante uno puede quedar viejo. En una lista pequeña es más sencillo derivar el total en cada render. Si algún día esa operación se vuelve costosa, medí cuánto tarda y evaluá una optimización sin perder de vista cuál sigue siendo la fuente de verdad.</p>
+<h3 id="v31-cuando-aparece-el-asistente">Cuando aparece el asistente</h3>
+<p>Una persona escribe «agregame dos limonadas». Ya tenés una acción para sumar unidades. ¿Debería el asistente ejecutar dos veces el mismo evento del botón? Imaginá que ya había una unidad en el carrito y quedan dos en total. La primera acción tendría éxito y la segunda quedaría bloqueada. Si el asistente confirma que agregó dos, el resumen mental de la persona difiere del carrito real.</p>
+<p>Una alternativa es introducir una operación de propuesta. Recibe identificador y cantidad solicitada, consulta cuánto hay en el carrito y devuelve una explicación de lo que se podría aceptar. En el caso anterior la explicación indica que entra una unidad adicional. La persona confirma ese ajuste. El programa vuelve a comprobar las condiciones y actualiza la cantidad aceptada. En el resumen de la conversación conviene diferenciar claramente «pediste dos adicionales», «se agregó una» y «ahora tenés dos». Tres cantidades válidas pueden significar cosas distintas.</p>
+<p>Ensayá esta variación con tu agente de programación.</p>
+<blockquote>
+<p>Leé la implementación de Tienda y Compra. Incorporá una propuesta de cantidad adicional y una confirmación explícita cuando solo haya disponibilidad parcial. La tarjeta debe seguir recibiendo un valor y una acción acotada. El filtro tampoco puede borrar la propuesta. Probá el caso de una unidad previa, dos adicionales pedidas y dos disponibles en total. Entregá el cálculo como función pura y explicá dónde verificarías de nuevo el inventario en una compra real.</p>
+</blockquote>
+<p>Una solución comprobable calcula primero el margen disponible como el máximo entre cero y el stock menos la cantidad existente. La cantidad proponible es el mínimo entre ese margen y lo pedido, una vez validado que lo pedido sea un entero positivo. Si el resultado es cero, informá que no se puede agregar. Si coincide con el pedido, seguí la política normal del producto. En el resto de los casos pedí confirmación indicando la diferencia. Si el inventario cambió mientras la persona leía, volvé a evaluar el pedido antes de aplicarlo.</p>
+<h3 id="v31-del-componente-al-sistema">Del componente al sistema</h3>
+<p>El diseño de una propiedad pública también define qué ejemplos mostrarías en Storybook. Para Compra prepará una historia con cero unidades en carrito, otra con una, otra en el máximo y otra sin existencias. En cada una podés comprobar qué ve la persona sin abrir el catálogo completo. Para probar la sincronización necesitás otra historia que monte al padre con sus dos representaciones. Una captura de la tarjeta aislada sería insuficiente para demostrar que hay un solo carrito.</p>
+<p>Este ejercicio deja una regla útil para Figma y React. Un estado visible en una variante de diseño merece una explicación sobre quién lo calcula. Una interacción dibujada merece una explicación sobre qué intención transmite. Un ejemplo de pantalla repetido merece una explicación sobre qué datos comparte con los demás. Cuando esas preguntas se resuelven, el agente recibe una estructura que puede implementar sin adivinar qué representa cada capa.</p>
+<p>En el siguiente capítulo el catálogo va a empezar a cambiar mientras lo mirás. Ahí vas a ver por qué tener una sola fuente para la intención de compra es compatible con recibir información externa que la contradice.</p>

@@ -1,0 +1,87 @@
+<p>«Tenés una pantalla en React. Una persona escribe una consulta, el sistema usa inteligencia artificial para elegir filtros y aparece una lista de productos. A veces, después de corregir el presupuesto, vuelven productos demasiado caros. ¿Cómo lo investigarías?»</p>
+<p>Dejá pasar unos segundos antes de responder. Si estás escuchando, intentá decir en voz alta cuál sería tu primera pregunta. Es probable que ya tengas una explicación preferida. Tal vez imaginaste una respuesta de red que llegó tarde. Tal vez recordaste una clausura de JavaScript que conservó un valor anterior. También cabe la posibilidad de que el modelo haya leído mal una corrección o de que el presupuesto se esté aplicando por unidad en lugar de al carrito completo. Todavía no tenemos evidencia para elegir.</p>
+<p>En una entrevista de ingeniería de producto, una respuesta útil convierte una escena ambigua en una secuencia de observaciones que permiten avanzar. Vamos a ensayar una entrevista completa usando el mismo problema. La entrevistadora va a cambiar algunas condiciones a mitad de camino. Tu trabajo consiste en conservar las reglas que siguen vigentes y revisar las decisiones que dependían de supuestos que ya cambiaron.</p>
+<h3 id="v68-primera-ronda-acordar-qué-significa-correcto">Primera ronda. Acordar qué significa correcto</h3>
+<p>Empezá por ubicar el momento exacto del fallo. «Cuando decís que vuelven productos caros, ¿el campo muestra el presupuesto nuevo y la lista recupera los resultados anteriores? ¿O también cambia el valor visible del filtro? ¿El presupuesto representa el total de la compra o el precio de una unidad?». Cada pregunta separa dos recorridos de depuración. Si el filtro visible vuelve al monto inicial, podrías investigar quién escribe en ese estado. Si el filtro permanece correcto y solo cambia la lista, revisarías la consulta, su clave de caché y las respuestas que llegaron.</p>
+<p>La entrevistadora responde que se trata del precio máximo de una unidad. La persona escribe doce mil y enseguida corrige a ocho mil. El campo sigue mostrando ocho mil. Durante un segundo aparecen resultados correctos y después vuelve un producto de once mil. Hay una pista temporal concreta. Pedí reproducir la escena con un catálogo fijo y dos respuestas controladas. La primera tarda novecientos milisegundos. La segunda tarda cien. Si el segundo pedido salió cincuenta milisegundos después del primero, su respuesta llega alrededor de los ciento cincuenta milisegundos desde el comienzo. La primera llega mucho después y podría sobrescribir el resultado correcto.</p>
+<p>El cálculo sencillo permite explicar una distinción de JavaScript. Lanzar una operación antes que otra establece el orden en que se iniciaron. La continuación de cada operación depende de cuándo se resuelve el trabajo que espera. Si todas las continuaciones actualizan el mismo estado, la última que termina puede imponerse aun cuando corresponda a una intención anterior.</p>
+<p>Es útil verbalizar tu nivel de certeza. «Tengo una hipótesis de carrera entre respuestas. La probaría forzando el orden de llegada y registrando el identificador del pedido que escribe en pantalla». Esa frase permite a la entrevistadora distinguir lo que sabés de lo que vas a intentar demostrar. Si la prueba resulta negativa, conservás un método para seguir.</p>
+<h3 id="v68-segunda-ronda-explicar-el-recorrido-de-un-evento-en-react">Segunda ronda. Explicar el recorrido de un evento en React</h3>
+<p>La entrevistadora pide que expliques el problema sin recurrir al inspector de red. Describí el gesto desde el principio. Al editar el campo, el navegador genera un evento. El manejador accede al valor actual del control. Si el componente controla ese valor mediante estado, solicita una actualización de React. Durante el render siguiente, el componente recibe una nueva instantánea de los datos. Una función creada en el render anterior puede conservar las referencias y valores de aquel momento.</p>
+<p>Ese último mecanismo se conoce como clausura. No siempre es un defecto. En este caso conviene que cada consulta recuerde el presupuesto con el que salió. El error aparece cuando el resultado de una intención antigua recibe permiso para reemplazar el resultado de la actual. Para resolverlo necesitamos distinguir la identidad de cada intento y compararla con la intención que sigue vigente.</p>
+<p>La entrevistadora cambia el ejercicio. «¿Y si el presupuesto vuelve a ser doce mil después de pasar por ocho mil?». Comparar únicamente el texto de la consulta podría aceptar la primera respuesta porque el monto coincide otra vez. Entre ambos intentos quizá cambió el catálogo o la zona de entrega. Con un número de secuencia por intento, el tercer pedido conserva su identidad aunque vuelva al valor inicial.</p>
+<p>Ese número debe pertenecer a la búsqueda que estás coordinando. Si declarás una única variable global para toda la aplicación, dos buscadores independientes podrían invalidarse entre sí. Si lo creás de nuevo durante cada render, perdés la continuidad. Dentro de un componente, una referencia estable puede conservar el número entre renders sin producir una actualización visual cada vez que cambia. Una función de coordinación creada una vez para cada instancia también sirve para mostrar la idea sin depender del framework.</p>
+<h3 id="v68-tercera-ronda-resolverlo-en-código-y-encontrar-la-trampa">Tercera ronda. Resolverlo en código y encontrar la trampa</h3>
+<p>La entrevistadora te da un editor vacío. Empezá por explicar qué vas a garantizar. Cada búsqueda nueva deja obsoletas las anteriores. Tanto un error como un éxito tardío se deben ignorar. Limpiar el campo también invalida el trabajo pendiente. La siguiente implementación permite ensayar esas condiciones con funciones inyectadas.</p>
+<pre class="js"><code>function crearBuscador(consultar, mostrar) {
+  let vigente = 0;
+  let controlador;
+  return async function buscar(texto) {
+    const intento = ++vigente;
+    controlador?.abort();
+    if (!texto.trim()) {
+      mostrar({ tipo: &#39;inicio&#39; });
+      return;
+    }
+    controlador = new AbortController();
+    const signal = controlador.signal;
+    mostrar({ tipo: &#39;cargando&#39;, intento });
+    let productos;
+    try {
+      productos = await consultar(texto, signal);
+    } catch {
+      if (intento === vigente &amp;&amp; !signal.aborted) {
+        mostrar({ tipo: &#39;error&#39;, intento });
+      }
+      return;
+    }
+    if (intento === vigente &amp;&amp; !signal.aborted) {
+      mostrar({ tipo: &#39;listo&#39;, intento, productos });
+    }
+  };
+}</code></pre>
+<p>La cancelación y la comparación de identidad resuelven problemas complementarios. Interrumpir una tarea puede ahorrar trabajo si la operación coopera. Comparar la identidad protege la vista incluso cuando la operación ignora la señal. El ejemplo usa una función que entrega estados completos. Si agregás un bloque final que al terminar cualquier pedido apague un indicador de carga, podrías introducir otra carrera. Una petición vieja podría esconder la señal de que la nueva todavía está trabajando. El indicador debe derivarse del estado del intento vigente o comprobar su identidad antes de cambiarlo.</p>
+<p>Hay otra pregunta de integración que conviene anticipar. Al desmontarse la pantalla, la implementación de React debería invalidar y cancelar el trabajo que le pertenece sin publicar un estado nuevo en una vista desaparecida. En un producto con una biblioteca de datos remotos, revisaría primero qué mecanismos de identidad, cancelación y caché ofrece la integración existente. El fragmento ilustra la propiedad que queremos mantener. Introducir un coordinador paralelo sin revisar el que ya existe puede duplicar responsabilidades.</p>
+<h3 id="v68-una-prueba-que-controla-el-tiempo-sin-esperar">Una prueba que controla el tiempo sin esperar</h3>
+<p>Esperar un segundo en cada ejecución vuelve lentas las pruebas y puede ocultar comportamientos que dependen de la carga de la máquina. En este ejercicio podemos construir dos promesas y guardar las funciones que permiten resolverlas. Así decidimos el orden explícitamente. Pegá el ejemplo a continuación del anterior en un módulo de JavaScript.</p>
+<pre class="js"><code>const pendientes = [];
+const estados = [];
+const buscar = crearBuscador(
+  texto =&gt; new Promise((resolver, rechazar) =&gt; {
+    pendientes.push({ texto, resolver, rechazar });
+  }),
+  estado =&gt; estados.push(estado)
+);
+
+const primera = buscar(&#39;12000&#39;);
+const segunda = buscar(&#39;8000&#39;);
+pendientes[1].resolver([{ precio: 7500 }]);
+await segunda;
+pendientes[0].resolver([{ precio: 11000 }]);
+await primera;
+
+const final = estados.at(-1);
+console.assert(final.tipo === &#39;listo&#39;);
+console.assert(final.productos[0].precio === 7500);
+console.assert(estados.filter(e =&gt; e.tipo === &#39;listo&#39;).length === 1);</code></pre>
+<p>Observá que el doble de prueba ignora deliberadamente la señal de cancelación. Si obedeciera siempre, podrías aprobar el escenario sin comprobar qué ocurre con una respuesta que ya no se puede detener. Para ensayar la segunda condición, reemplazá la resolución tardía del primer pedido por un rechazo. El resultado visible debería seguir mostrando el producto de siete mil quinientos. Para la tercera, iniciá una consulta y limpiá el campo antes de resolver. El estado final debería ser el inicial.</p>
+<p>Un entrevistador puede preguntar qué pasa cuando existe una pausa programada entre la última tecla y la consulta, técnica conocida como debounce. Si el usuario modifica el texto y el intento anterior sigue siendo vigente hasta que se dispara la consulta siguiente, hay un intervalo en que todavía puede aparecer un resultado viejo. Decidí cuándo cambia la intención relevante. Si cambia al editar, invalidá en ese instante. Si cambia únicamente al confirmar, distinguí en la interfaz el borrador del filtro ya aplicado. Es una cuestión de producto que la solución de concurrencia por sí sola deja abierta.</p>
+<h3 id="v68-cuarta-ronda-separar-el-error-del-modelo-del-error-del-sistema">Cuarta ronda. Separar el error del modelo del error del sistema</h3>
+<p>La entrevistadora agrega una nueva observación. Incluso con una sola consulta aparecen productos demasiado caros. El texto enviado fue «Tenía doce mil, ahora solo puedo gastar ocho mil». La respuesta estructurada incluye doce mil y el catálogo la aplicó correctamente. La carrera entre pedidos ya no explica ese caso. Felicitaciones si cambiaste de hipótesis sin intentar defender a toda costa tu primera solución.</p>
+<p>Volvemos al volumen I. El modelo genera una propuesta a partir del contexto recibido. Una cifra puede respetar perfectamente el tipo solicitado y representar mal la intención. Del segundo volumen recuperamos la separación entre interpretación, reglas y acciones. Si dos cantidades son plausibles y el sistema carece de suficiente evidencia para decidir, una aclaración puede ser mejor experiencia que una selección silenciosa. El equipo podría mostrar el presupuesto interpretado en un control editable y exigir confirmación para determinadas operaciones.</p>
+<p>Prepará tres variantes de la misma intención. «Mi tope es ocho mil». «Antes eran doce y ahora tengo ocho mil». «Con ocho mil compro una bebida y con doce mil compro dos». Las dos primeras probablemente apunten a un tope único en este contexto. La tercera describe alternativas y puede exigir una pregunta. Que el modelo elija el número más bajo en las tres evitaría algunos productos caros a costa de ignorar lo que pide la última persona. La evaluación necesita representar esas diferencias.</p>
+<p>Si te preguntan por RAG, podés explicar que recuperar políticas de entrega puede ser útil para saber qué incluye el precio. Recuperar más documentos difícilmente resuelva por sí mismo cuál de dos cifras personales expresa el presupuesto actual. Si te preguntan por MCP, explicá cuándo compartirías el acceso al catálogo entre varias herramientas. El protocolo organiza el intercambio con capacidades externas. La decisión semántica de si ocho mil es un límite o una alternativa sigue necesitando interpretación y comprobación.</p>
+<h3 id="v68-quinta-ronda-diseñar-con-restricciones-de-tiempo">Quinta ronda. Diseñar con restricciones de tiempo</h3>
+<p>«Tenemos dos días para entregar una demostración. ¿Qué recortarías?». Defendé una versión pequeña. Un catálogo ficticio, un presupuesto editable, un intérprete simulado, un recorrido con respuesta tardía y otro con error. Si el valor que se quiere validar es la capacidad de corregir filtros, esa demostración permite observarlo. Si el objetivo de la reunión es comparar la calidad de dos modelos reales, la simulación resulta insuficiente y tendrías que cambiar las prioridades. Esa pregunta de aclaración vale más que una larga lista de tecnologías.</p>
+<p>«Ahora tenemos un mes y dos desarrolladores». Podés proponer que una persona trabaje en la representación de estados y la otra en el adaptador del servidor, acordando primero los datos de ejemplo y los casos de fallo. Una historia de Storybook para cada estado permite revisar la interacción antes de que esté listo el modelo. Una prueba compartida de contrato evita que la versión final del servidor sorprenda a la interfaz. El punto de integración debería aparecer temprano para que los desacuerdos salgan a la luz antes de la última semana.</p>
+<p>«La empresa ya usa otro proveedor. ¿Se pierde el trabajo?». Explicá con precisión lo que conservarías. El contrato de filtros, las pruebas del carrito, los estados del sistema de diseño y los ejemplos de evaluación permanecen útiles. Cambian el adaptador, las instrucciones específicas de la integración y posiblemente el manejo de latencia y errores. Volverías a evaluar el conjunto de frases porque conectar un modelo distinto puede alterar las decisiones aun cuando siga entregando el mismo formato.</p>
+<h3 id="v68-cómo-responder-cuando-no-sabés-algo">Cómo responder cuando no sabés algo</h3>
+<p>Supongamos que te preguntan por una opción interna de una biblioteca que no recordás. Una respuesta profesional podría ser «No recuerdo si esa versión cancela automáticamente al desmontar el componente. Revisaría la versión instalada y la documentación correspondiente. Para confirmarlo, instrumentaría la señal de cancelación y haría una prueba de navegación con una solicitud pendiente. Mientras tanto puedo explicar qué comportamiento necesitamos conservar». Hay una diferencia entre ignorar un detalle de configuración y desconocer la propiedad que querés garantizar.</p>
+<p>Si te permiten utilizar un asistente, explicá antes qué tarea le vas a delegar y respetá las condiciones de la entrevista. Podés pedirle casos de prueba adversos después de presentar tu diseño. Leé el resultado críticamente. Si propone resolver una carrera comparando solo el texto, mostrá el caso de doce, ocho y doce mil. Esa conversación revela tu capacidad de dirigir una herramienta y revisar sus conclusiones.</p>
+<p>Para practicar en casa, usá un encargo como este.</p>
+<blockquote>
+<p>Conducí una entrevista de Frontend Product Engineering sobre el buscador de GIRA. Hacé una pregunta por turno y esperá mi respuesta. Empezá con un defecto ambiguo. Introducí luego dos solicitudes fuera de orden, una interpretación semántica incorrecta y un cambio de proveedor. Cuando me escuches afirmar una causa sin evidencia, pedime una prueba que la diferencie de otra. Al terminar, citá fragmentos de mis respuestas y separá claridad, razonamiento técnico, criterio de producto y límites que omití. No completes mi solución antes de que la proponga.</p>
+</blockquote>
+<h3 id="v68-la-prueba-de-un-minuto-sin-pantalla">La prueba de un minuto sin pantalla</h3>
+<p>Cerrá el editor y contá el caso con tus palabras. Una versión posible empieza así. «Primero distinguí el filtro que veía la persona del filtro que recibió el catálogo. Reproduje dos respuestas en orden inverso y limité las actualizaciones al intento vigente. Después apareció un segundo problema. El modelo elegía el presupuesto antiguo incluso cuando había una sola solicitud. Para ese caso preparé frases de evaluación y un control de corrección. Mantendría ambos ensayos separados porque una prueba de red puede pasar mientras la interpretación sigue equivocada».</p>
+<p>Escuchate una vez. Si usaste cinco siglas sin explicar qué problema resolvía cada una, repetí la respuesta nombrando primero los efectos visibles. Si afirmaste que habías probado una integración que todavía solo diseñaste, cambiá el tiempo verbal. Si tu conclusión depende de una suposición, nombrala. En el próximo capítulo vas a usar esa misma precisión al presentar tu experiencia profesional por escrito.</p>

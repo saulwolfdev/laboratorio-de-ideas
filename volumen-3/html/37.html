@@ -1,0 +1,71 @@
+<h3 id="v37-por-qué-una-identidad-visual-necesita-memoria">Por qué una identidad visual necesita memoria</h3>
+<p>Una noche abrís GIRA y ves el botón verde lima que elegiste para la marca. Funciona bien sobre el fondo oscuro. A la mañana siguiente alguien cambia al tema claro y aparece una pieza casi fluorescente sobre papel blanco. Desde diseño pedís que el botón se vuelva verde bosque durante el día. Un agente encuentra el valor del verde lima y lo reemplaza en todo el repositorio. Desaparece del logotipo, de la selección de filtros y del tema nocturno. Resolvió una coincidencia de caracteres. La unidad de cambio que necesitabas era la función que cumple ese color en un contexto concreto.</p>
+<p>Un token de diseño le asigna una identidad estable a una decisión de diseño que querés poder referenciar. Es importante despejar una confusión con el volumen I. Allí estudiamos cómo un modelo segmenta una secuencia y trabaja con identificadores de su vocabulario. En este capítulo un token es una referencia definida por tu sistema. El hecho de que al modelo le cueste varios tokens lingüísticos leer un nombre de diseño carece de relación con lo que ese nombre controla en tu interfaz.</p>
+<p>En gráfica impresa existe un antecedente útil. Si varios títulos usan el mismo estilo de párrafo, cambiar las reglas del estilo afecta a todos sus usos. Dos líneas pueden tener hoy exactamente la misma familia, cuerpo e interlínea y pertenecer a estilos distintos porque mañana van a evolucionar por separado. Un sistema de tokens traslada esa lógica a decisiones visuales que atraviesan varias herramientas. Una variable CSS es uno de sus mecanismos de entrega. Una variable de Figma es otro. Ambos pueden representar la misma decisión a pesar de tener sintaxis diferentes.</p>
+<h3 id="v37-tres-preguntas-para-nombrar">Tres preguntas para nombrar</h3>
+<p>La primera pregunta es qué recursos tiene la marca. En el ejercicio hay cuatro colores. Lima, bosque, papel y carbón. Llamaremos primitivas a esos valores de base. Podríamos organizarlos en escalas si existiera un sistema de tonalidades consistente. Asignar números arbitrarios que sugieran una escala inexistente confunde a quien busque el tono siguiente. Para un primer laboratorio alcanza con nombrar lo que realmente existe.</p>
+<p>La segunda pregunta es para qué se usa cada recurso. Superficie es el lugar donde descansa la información. Texto es el contenido que debe leerse encima. Acción identifica el relleno del control principal. Sobre acción representa la tinta que aparece sobre ese relleno. Esos roles son semánticos porque describen una función. En el modo nocturno la superficie usa carbón, el texto usa papel, la acción usa lima y la tinta de la acción usa carbón. En el modo diurno la superficie usa papel, el texto usa carbón, la acción usa bosque y la tinta de la acción usa papel.</p>
+<p>La tercera pregunta es qué parte del producto necesita independencia. Por ahora todos los botones principales comparten el rol de acción. Si el botón de finalizar compra requiere una identidad diferente por una decisión del sistema, podemos darle un nombre propio que inicialmente apunte a acción. Esa referencia entre nombres recibe el nombre de alias. Cuando cambie el relleno de compra, el resto de las acciones conserva su comportamiento. El costo es una capa adicional que alguien debe entender. Conviene introducirla cuando podés describir un motivo concreto para cambiar por separado.</p>
+<p>Probá rastrear el botón en sentido inverso. Empezás en el texto Agregar, subís al color de la tinta sobre acción, observás qué valor eligió el modo activo y llegás a la primitiva papel. Ahora imaginá que el equipo cambia papel por un blanco ligeramente cálido. Antes de aprobarlo, buscá también todas las superficies que lo reciben. La relación de dependencias te dice qué revisar. Un cambio de un solo valor puede afectar decenas de pares de contraste.</p>
+<h3 id="v37-construcción-mínima-en-css">Construcción mínima en CSS</h3>
+<p>Este recorte reproduce la paleta del taller de GIRA. La declaración general resuelve el modo nocturno y la condición de día modifica los roles. La tarjeta no necesita conocer el nombre del tema. Revisá después en la computadora cómo el selector que recibe el atributo contiene a la tarjeta.</p>
+<pre class="css"><code>[data-gira] {
+  --lima: #bef264;
+  --bosque: #24532a;
+  --papel: #fafaf5;
+  --carbon: #161b17;
+
+  --superficie: var(--carbon);
+  --texto: var(--papel);
+  --accion: var(--lima);
+  --sobre-accion: var(--carbon);
+}
+
+[data-gira=&quot;dia&quot;] {
+  --superficie: var(--papel);
+  --texto: var(--carbon);
+  --accion: var(--bosque);
+  --sobre-accion: var(--papel);
+}
+
+.fichaGira {
+  background: var(--superficie);
+  color: var(--texto);
+}
+.fichaGira button {
+  background: var(--accion);
+  color: var(--sobre-accion);
+}</code></pre>
+<p>Al cambiar el atributo del contenedor, el navegador vuelve a calcular los estilos afectados. La cantidad elegida pertenece al estado de React y no necesita reiniciarse. Si implementaste dos árboles de componentes completamente distintos para día y noche y les asignaste claves distintas, podrías perder información local. El mismo síntoma visual, una tarjeta que cambió de color, puede esconder dos arquitecturas muy diferentes.</p>
+<p>Hay una sutileza importante. Imaginá que declarás el alias del relleno de compra en la raíz y cambiás el valor de acción más abajo, en una región de vista previa. El alias heredado puede haber quedado resuelto con el valor de la raíz. Volver a definir acción en el descendiente no obliga a recalcular todas las referencias ya resueltas en el antepasado. Declarar el alias directamente donde se consume, o volver a definirlo en el mismo ámbito del modo, evita esa sorpresa. Es un buen caso para una historia que muestre los dos temas al mismo tiempo en regiones contiguas.</p>
+<p>Dos regiones también revelan otra falla. Un modal puede dibujarse en una parte del documento situada fuera del contenedor temático. Aunque en React sea hijo de la tarjeta, en el navegador puede haberse insertado junto a la raíz. Las variables CSS siguen la relación del documento. Cuando el diálogo aparece con colores extraños, inspeccioná dónde terminó su nodo antes de agregar una excepción cromática. En el próximo capítulo vamos a provocar exactamente este tipo de problema.</p>
+<h3 id="v37-medir-una-relación">Medir una relación</h3>
+<p>El contraste de texto se calcula comparando las luminancias relativas de dos colores. La idea clave es que los valores de los canales que guardamos en un color de pantalla no son proporcionales directamente a la luz. Para colores opacos del espacio estándar sRGB, convertimos cada canal a una escala lineal, ponderamos los canales y obtenemos una luminancia entre cero y uno. Al valor mayor y al menor se les suma una pequeña constante de cinco centésimos y luego se divide el primero por el segundo. Dos colores iguales dan uno. El blanco y el negro alcanzan veintiuno.</p>
+<p>Con los colores reales del taller, lima y carbón ofrecen aproximadamente trece coma treinta y seis a uno. Papel y bosque llegan a ocho coma cincuenta y cinco a uno. Si alguien conserva el texto papel al cambiar el relleno a lima, la relación cae a uno coma veinticinco a uno. El problema se ve enseguida. Hay dos combinaciones excelentes y una combinación desastrosa compuesta por colores perfectamente autorizados. Por eso un catálogo de colores permitidos ofrece menos protección que un catálogo de relaciones permitidas.</p>
+<pre class="js"><code>function luminancia(hex) {
+  if (!/^#[0-9a-f]{6}$/i.test(hex)) throw Error(&#39;Se requiere RGB opaco&#39;)
+  const canales = hex.slice(1).match(/../g).map(s =&gt; {
+    const c = parseInt(s, 16) / 255
+    return c &lt;= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  })
+  const [r, g, b] = canales
+  return .2126 * r + .7152 * g + .0722 * b
+}
+function contraste(a, b) {
+  const x = luminancia(a), y = luminancia(b)
+  return (Math.max(x, y) + .05) / (Math.min(x, y) + .05)
+}
+for (const [fondo, tinta] of [
+  [&#39;#bef264&#39;, &#39;#161b17&#39;], [&#39;#24532a&#39;, &#39;#fafaf5&#39;]
+]) {
+  if (contraste(fondo, tinta) &lt; 4.5) throw Error(&#39;Revisar texto normal&#39;)
+}</code></pre>
+<p>La comparación se hace antes de redondear. Si un valor queda apenas por debajo del umbral, mostrarlo con una cifra decimal puede llevarte a una conclusión falsa. El ejemplo acepta solo colores opacos de seis cifras. Una transparencia obliga a conocer el fondo efectivo. Un degradado exige estudiar la parte que queda bajo los caracteres. Una fotografía que cambia en cada producto hace muy difícil sostener una relación constante. Una placa opaca detrás del texto puede resultar una solución más robusta que pedirle a cada fotografía que tenga una zona libre.</p>
+<h3 id="v37-espacio-y-tipografía-también-tienen-roles">Espacio y tipografía también tienen roles</h3>
+<p>Volvé al precio que parecía pertenecer a la limonada siguiente. La distancia interna de identidad y precio podría llamarse separación de información relacionada. La separación externa de filas podría llamarse distancia entre productos. Si ambos espacios usan ocho píxeles por accidente, mañana podrías necesitar cambiar solo uno. Probá una escala pequeña de un cuarto, medio, uno y uno y medio de la unidad raíz. Elegí tamaños para resolver agrupación y jerarquía. Una escala consistente ayuda a reducir decisiones, aunque tampoco convierte cada múltiplo en una composición acertada.</p>
+<p>Una decisión tipográfica puede involucrar familia, peso, cuerpo, interlínea y ajuste de letras. Si el agente copia el tamaño del precio y olvida el ancho de los números o la interlínea, puede perder la alineación que te interesaba. Documentá el estilo de precio con ejemplos de una cifra breve y otra larga. Acompañá la muestra con el comportamiento esperado al hacer zoom. La alineación de una línea deja de ser prioritaria si obliga a ocultar parte del importe. La jerarquía debe poder adaptarse sin perder información.</p>
+<h3 id="v37-preparar-el-contexto-de-un-agente">Preparar el contexto de un agente</h3>
+<p>Dale al asistente una referencia corta y precisa. «En el archivo de estilos del taller identificá las cuatro primitivas y los cuatro roles. Rastreá el par de acción en ambos modos y calculá el contraste sin redondear para validar. Diseñá una alternativa en la que solo la acción de compra pueda evolucionar por separado. Explicá dónde declararías el alias para que se respeten temas anidados. Evitá cambios de paleta, variantes nuevas y valores directos en el componente. Mostrá una prueba que falle si se intercambian las tintas». Esta consigna transforma una intención visual en una investigación con una condición de fallo deliberada.</p>
+<p>Al revisar la respuesta comprobá tres cosas. Primero, la referencia apunta a una declaración existente. Después, la declaración llega al nodo que se dibuja. Finalmente, el resultado en pantalla se comporta como se esperaba. Podés comprobar la segunda parte leyendo los estilos calculados del botón, alternando el tema y anotando los colores efectivos. Si el agente devuelve únicamente una tabla de colores del archivo fuente, todavía queda abierta la posibilidad de que otro selector tenga prioridad.</p>
+<p>La prueba de aprendizaje consiste en agregar un modo experimental de alto contraste en una copia local, sin alterar la variante compacta ni la amplia. Empezá haciendo que la superficie sea negra y la tinta blanca, después invertí el par de acción y verificá el foco y los límites del botón deshabilitado. Activá un tema, agregá una bebida y cambiá a otro. La cantidad debe permanecer. Si una parte de la tarjeta ignora el nuevo modo, rastreá su propiedad hasta la primera decisión que quedó fuera de los roles. Guardá la captura, la cadena de nombres y la corrección. Acabás de construir evidencia de que tu sistema tolera un cambio que no existía el día en que se diseñó.</p>
+<p>Para revisar la fórmula y sus límites consultá la definición de <a href="https://www.w3.org/TR/WCAG22/#dfn-relative-luminance">luminancia relativa y contraste en WCAG 2.2</a>.</p>

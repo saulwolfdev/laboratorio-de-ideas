@@ -1,0 +1,100 @@
+<h3 id="v38-las-nueve-de-la-noche-y-una-dirección-incompleta">Las nueve de la noche y una dirección incompleta</h3>
+<p>Alguien termina de armar un carrito en GIRA y descubre que falta el número de departamento. Abre la edición, empieza a escribir, se arrepiente y presiona Escape. El diálogo se cierra. ¿A dónde volvió? Si usa un teclado, la respuesta depende del elemento que quedó enfocado. Si la aplicación lo devolvió al principio del documento, volver a encontrar el botón de dirección puede llevar más tiempo que completar el campo. Si se guardó el texto parcial, el pedido puede terminar con una dirección incorrecta. Un diálogo merece ser estudiado porque reúne tres historias en el mismo lugar. La del movimiento del foco, la de los datos provisionales y la de la apariencia del sistema.</p>
+<p>En este capítulo vamos a usar una confirmación local de la referencia de entrega. Trabajaremos con datos ficticios y sin enviar pedidos. El modal se abre desde un botón, presenta un campo con un valor anterior y permite cancelar o aplicar. La regla principal es que cerrar sin aplicar deja intacta la referencia confirmada. La segunda es que al cerrar, la persona debería poder continuar desde el control que usó para entrar, siempre que todavía exista. El color del botón y el radio de esquina vienen después de esas dos decisiones.</p>
+<h3 id="v38-qué-aporta-cada-herramienta">Qué aporta cada herramienta</h3>
+<p>Una primitiva de interfaz resuelve una interacción recurrente en un nivel más bajo que tu componente de negocio. Radix Dialog ofrece piezas para construir un diálogo, como el disparador, el contenido, el título y la acción de cierre. En un diálogo modal hay que manejar el foco al entrar, evitar que la navegación por tabulación se pierda en el fondo mientras está activo y gestionar la salida. Apoyarse en una primitiva permite aprovechar ese trabajo. Seguís siendo responsable de darle un título significativo, de no destruir el disparador por accidente y de decidir qué significa cancelar.</p>
+<p>Tailwind ofrece un vocabulario de utilidades para componer estilos. Una utilidad puede pedir disposición en cuadrícula, un espacio o un color asociado al tema. Si escribís una sucesión de colores arbitrarios, obtenés un diseño tan difícil de mantener como con estilos dispersos en cualquier otra sintaxis. La ventaja para un agente aparece cuando las opciones legítimas tienen nombres reconocibles y el componente ya concentra las elecciones habituales. Leer el uso de un botón de acción debería revelar su intención sin tener que deducirla de una docena de valores.</p>
+<p>shadcn/ui propone incorporar al proyecto código de componentes que podés inspeccionar y modificar. En una configuración basada en Radix, un componente local puede envolver primitivas de Radix y aplicar utilidades de Tailwind. Hay otras configuraciones. Antes de pedir cambios, leé los imports y las dependencias de tu copia. Si el proyecto tiene una envoltura local de diálogo, pedile al agente que la examine antes de introducir otra implementación. Desde el momento en que adaptás ese código, también asumís el trabajo de comparar cambios posteriores, revisar correcciones e integrar las que correspondan.</p>
+<p>Una comparación con el diseño editorial ayuda. La primitiva establece una mecánica de apertura y cierre. El sistema visual le da una forma reconocible. La pieza local traduce ambos al lenguaje de tu producto. Ninguna de esas capas conoce de antemano si una referencia de entrega se puede abandonar, si hay que pedir confirmación o si una autorización vence mientras el cuadro está abierto. Son decisiones del flujo.</p>
+<h3 id="v38-decidir-quién-guarda-cada-valor">Decidir quién guarda cada valor</h3>
+<p>La persona abre el diálogo y encuentra «Puerta lateral». Escribe «Portón negro». Mientras escribe, el resumen que está debajo debería seguir mostrando la referencia confirmada. Al cancelar debería volver a ver «Puerta lateral» incluso si abre el diálogo otra vez. Esto se resuelve con dos valores que representan momentos distintos. El valor confirmado pertenece al resumen. El borrador es una copia temporal que se crea al abrir. Si el dato remoto cambia mientras alguien escribe, necesitás una política adicional. En este ejemplo, con una única persona y almacenamiento local, podemos prescindir de la concurrencia.</p>
+<p>Un error habitual consiste en inicializar el borrador una única vez con el valor confirmado y suponer que se va a actualizar en cada apertura. Si el componente sigue montado cuando cerrás, esa inicialización no se repite. Otro error consiste en copiar el valor confirmado con cada render, borrando lo que acaba de escribir la persona. Elegí el evento que da nacimiento al borrador. En este caso es la apertura. El evento que termina la edición puede ser cancelar o aplicar. Solo el segundo transfiere el valor.</p>
+<p>El siguiente ejemplo está pensado para una rama de React con el paquete individual de diálogo de Radix instalado. Es una alternativa de estudio al uso de una envoltura local existente. Las clases de presentación necesitan los estilos del siguiente recorte. La llamada al portal se deja en su ubicación habitual para que puedas estudiar qué ocurre con los tokens.</p>
+<pre class="tsx"><code>import * as Dialog from &#39;@radix-ui/react-dialog&#39;
+import { useState } from &#39;react&#39;
+
+export function ReferenciaEntrega() {
+  const [confirmada, confirmar] = useState(&#39;Puerta lateral&#39;)
+  const [borrador, escribir] = useState(&#39;&#39;)
+  const [abierto, abrir] = useState(false)
+
+  function cambiarApertura(valor: boolean) {
+    if (valor) escribir(confirmada)
+    abrir(valor)
+  }
+
+  return &lt;&gt;
+    &lt;p role=&quot;status&quot;&gt;Referencia vigente: {confirmada}&lt;/p&gt;
+    &lt;Dialog.Root open={abierto} onOpenChange={cambiarApertura}&gt;
+      &lt;Dialog.Trigger asChild&gt;
+        &lt;button type=&quot;button&quot;&gt;Editar referencia&lt;/button&gt;
+      &lt;/Dialog.Trigger&gt;
+      &lt;Dialog.Portal&gt;
+        &lt;Dialog.Overlay className=&quot;velo&quot; /&gt;
+        &lt;Dialog.Content className=&quot;edicion&quot;&gt;
+          &lt;Dialog.Title&gt;Referencia de entrega&lt;/Dialog.Title&gt;
+          &lt;Dialog.Description&gt;
+            El resumen cambia cuando aplicás la edición.
+          &lt;/Dialog.Description&gt;
+          &lt;form onSubmit={e =&gt; {
+            e.preventDefault()
+            const valor = borrador.trim()
+            if (!valor) return
+            confirmar(valor)
+            abrir(false)
+          }}&gt;
+            &lt;label&gt;Indicaciones para llegar
+              &lt;input required value={borrador} maxLength={100}
+                onChange={e =&gt; escribir(e.target.value)} /&gt;
+            &lt;/label&gt;
+            &lt;Dialog.Close asChild&gt;
+              &lt;button type=&quot;button&quot;&gt;Cancelar&lt;/button&gt;
+            &lt;/Dialog.Close&gt;
+            &lt;button type=&quot;submit&quot; disabled={!borrador.trim()}&gt;Aplicar&lt;/button&gt;
+          &lt;/form&gt;
+        &lt;/Dialog.Content&gt;
+      &lt;/Dialog.Portal&gt;
+    &lt;/Dialog.Root&gt;
+  &lt;/&gt;
+}</code></pre>
+<pre class="css"><code>.velo { position: fixed; inset: 0; background: rgb(0 0 0 / 55%); }
+.edicion {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  inline-size: min(28rem, calc(100% - 2rem));
+  max-block-size: 85dvh;
+  overflow: auto;
+  background: var(--superficie);
+  color: var(--texto);
+  padding: 1rem;
+  box-sizing: border-box;
+}
+.edicion input { width: 100%; box-sizing: border-box; }
+.edicion button[type=&quot;submit&quot;]:enabled {
+  background: var(--accion);
+  color: var(--sobre-accion);
+}</code></pre>
+<p>El atributo que delega el comportamiento en el hijo permite que exista un único botón en el disparador. Si tu envoltura local ya produce un botón, anidar uno dentro de otro genera una estructura problemática. Un componente propio que recibe comportamiento de la primitiva tiene que conservar las propiedades, los eventos y la referencia al nodo que esa primitiva necesita. Si interceptás el clic y descartás los eventos recibidos, el botón puede verse perfecto y permanecer cerrado.</p>
+<p>El tipo explícito de Cancelar evita el envío involuntario del formulario. El control Aplicar se inhabilita cuando solo quedan espacios. Para un producto conviene explicar de manera visible por qué el campo es obligatorio, ofrecer ayuda cuando quede vacío y decidir si se permite eliminar una referencia anterior. Acá se eligió exigir contenido para estudiar la validación. Esa decisión requiere confirmación de producto antes de trasladarla a una operación comercial.</p>
+<h3 id="v38-cuando-un-portal-rompe-el-tema">Cuando un portal rompe el tema</h3>
+<p>En una aplicación de prueba, colocá el atributo de día en un contenedor que envuelve únicamente a ReferenciaEntrega. Dejá las variables del capítulo anterior definidas solo para ese contenedor. Inspeccioná la posición real de la capa del diálogo. Al montarse fuera, sus estilos pueden perder la superficie esperada y quedar transparentes. Una manera de repararlo si toda la aplicación comparte tema es definir los roles en un ancestro común, como el elemento raíz del documento. Otra posibilidad para una vista previa con temas simultáneos es usar un destino de portal situado en la región correcta, cuidando recortes y contextos de apilado. También podés aplicar el atributo de modo explícitamente al contenido del diálogo.</p>
+<p>Una reparación falsa consiste en agregarle un fondo blanco a la clase del modal hasta que la captura de día pase. Abrí el modo nocturno y observá el texto. El problema que parecía resuelto aparece otra vez como contraste insuficiente. Guardá una historia por tema que abra efectivamente el diálogo. La historia cerrada no llega a montar la región que querías revisar.</p>
+<p>Si usás Tailwind de la generación cuatro, este recorte ilustra cómo exponer utilidades de color ligadas a los roles del capítulo anterior. La declaración en línea permite que la utilidad resultante apunte directamente a la variable semántica. El navegador sigue necesitando que la variable exista en el ámbito del nodo.</p>
+<pre class="css"><code>@import &quot;tailwindcss&quot;;
+@theme inline {
+  --color-superficie: var(--superficie);
+  --color-tinta: var(--texto);
+  --color-accion: var(--accion);
+  --color-sobre-accion: var(--sobre-accion);
+}</code></pre>
+<pre class="tsx"><code>const estilos = {
+  principal: &#39;bg-accion text-sobre-accion&#39;,
+  secundaria: &#39;bg-superficie text-tinta underline&#39;
+} as const</code></pre>
+<p>El mapa mantiene las clases completas visibles para el proceso que inspecciona las fuentes. Si construís una clase concatenando un prefijo con una palabra que llega a último momento desde un modelo, el compilador puede no haber generado la regla. Elegir entre claves permitidas también te da un punto de revisión. La aplicación decide qué clases corresponden a cada intención.</p>
+<h3 id="v38-probar-el-regreso">Probar el regreso</h3>
+<p>Usá únicamente el teclado. Llegá a Editar referencia, abrí con la tecla de activación y comprobá dónde aparece el foco. Modificá el valor, recorré los controles en ambas direcciones y presioná Escape. La referencia debe seguir igual y el foco volver al disparador. Abrí otra vez. Si aparece el borrador abandonado, encontraste un defecto de ciclo de vida. Si aparece el valor correcto pero se perdió el foco, encontraste un defecto de navegación. Hacé una tercera vuelta y aplicá la edición. El resumen debe cambiar una vez.</p>
+<p>Ahora planteá una dificultad nueva. Al guardar, el diseño reemplaza el botón de edición por una tarjeta de confirmación. En este caso el disparador desaparece. La primitiva ya no puede devolver el foco a un nodo inexistente. Diseñá una ubicación lógica para continuar, por ejemplo el encabezado del resumen preparado para recibir foco programático, y verificá su presencia antes de dirigirlo allí. Evitá trasladar ese comportamiento excepcional a todos los diálogos de la biblioteca.</p>
+<p>El encargo de revisión para el agente puede decir «Rastreá cómo abre, aplica y cancela el editor. Confirmá qué elementos produce la envoltura local y qué variables recibe el portal en ambos temas. Reproducí Escape con texto pendiente y registrá el elemento activo después del cierre. Proponé el cambio mínimo. Conservá la semántica nativa de formulario y documentá cualquier caso que no puedas ejecutar». El entregable interesante es la secuencia de estados y foco que otra persona puede comprobar.</p>
+<p>Para profundizar, consultá las guías de <a href="https://www.radix-ui.com/primitives/docs/components/dialog">Radix Dialog</a>, <a href="https://tailwindcss.com/docs/theme">variables de tema de Tailwind</a> y <a href="https://ui.shadcn.com/docs">shadcn/ui</a>.</p>

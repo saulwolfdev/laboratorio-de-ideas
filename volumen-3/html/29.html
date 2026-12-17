@@ -1,0 +1,142 @@
+<h3 id="v29-la-oferta-más-cara-del-catálogo">La oferta más cara del catálogo</h3>
+<p>Una persona escribe en GIRA «algo fresco para cuatro, tengo ocho mil». El asistente devuelve un objeto impecable. Incluye el nombre de una bebida que existe, una presentación de dos litros, el precio de siete mil quinientos y la indicación de que quedan seis unidades. El catálogo, consultado por separado, muestra nueve mil doscientos y una sola unidad. El asistente produjo un resultado útil en apariencia y el componente lo mostró exactamente como se lo entregaron. ¿En qué punto del recorrido diseñarías la corrección?</p>
+<p>Una solución intuitiva sería insistir en que el modelo evite inventar datos. Vale la pena mejorar las instrucciones, pero todavía tendrías un problema si el modelo hubiera copiado correctamente un precio que cambió hace cinco minutos. Parte de la respuesta pertenece a la interpretación del lenguaje. Otra parte pertenece al catálogo vigente. Antes de definir tipos, contratos o esquemas, vamos a decidir qué preguntas puede responder cada participante.</p>
+<p>Al modelo le vamos a permitir proponer una bebida mediante su identificador, una cantidad y una explicación breve. La aplicación va a tratar esos valores como una sugerencia. El servicio de catálogo aportará la existencia del producto, el importe y la disponibilidad. La persona verá el resultado y decidirá si le sirve. Ésta es una primera lección de diseño de interfaces con IA. Podés mejorar la confiabilidad de una experiencia eliminando campos de la respuesta que pedís.</p>
+<h3 id="v29-qué-sabe-el-editor-antes-de-ejecutar-el-programa">Qué sabe el editor antes de ejecutar el programa</h3>
+<p>JavaScript permite construir un objeto y consultar sus propiedades durante la ejecución. TypeScript agrega una descripción de los valores con los que esperamos trabajar. Ese análisis permite detectar una suma entre unidades incompatibles si las modelaste de manera que el compilador pueda diferenciarlas, una propiedad inexistente o una función que recibe menos información de la que necesita. Para lograrlo hay que darle un vocabulario adecuado.</p>
+<p>Un tipo puede describir la forma de un producto. Una interfaz también puede describir esa forma. Acá elegiremos un alias de tipo porque después vamos a combinar alternativas. La palabra de solo lectura que ves en el ejemplo evita determinadas reasignaciones a través de esa referencia durante la comprobación de tipos. El objeto que llega al navegador sigue siendo un objeto de JavaScript. No queda congelado automáticamente.</p>
+<pre class="ts"><code>type Producto = {
+  readonly id: string;
+  readonly nombre: string;
+  readonly precioCentavos: number;
+  readonly stock: number;
+};
+
+type Sugerencia = {
+  productoId: string;
+  cantidad: number;
+  motivo: string;
+};
+
+function subtotal(producto: Producto, cantidad: number) {
+  return producto.precioCentavos * cantidad;
+}</code></pre>
+<p>Elegimos centavos y cantidades enteras para esta práctica. Si una pantalla muestra siete mil quinientos pesos, el servicio entrega setecientos cincuenta mil centavos. Poner la unidad en el nombre disminuye una clase de confusiones. El compilador todavía ve un número en ambos casos. El equipo podría introducir tipos nominales mediante marcas para impedir ciertas mezclas entre funciones, pero seguiría necesitando verificar la unidad en el punto donde recibe información externa. Si el contrato de origen es ambiguo, el nombre local puede producir una confianza injustificada.</p>
+<p>Hay un error que aparece con frecuencia al solicitarle una integración a un asistente. La respuesta se convierte directamente a un tipo mediante una afirmación. Al editor le alcanza para ofrecer autocompletado. A la persona que compra no le garantiza siquiera que el identificador sea una cadena de texto.</p>
+<pre class="ts"><code>const ejemploExterno: unknown = { cantidad: &#39;dos&#39; };
+const falsaCerteza = ejemploExterno as Sugerencia;
+// El editor acepta la llamada. Al ejecutarla, productoId falta.
+// falsaCerteza.productoId.toUpperCase();</code></pre>
+<p>Cuando recibís algo que todavía no conocés, el tipo unknown obliga a reunir evidencia antes de operar con ese valor. Es una manera de representar una etapa del proceso. Primero llegaron datos. Después vamos a averiguar si podemos usarlos. Si permitís cualquier operación desde el inicio mediante any, borrás justamente la frontera donde más ayuda necesitás del compilador.</p>
+<h3 id="v29-un-contrato-también-puede-prohibir-combinaciones">Un contrato también puede prohibir combinaciones</h3>
+<p>Pensá en un formulario que tiene tres indicadores independientes. Uno informa que está cargando, otro que hubo un error y un tercero que existe un resultado. Con tres indicadores binarios hay ocho combinaciones posibles. Algunas tienen sentido para una búsqueda con actualización en segundo plano. Otras resultan indefendibles. En nuestro flujo de primera consulta decidimos que cada pantalla debe tener una sola explicación principal.</p>
+<p>Una unión discriminada permite reunir alternativas y darles una propiedad común cuyos valores distinguen una situación de otra. Cuando la función comprueba esa propiedad, TypeScript reduce las posibilidades que quedan. A este refinamiento se lo suele llamar narrowing. En términos de UX, acabás de escribir qué información necesita cada pantalla para poder existir.</p>
+<pre class="ts"><code>type Vista =
+  | { estado: &#39;inicio&#39; }
+  | { estado: &#39;consultando&#39;; solicitud: string }
+  | { estado: &#39;revisar&#39;; producto: Producto; cantidad: number }
+  | { estado: &#39;sin-stock&#39;; producto: Producto }
+  | { estado: &#39;problema&#39;; mensaje: string };
+
+function imposible(valor: never): never {
+  throw new Error(&#39;Estado inesperado&#39;);
+}
+
+function titulo(vista: Vista): string {
+  switch (vista.estado) {
+    case &#39;inicio&#39;: return &#39;¿Qué estás buscando?&#39;;
+    case &#39;consultando&#39;: return &#39;Consultando el catálogo&#39;;
+    case &#39;revisar&#39;: return &#39;Revisá &#39; + vista.producto.nombre;
+    case &#39;sin-stock&#39;: return vista.producto.nombre + &#39; se agotó&#39;;
+    case &#39;problema&#39;: return vista.mensaje;
+    default: return imposible(vista);
+  }
+}</code></pre>
+<p>Agregá una alternativa llamada «presupuesto insuficiente». En cuanto la incorporás a la unión aparece un problema en la última rama. Esa rama esperaba que ya no quedara ningún valor posible y ahora queda uno. Acabás de convertir una decisión de diseño en una tarea visible para quien implementa la vista. Si hubiera una salida genérica que devolviera siempre «Algo salió mal», la aplicación podría seguir compilando mientras escondía un caso que necesitaba una solución específica.</p>
+<p>La propia unión admite mejoras. Si el producto está disponible pero la cantidad pedida supera el stock, decir que se agotó sería incorrecto. Hace falta una vista con la cantidad disponible y una pregunta sobre si reducir el pedido. Una de las virtudes del ejercicio consiste en obligar al equipo a recorrer estas situaciones antes de dibujar el estado feliz en alta fidelidad.</p>
+<h3 id="v29-cuando-el-límite-se-cruza-de-verdad">Cuando el límite se cruza de verdad</h3>
+<p>Para validar datos durante la ejecución vamos a usar Zod en un proyecto TypeScript de práctica que tenga instalada la dependencia zod. Un esquema es una descripción del dato acompañada de una operación que puede comprobarla. En este ejemplo el esquema rechaza propiedades extras deliberadamente. Podríamos elegir descartarlas en otro contexto, pero queremos detectar cada vez que el asistente intenta atribuirse decisiones sobre el catálogo.</p>
+<pre class="ts"><code>import { z } from &#39;zod&#39;;
+
+const Esquema = z.object({
+  productoId: z.string().trim().min(1).max(48),
+  cantidad: z.number().int().min(1).max(12),
+  motivo: z.string().trim().min(1).max(140)
+}).strict();
+
+type PropuestaValidada = z.infer&lt;typeof Esquema&gt;;
+
+const base = {
+  productoId: &#39;L1&#39;,
+  cantidad: 2,
+  motivo: &#39;Presentación para compartir&#39;
+};
+
+const entradas: unknown[] = [
+  base,
+  { ...base, precioCentavos: 1 },
+  { ...base, cantidad: &#39;2&#39; },
+  { ...base, cantidad: 1.5 },
+  { ...base, productoId: &#39;   &#39; },
+  { ...base, productoId: &#39;X9&#39; }
+];
+
+console.log(entradas.map(valor =&gt; Esquema.safeParse(valor).success));</code></pre>
+<p>La primera entrada pasa. Las siguientes cuatro fallan por motivos distintos. La última pasa también, aunque nadie confirmó que exista el producto equis nueve. Es fundamental escuchar ese último resultado. El esquema puede decir que un identificador tiene la forma permitida. La existencia requiere contrastarlo con el catálogo adecuado para esa sucursal y ese momento. Tampoco hay nada en la longitud de una explicación que garantice que su contenido sea cierto. Si el texto promete envío gratuito, la aplicación tendrá que verificar esa condición o evitar presentar el texto como promesa.</p>
+<p>El límite de doce unidades es una política inventada para el ejercicio. Si cada categoría tiene un máximo distinto, el esquema podría limitarse a controlar la forma y un máximo técnico razonable, delegando el máximo comercial al servicio correspondiente. Si mañana cambia el máximo comercial y hay tres copias de la regla en lugares diferentes, el agente va a encontrar tres respuestas plausibles. Reducir esa ambigüedad también es ingeniería de contexto.</p>
+<h3 id="v29-separar-validación-y-decisión">Separar validación y decisión</h3>
+<p>Usá el siguiente bloque junto con los tipos y el esquema anteriores. Para poder ejecutar el ejemplo de punta a punta usaremos un catálogo ficticio en memoria. En el producto real, el servicio volvería a verificar las condiciones durante la confirmación de compra.</p>
+<pre class="ts"><code>type Revision =
+  | { clase: &#39;formato&#39; }
+  | { clase: &#39;ausente&#39; }
+  | { clase: &#39;insuficiente&#39;; quedan: number }
+  | { clase: &#39;excede&#39;; faltanCentavos: number }
+  | { clase: &#39;aceptable&#39;; totalCentavos: number };
+
+function revisar(entrada: unknown, catalogo: readonly Producto[],
+                 presupuestoCentavos: number): Revision {
+  const lectura = Esquema.safeParse(entrada);
+  if (!lectura.success) return { clase: &#39;formato&#39; };
+  const { productoId, cantidad } = lectura.data;
+  const p = catalogo.find(item =&gt; item.id === productoId);
+  if (!p) return { clase: &#39;ausente&#39; };
+  if (p.stock &lt; cantidad) {
+    return { clase: &#39;insuficiente&#39;, quedan: p.stock };
+  }
+  const total = subtotal(p, cantidad);
+  if (total &gt; presupuestoCentavos) {
+    return { clase: &#39;excede&#39;, faltanCentavos: total - presupuestoCentavos };
+  }
+  return { clase: &#39;aceptable&#39;, totalCentavos: total };
+}
+
+const local: Producto[] = [
+  { id: &#39;L1&#39;, nombre: &#39;Limonada&#39;, precioCentavos: 920000, stock: 1 }
+];
+console.log(revisar(base, local, 800000));
+console.log(revisar({ ...base, cantidad: 1 }, local, 800000));</code></pre>
+<p>El primer resultado informa que queda una unidad. El segundo calcula que faltan ciento veinte mil centavos, equivalentes a mil doscientos pesos. ¿Qué pasaría si la aplicación comunicara ambas restricciones juntas? Evitaría que una persona aceptara reducir la cantidad para enterarse un instante después de que sigue sin poder pagar. El orden de las salidas tempranas es una elección de experiencia. En una segunda versión podrías devolver una lista de observaciones y calcular el importe de la alternativa realmente disponible, aclarando que todavía falta la confirmación del usuario.</p>
+<p>Este cálculo supone que el catálogo y el presupuesto ya fueron validados, que corresponden a la misma moneda y que los importes permanecen dentro de un rango entero seguro. El ejemplo excluye envío y descuentos. Mostrar el subtotal como «total final» introduciría otro error, aunque toda la implementación superara sus pruebas. Pensá en cada nombre de la interfaz como una afirmación que el programa tiene que estar en condiciones de sostener.</p>
+<h3 id="v29-qué-aporta-un-genérico-cuando-aparecen-más-herramientas">Qué aporta un genérico cuando aparecen más herramientas</h3>
+<p>Ahora agregamos una segunda herramienta que devuelve barrios disponibles. Las dos consultas pueden funcionar o fallar, pero una devuelve productos y la otra devuelve barrios. Un genérico permite conservar la relación entre el tipo que entra y el que sale sin escribir la misma estructura para cada entidad.</p>
+<pre class="ts"><code>type Respuesta&lt;T&gt; =
+  | { ok: true; dato: T }
+  | { ok: false; motivo: string };
+
+function transformar&lt;A, B&gt;(r: Respuesta&lt;A&gt;, convertir: (a: A) =&gt; B): Respuesta&lt;B&gt; {
+  if (!r.ok) return r;
+  return { ok: true, dato: convertir(r.dato) };
+}
+
+const nombres = transformar&lt;Producto[], string[]&gt;(
+  { ok: true, dato: local },
+  lista =&gt; lista.map(p =&gt; p.nombre)
+);</code></pre>
+<p>Leé la función como una frase. Si ya hubo un problema, lo conservamos. Si llegó un dato del primer tipo, lo convertimos a un dato del segundo y envolvemos el resultado. La función todavía podría lanzar una excepción si el conversor falla. Acá elegimos conversiones simples sobre entradas verificadas. Para operaciones que pueden fallar habría que modelar ese resultado adicional. El objetivo de abstraer es dejar visibles las diferencias importantes e impedir que, por comodidad, cada herramienta termine devolviendo un objeto opaco.</p>
+<h3 id="v29-una-revisión-que-podés-entregar-en-una-entrevista">Una revisión que podés entregar en una entrevista</h3>
+<p>Pedile al asistente una auditoría pequeña y verificable.</p>
+<blockquote>
+<p>Seguí una propuesta desde la respuesta externa hasta la tarjeta. Indicá dónde el valor todavía es desconocido, dónde se valida su estructura y dónde se consulta el dato vigente. Prepará casos con precio inventado, identificador inexistente, stock parcial y presupuesto insuficiente. Conservá la decisión de compra en manos del usuario. Justificá cada mensaje que la interfaz esté autorizada a mostrar.</p>
+</blockquote>
+<p>Para evaluar el resultado, planteá una quinta entrada que contenga un motivo perfectamente escrito con una cifra falsa. Si el sistema muestra ese motivo sin revisión, todavía deja entrar por texto libre lo que prohibió en los campos estructurados. Una respuesta posible consiste en pedir un código de motivo de una lista cerrada y construir la frase localmente cuando el criterio esté comprobado. En un catálogo pequeño, hasta podría bastar una función que ordene productos por presupuesto y disponibilidad.</p>
+<p>Al cerrar el ejercicio ya podés explicar tres capas diferentes de calidad. El compilador ayuda a organizar lo que el equipo cree posible. El esquema comprueba lo que efectivamente llegó. El servicio de negocio determina qué está disponible para esa persona en ese momento. Nos queda una pregunta incómoda. Aun si los datos son correctos, ¿cómo se asegura React de mostrar cada cantidad debajo del producto que corresponde cuando cambia la lista?</p>

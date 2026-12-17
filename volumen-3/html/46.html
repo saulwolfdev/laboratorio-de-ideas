@@ -1,0 +1,65 @@
+<p>Entrás a un equipo un lunes. El viernes anterior se aprobó que una persona pueda elegir hasta dos unidades de una bebida. El diseño muestra dos. El código permite dos. Una conversación con el asistente del equipo todavía explica que el máximo era tres. El día que te toca corregir el espacio entre la etiqueta y el botón, el agente lee esa conversación, detecta lo que interpreta como una inconsistencia y restaura el límite anterior. La pantalla luce mejor. La política comercial acaba de retroceder una versión.</p>
+<p>En un equipo de una sola persona también pasa. El Saúl de hoy recuerda perfectamente por qué tomó una decisión. El Saúl que vuelve al proyecto dentro de tres meses necesita reconstruirla. En el volumen II hablábamos de memoria y recuperación. Para el desarrollo de software, una forma de memoria especialmente útil es un repositorio versionado que conserva juntos la decisión, el comportamiento y la prueba que permite detectar si alguno cambió.</p>
+<h3 id="v46-un-recorrido-desde-cero">Un recorrido desde cero</h3>
+<p>Vamos a armar una carpeta de ejercicio. Imaginá que tenés un proyecto vacío y una tarea concreta. Querés construir una ficha de catálogo que muestre variantes compacta y amplia. El equipo de diseño puede trabajar en Figma. El equipo de implementación usa React. Cualquier asistente que participe debe distinguir qué decisiones conserva la aplicación y qué opciones puede proponer. Para empezar necesitás pocas piezas y una forma inequívoca de encontrarlas.</p>
+<p>El archivo de presentación responde qué se puede hacer y cómo ejecutar el ejercicio. La guía de trabajo explica cómo investigar y cómo entregar un cambio. El contrato de tarjeta describe sus entradas y garantías. Un registro de decisiones explica por qué se eligió esa forma de resolver el problema. El componente, sus ejemplos y las pruebas materializan y verifican parte de ese conocimiento. Esta estructura es una propuesta de laboratorio. Los nombres concretos se pueden adaptar al repositorio existente.</p>
+<pre class="text"><code>README.md
+AGENTS.md
+CLAUDE.md
+docs/trabajo.md
+docs/producto/tarjeta.md
+docs/decisiones/001-cantidad.md
+src/Producto.tsx
+src/Producto.stories.tsx
+src/Producto.test.tsx</code></pre>
+<p>Antes de crear directorios, hacé una consulta mental. Si necesito saber qué mostrar cuando una bebida se agota, ¿qué abriría primero? El contrato. Si quiero averiguar por qué guardamos la cantidad en el padre, ¿qué abriría? El registro de decisiones. Si necesito ver qué hace hoy la pantalla, ¿dónde buscaría? En el código y en una ejecución reproducible. Una estructura sirve si permite reconstruir ese recorrido sin tener que preguntarle al autor dónde dejó la respuesta.</p>
+<h3 id="v46-preparar-dos-puertas-de-entrada">Preparar dos puertas de entrada</h3>
+<p>Los nombres AGENTS.md y CLAUDE.md pueden funcionar como puertas de entrada en entornos que los reconozcan. El comportamiento exacto de lectura depende de la herramienta y de su configuración. Para mantener el método portable, vas a usar ambos como indicaciones breves a una guía común y comprobar qué recibió cada sesión. Cuando un entorno no los consulte, entregale la ruta o pegá el contenido vigente. Esto permite trabajar también con una conversación sin acceso al repositorio.</p>
+<p>En el ejercicio, ambos archivos pueden tener este contenido.</p>
+<pre class="md"><code>Antes de editar, consultá docs/trabajo.md.
+Identificá el contrato del área y las pruebas afectadas.
+Si no podés leer una fuente necesaria, explicá qué decisión queda abierta.
+Informá los archivos modificados y las verificaciones realizadas.</code></pre>
+<p>Quizás te preguntes por qué no copiar toda la guía en ambos. Volvamos al máximo de dos unidades. Si una puerta dice tres y la otra dice dos, el resultado depende del entorno usado por quien abrió la tarea. Ahora cualquier cambio de dominio exige localizar todas las copias. En diseño conocés el costo de duplicar manualmente un componente en cincuenta frames. Un vínculo compartido disminuye ese costo, siempre que puedas demostrar que lleva a la definición vigente.</p>
+<p>Por la misma razón, la guía general tampoco debería incorporar cada detalle del catálogo. Conviene que explique cómo descubrir el contrato y qué hacer ante una contradicción. En un repositorio grande, tener que leer todas las reglas de facturación para corregir un icono de navegación aumenta trabajo y expone información innecesaria.</p>
+<h3 id="v46-la-guía-que-escribiría-para-el-equipo">La guía que escribiría para el equipo</h3>
+<p>El núcleo de la guía puede expresarse en castellano claro. Si un compañero nuevo no entiende una regla, es probable que tampoco pueda juzgar si el asistente la aplicó correctamente. Probá esta redacción en tu carpeta de práctica.</p>
+<blockquote>
+<p>Antes del cambio, describí la tarea de la persona y qué resultado puede observar. Consultá el contrato del área y el ejemplo más cercano. Si dos fuentes discrepan, compará sus versiones y el estado de interfaz al que se refieren. Conservá los cambios previos del equipo. Para explorar una alternativa usá datos ficticios y una copia aislada. Para entregar, indicá los archivos afectados, la evidencia antes y después y cualquier verificación que siga pendiente.</p>
+</blockquote>
+<p>Esa guía indica una forma de trabajo. Ahora escribí la ficha del producto.</p>
+<blockquote>
+<p>Una tarjeta recibe el nombre, el máximo seleccionable, la cantidad elegida y una acción para solicitar una unidad. La aplicación administra la cantidad. Cambiar entre vista compacta y amplia conserva la selección. Con máximo cero se informa agotado. Con un máximo positivo ya alcanzado se explica el límite. El modelo solo puede proponer una variante registrada. La confirmación de compra depende del servicio autorizado.</p>
+</blockquote>
+<p>La ficha evita congelar el número dos como una verdad permanente del negocio. El dos pertenece a un ejemplo del simulador. Esta diferencia es crucial. Si mañana entra una bebida con máximo cinco, las reglas deberían seguir funcionando. Un agente que ve veinte capturas con dos unidades puede inferir que siempre son dos. El contrato sirve para corregir esa interpretación y una prueba con cinco unidades permite detectar la generalización errónea.</p>
+<h3 id="v46-una-decisión-que-merezca-memoria">Una decisión que merezca memoria</h3>
+<p>Un registro de decisión de arquitectura, conocido por las siglas ADR, conserva el contexto de una elección y sus consecuencias. Uno de los errores frecuentes al empezar es redactarlo como una celebración de la solución adoptada. «Usamos estado compartido porque es mejor» dice poco sobre cuándo habría que reconsiderarlo. Probá una explicación que incluya una alternativa que realmente habrías podido elegir.</p>
+<blockquote>
+<p>En la primera versión de la ficha, la cantidad vivía en un componente local. Al alternar entre lista y destacado, la ficha podía desmontarse y perder la selección. Elegimos conservar la cantidad en el contenedor del carrito e identificar cada producto por una clave estable. Mantener el dato en la tarjeta simplificaba su implementación pero impedía compartir la selección entre dos ubicaciones. El contenedor tendrá que coordinar más actualizaciones. Revisaremos esta decisión si aparece edición simultánea entre dispositivos o reservas con vencimiento.</p>
+</blockquote>
+<p>Ese último enunciado indica el límite de la decisión. Si la compra debe continuar en otro teléfono, el estado de una pestaña deja de alcanzar. El registro ayuda al equipo a reconocer que cambió el problema. En ese momento conviene conservar la decisión anterior como antecedente, marcar cuál la reemplaza y actualizar ejemplos y pruebas en el mismo cambio. Borrar la historia hace difícil comprender por qué ciertas pruebas parecían razonables en otra etapa.</p>
+<h3 id="v46-un-control-pequeño-y-ejecutable">Un control pequeño y ejecutable</h3>
+<p>Supongamos que ya creaste las tres piezas de texto y ambas puertas de entrada. El siguiente archivo puede vivir en la raíz de esa carpeta de ejercicio como comprobar.mjs. Su objetivo es humilde. Detecta si una puerta dejó de mencionar la guía, si el archivo de destino desapareció o si la ficha de producto quedó vacía. Todavía necesitás revisar si el texto tiene sentido.</p>
+<pre class="js"><code>import { readFile } from &#39;node:fs/promises&#39;
+import assert from &#39;node:assert/strict&#39;
+
+const guia = &#39;docs/trabajo.md&#39;
+for (const ruta of [&#39;AGENTS.md&#39;, &#39;CLAUDE.md&#39;]) {
+  const texto = await readFile(ruta, &#39;utf8&#39;)
+  assert.ok(texto.includes(guia), ruta + &#39; perdió su referencia&#39;)
+}
+for (const ruta of [guia, &#39;docs/producto/tarjeta.md&#39;]) {
+  const contenido = await readFile(ruta, &#39;utf8&#39;)
+  assert.ok(contenido.trim(), ruta + &#39; está vacío&#39;)
+}</code></pre>
+<p>Ejecutalo con Node desde la raíz de la carpeta. Para comprobar que el control detecta algo útil, cambiá temporalmente una de las referencias en la copia de práctica. Volvé a ejecutar y observá el fallo. Restaurá la referencia y repetí. Esa pequeña secuencia convierte una regla editorial en una señal automatizable. También enseña la frontera de la automatización. La prueba puede pasar aunque la guía afirme algo absurdo. Lo que certifica es la presencia del vínculo y de texto, únicamente.</p>
+<h3 id="v46-una-sesión-limpia-revela-lo-que-falta">Una sesión limpia revela lo que falta</h3>
+<p>Cerrá la conversación en la que diseñaste la estructura. En una sesión nueva compartí el acceso autorizado al proyecto o una copia de los archivos pertinentes. Hacé una pregunta de diagnóstico antes de permitir cualquier modificación.</p>
+<blockquote>
+<p>Explicame cómo se conserva la cantidad al pasar de lista a destacado. Indicá de qué archivo sale cada afirmación. Separá el comportamiento esperado de lo que comprobaste ejecutando el producto. Si el mismo producto aparece en dos lugares, proponé una prueba que revele si ambos usan la misma selección. Mantené los archivos intactos.</p>
+</blockquote>
+<p>Una respuesta convincente cita la ficha, el registro de decisión y la ubicación del estado en la implementación, si está disponible. Si solo creaste los documentos, debe poder reconocer que todavía falta el componente. Si el asistente narra una ejecución que jamás pudo realizar, descubriste una debilidad de verificación. Pedile el comando, la salida relevante y la versión que evaluó. Cuando la evidencia falte, devolvé el resultado a la categoría de hipótesis.</p>
+<p>Podés hacer una prueba equivalente desde diseño. Entregá la descripción del sistema y un conjunto de capturas a alguien sin acceso a Figma. Pedile que identifique cuáles de las propiedades parecen variantes y cuáles dependen de datos. Las capturas permiten formular una hipótesis. Para verificar que una instancia sigue vinculada hace falta consultar la fuente de diseño. Alguien capaz de explicar esa diferencia está ayudando a evitar una falsa garantía.</p>
+<h3 id="v46-el-costo-de-mantener-la-memoria">El costo de mantener la memoria</h3>
+<p>Cada nueva convención agrega trabajo de lectura y mantenimiento. Antes de incorporar una regla que nació durante una incidencia, preguntate si debería convertirse en una prueba, una decisión histórica, una ayuda temporal o una propiedad del componente. «No volver a perder el carrito al cambiar de vista» merece una prueba observable. «En este prototipo usamos dos botellas» pertenece al conjunto de datos del ejemplo. «La revisión visual requiere dos temas» puede vivir en la guía de entrega. «La primera versión confundía agotado y límite» ayuda a explicar el origen de una decisión.</p>
+<p>El resultado de esta clasificación es que tu próxima conversación puede ser breve. Podés pedir un cambio por su intención, indicar las fuentes y confiar en una verificación independiente. Si el asistente cambia, la historia permanece en el repositorio. Si mañana trabajás con otra persona, recibe el mismo beneficio. El mejor indicador de que organizaste bien el conocimiento aparece cuando alguien encuentra una contradicción, puede rastrear de dónde salió y sabe qué tendría que mostrar para resolverla.</p>

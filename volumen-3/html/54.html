@@ -1,0 +1,98 @@
+<p>Llegás al final de un proyecto de diseño. Tenés tipografías consistentes, tarjetas que funcionan con nombres largos, una tabla navegable con teclado y un patrón para informar errores. En una reunión alguien muestra una aplicación que dibuja una pantalla diferente para cada pregunta. La demostración es atractiva. Al tercer intento aparece una tarjeta de pago con una acción que tu sistema había decidido quitar. El equipo discute si hace falta entrenar mejor el modelo. Antes de responder, preguntá quién le dio permiso para inventar acciones.</p>
+<p>Generative UI es un término amplio para experiencias en las que una generación participa en la construcción de la interfaz. Puede abarcar desde la selección de una vista en tiempo de ejecución hasta la creación de código durante el desarrollo. En el bloque de Design Engineering aprendiste a construir un catálogo de componentes. Ahora le vamos a ofrecer al modelo una pequeña gramática basada en ese catálogo. Cada propuesta será una elección dentro de alternativas conocidas. React mantendrá el control de la implementación.</p>
+<h3 id="v54-dos-experiencias-con-los-mismos-datos">Dos experiencias con los mismos datos</h3>
+<p>En Fraternity App, una coordinadora pregunta «¿Tengo mucho para revisar antes de salir?». Otra persona pregunta «¿Cuáles son los comprobantes que tengo que revisar?». Ambas trabajan con el mismo grupo, el mismo período y los mismos permisos. Para la primera, un contador y una forma de entrar a la lista pueden ser suficientes. Para la segunda, obligarla a atravesar el contador agrega un paso. Un producto bien diseñado puede responder con distintas puertas de entrada a los mismos registros.</p>
+<p>En GIRA ocurre algo parecido. «Quiero mirar rápido lo que hay» sugiere densidad. «Mostrame bien esta limonada» sugiere una ficha amplia. El modelo puede ayudar a interpretar esas expresiones, aunque el diseño también tiene restricciones materiales. En una pantalla pequeña, una tabla extensa puede requerir una presentación alternativa. Ante un pedido de letra grande, el sistema no debería imponer una tarjeta compacta que recorte el contenido. El contexto de uso puede tener más peso que la preferencia inferida.</p>
+<p>Volvamos al ejemplo de Fraternity. Tenemos una revisión pendiente, un borrador y una cuota saldada. Decidimos que el modelo solo puede sugerir una vista y una sección inicial. El sistema conservará el acceso a las demás secciones autorizadas. De ese modo una preferencia equivocada puede costar un toque adicional. Si permitiéramos que el modelo cambiara silenciosamente el conjunto de registros, el mismo error podría ocultar una obligación importante. Esta diferencia de consecuencias orienta qué propiedades delegar.</p>
+<h3 id="v54-la-gramática-de-una-interfaz">La gramática de una interfaz</h3>
+<p>Una gramática establece qué combinaciones son admisibles. Tu sistema de diseño ya contiene una aunque nunca la hayas escrito. Una acción destructiva requiere una confirmación. Una tarjeta de producto admite una imagen, un título, un precio y una acción conocida. El botón principal necesita un texto visible. El problema es que muchas de esas reglas viven en la memoria de quienes diseñaron los componentes. Si querés trabajar con agentes, tenés que decidir cuáles convertir en tipos, cuáles en pruebas y cuáles dejar como juicio de diseño.</p>
+<p>La primera versión de nuestra gramática tiene dos salidas. El resumen no necesita sección. La lista exige indicar si abre en revisiones o borradores. Si usáramos un único objeto con las dos propiedades opcionales, también podríamos representar una lista sin sección o un resumen con una sección que nadie mira. Una unión discriminada permite que el valor de una propiedad determine las demás. En el volumen anterior usaste esquemas para limitar herramientas. Acá aplicás el mismo razonamiento al lenguaje visual.</p>
+<pre class="ts"><code>import { z } from &quot;zod&quot;
+
+export const Vista = z.discriminatedUnion(&quot;tipo&quot;, [
+  z.object({ tipo: z.literal(&quot;resumen&quot;) }).strict(),
+  z.object({
+    tipo: z.literal(&quot;lista&quot;),
+    seccion: z.enum([&quot;revisiones&quot;, &quot;borradores&quot;])
+  }).strict()
+])
+
+export type Vista = z.infer&lt;typeof Vista&gt;</code></pre>
+<p>La palabra strict indica que rechazamos campos desconocidos. En una biblioteca que descarta propiedades extra de manera predeterminada podrías recibir una acción inventada, perderla silenciosamente y creer que el modelo comprendió la consigna. Elegimos rechazar para observar la desviación durante el laboratorio. En un producto real registrá una categoría de fallo sin guardar automáticamente los datos privados de la respuesta completa.</p>
+<p>Probá estas tres propuestas mentalmente. La primera pide un resumen. La segunda pide una lista de revisiones. La tercera pide una lista de borradores y agrega una orden para enviar todos. Las primeras dos pasan el esquema. La tercera tiene un tipo permitido y una sección permitida, pero incorpora un verbo ajeno. La respuesta segura es conservar una vista conocida y ofrecer selección manual. El servidor de este ejercicio carece de una operación de envío, de modo que un error en el renderizado tampoco puede producir ese efecto.</p>
+<pre class="json"><code>[
+  { &quot;tipo&quot;: &quot;resumen&quot; },
+  { &quot;tipo&quot;: &quot;lista&quot;, &quot;seccion&quot;: &quot;revisiones&quot; },
+  { &quot;tipo&quot;: &quot;lista&quot;, &quot;seccion&quot;: &quot;borradores&quot;, &quot;enviar&quot;: true }
+]</code></pre>
+<h3 id="v54-un-registro-cerrado-de-componentes">Un registro cerrado de componentes</h3>
+<p>Un registro relaciona nombres con implementaciones. Si alguna vez usaste un objeto para mapear estados de un pedido a etiquetas y colores, ya conocés el mecanismo. Lo que cambia acá es el origen del nombre. Como viene de afuera, necesitás controlarlo antes de buscar una implementación. Para dos alternativas un condicional exhaustivo es perfectamente legible. Con un catálogo más amplio podés construir un registro tipado por cada discriminante.</p>
+<p>El siguiente ejemplo usa datos ya limitados por el servidor. Los componentes son deliberadamente simples. En tu aplicación importarías los del sistema de diseño, con sus pruebas y variantes públicas. La propuesta decide a qué pantalla entrar. Los identificadores, los alias, las cifras y la existencia de filas provienen de la consulta autorizada.</p>
+<pre class="tsx"><code>type Datos = {
+  revisiones: { id: string; alias: string }[]
+  borradores: { id: string; alias: string }[]
+}
+
+function Resumen({ datos }: { datos: Datos }) {
+  return &lt;p&gt;{datos.revisiones.length} en revisión ·
+    {datos.borradores.length} borradores&lt;/p&gt;
+}
+
+function Lista({ datos, seccion }: {
+  datos: Datos
+  seccion: &quot;revisiones&quot; | &quot;borradores&quot;
+}) {
+  const filas = datos[seccion]
+  if (filas.length === 0) return &lt;p&gt;Esta sección está vacía.&lt;/p&gt;
+  return &lt;ul&gt;{filas.map(f =&gt; &lt;li key={f.id}&gt;{f.alias}&lt;/li&gt;)}&lt;/ul&gt;
+}
+
+const registro = { resumen: Resumen, lista: Lista }
+
+export function Panel({ propuesta, datos }: {
+  propuesta: unknown
+  datos: Datos
+}) {
+  const validada = Vista.safeParse(propuesta)
+  if (!validada.success) return &lt;&gt;
+    &lt;p role=&quot;status&quot;&gt;Mostramos el resumen. Elegí la vista manualmente.&lt;/p&gt;
+    &lt;Resumen datos={datos}/&gt;
+  &lt;/&gt;
+  const vista = validada.data
+  if (vista.tipo === &quot;resumen&quot;) return &lt;registro.resumen datos={datos}/&gt;
+  return &lt;registro.lista datos={datos} seccion={vista.seccion}/&gt;
+}</code></pre>
+<p>El componente padre debe ofrecer el selector manual mencionado en el mensaje. También tiene que indicar grupo y período. Dejar esos controles fuera del panel generado es una decisión deliberada. Si cada respuesta reemplazara la barra de navegación, una persona perdería la referencia espacial y el foco podría desaparecer. Pensalo como el marco de una herramienta de edición. Cambiar el contenido del lienzo no debería cambiar la ubicación del comando para volver atrás.</p>
+<p>Hay otra condición escondida en el ejemplo. El contador usa la longitud de las listas y presupone que trajiste todas las filas. Si mañana agregás paginación de veinte elementos y la consulta tiene setenta resultados, ese componente mentirá con perfecta consistencia. El nuevo contrato tendrá que separar la cantidad total del tamaño de la página, o mostrar de forma explícita que hay veinte resultados visibles. La exactitud de la UI depende tanto de la semántica de los datos como de la validez de la propuesta.</p>
+<h3 id="v54-pedir-estructura-al-modelo-sin-regalarle-el-dominio">Pedir estructura al modelo sin regalarle el dominio</h3>
+<p>Podrías mandar al modelo todas las filas y preguntarle qué vista prefiere. Para elegir entre resumen y lista alcanza habitualmente con la intención expresada y la descripción de las alternativas. La cantidad, si fuera necesaria, se puede representar mediante una categoría como conjunto pequeño o grande. Evitá incluir identidades, comprobantes y montos cuando la tarea sea puramente visual. Además de minimizar exposición, hacés que el resultado dependa menos de detalles accidentales del contenido.</p>
+<p>En el ejemplo siguiente el esquema de transporte se envuelve en un objeto. Algunos proveedores restringen las construcciones que admiten en sus esquemas. Probá esa compatibilidad al incorporar un adaptador. Si la unión interna tampoco está admitida, podés usar un único campo de opciones cerradas y traducir sus tres valores al tipo local. Cambiar el formato de transporte no tiene por qué alterar el panel.</p>
+<pre class="ts"><code>import { generateText, Output, type LanguageModel } from &quot;ai&quot;
+
+async function elegirVista(model: LanguageModel, peticionMinimizada: string) {
+  const resultado = await generateText({
+    model,
+    output: Output.object({ schema: z.object({ vista: Vista }).strict() }),
+    system: &quot;Elegí cómo abrir el panel. Para cantidades usá resumen. Para recorrer casos usá lista y especificá la sección. Si hay duda, usá resumen.&quot;,
+    prompt: peticionMinimizada,
+    maxRetries: 0
+  })
+  return Vista.parse(resultado.output.vista)
+}</code></pre>
+<p>Esta función puede fallar antes de obtener un objeto. El manejador que la llama debe poder devolver el modo manual ante un error de generación. Mostrá el esqueleto de una zona estable mientras llega la elección. No actives un control a partir de una propiedad parcial recibida durante una transmisión. El capítulo anterior explicó por qué un prefijo puede ser engañoso. Una salida estructurada también puede empezar bien y terminar con una combinación inválida.</p>
+<h3 id="v54-la-prueba-que-un-esquema-no-puede-resolver">La prueba que un esquema no puede resolver</h3>
+<p>Pedile a cinco personas ficticias que hagan cosas distintas y escribí de antemano las vistas aceptables. Para «cuántas quedan» esperás resumen. Para «quiero revisar comprobantes» esperás la lista de revisiones. Para «dejame leer los textos antes de copiarlos» esperás borradores. Para «¿está todo bien?» el resumen es una apertura prudente aunque quizá haga falta preguntar por el período. Para «quiero ver todo y después revisar» pueden ser válidas dos aperturas si el paso siguiente es visible.</p>
+<p>Ahora simulá un modelo que siempre devuelve resumen. Tendrá cinco respuestas válidas según el esquema. En las dos tareas de recorrido directo obligará a corregir la navegación. Si contás únicamente JSON válido, tu evaluación da un éxito completo. Si medís llegar a la sección pertinente sin corregir la propuesta, aparece una diferencia. Esta es la razón por la que conviene separar tres métricas. La validez estructural mide si la salida se puede interpretar. La adecuación mide si la propuesta ayuda a la tarea. El éxito final mide si la persona logró resolverla incluso cuando tuvo que corregir.</p>
+<p>Sumá una cuarta medición de costo de equivocarse. Una apertura incorrecta que se arregla con un toque suele ser tolerable. Una vista que oculta un conflicto de datos puede producir una decisión errónea. Imaginá una persona que pide la lista de borradores mientras existen comprobantes en revisión. Conservá un indicador de revisiones pendiente en el marco estable, aunque la lista elegida sea otra. Esa pequeña pieza de información reduce el daño de una elección estrecha.</p>
+<h3 id="v54-cómo-conectar-figma-storybook-y-la-decisión-del-modelo">Cómo conectar Figma, Storybook y la decisión del modelo</h3>
+<p>En Figma armá dos variantes del panel con un encabezado compartido. Usá datos suficientemente distintos para que una revisión visual detecte mezclas entre secciones. Documentá qué significa cada contador y qué ocurre cuando falta el total. En Storybook prepará un resumen con resultados, una lista vacía, una lista extensa con alias largos, una combinación inválida y una corrección manual después de un fallo. El nombre que se envía al modelo puede mantenerse estable incluso si cambia la ruta interna de un componente.</p>
+<p>Pedile al agente de diseño una propuesta limitada.</p>
+<blockquote>
+<p>Sobre el panel existente conservá encabezado, navegación, grupo y período. Mostrá una variante con el total desconocido y otra con cero resultados confirmados. Indicá qué token de estado reutilizaste y cómo comprobarías que ambos casos se distinguen sin color. No agregues acciones.</p>
+</blockquote>
+<p>Después entregá a un agente de código el esquema y las historias. Solicitá que vincule cada alternativa a una historia existente y que rechace una respuesta con una propiedad extra. Pedile la evidencia de una prueba de teclado después de cambiar de vista. Si devuelve una captura agradable pero el foco vuelve al inicio del documento, ya tenés una razón concreta para revisar el cambio.</p>
+<h3 id="v54-una-decisión-para-defender-en-el-portfolio">Una decisión para defender en el portfolio</h3>
+<p>Abrí el taller de GIRA y elegí las propuestas de color inventado y stock inventado. Las dos violan el contrato por razones diferentes. La primera invade la responsabilidad del sistema visual. La segunda invade la responsabilidad del negocio. Ahora elegí la variante amplia para una lista densa. El sistema la acepta. Escribí de qué forma investigarías si esa decisión empeora la tarea de comparar. Una respuesta razonable es medir el tiempo para ubicar un producto determinado con las dos variantes, alternando el orden de presentación para reducir el efecto de aprendizaje.</p>
+<p>Cuando muestres el caso en una entrevista, empezá por esa tercera prueba. Es fácil demostrar que un programa rechaza una clave desconocida. Es más interesante explicar por qué una respuesta técnicamente impecable todavía puede ser una mala interfaz y qué harías para comprobarlo. Ahí se juntan tu experiencia de diseño y tu capacidad de ingeniería.</p>
+<h3 id="v54-material-de-consulta">Material de consulta</h3>
+<p><a href="https://ai-sdk.dev/docs/ai-sdk-core/generating-structured-data">Salida estructurada en AI SDK Core</a> · <a href="https://laboratorio-de-ideas.netlify.app/practica/?tokens">Taller interactivo de GIRA</a></p>

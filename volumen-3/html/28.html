@@ -1,0 +1,106 @@
+<h3 id="v28-un-buscador-devuelve-exactamente-lo-que-le-pediste">Un buscador devuelve exactamente lo que le pediste</h3>
+<p>A las once de la noche abrís GIRA en el teléfono. En el buscador escribís «lima» y al instante corregís la última letra. Querías «limo», porque no sabías si el catálogo decía limón o limonada. Aparecen las dos opciones que esperabas. Estirás el dedo para tocar la primera. Justo antes de tocarla, la lista cambia y terminás eligiendo una gaseosa de lima. El cuadro de búsqueda sigue mostrando «limo». Si hacés una captura después del problema, cualquiera diría que el buscador entiende mal español. Si reproducís la secuencia cuadro por cuadro, hay un momento en que la respuesta era perfecta.</p>
+<p>Este incidente permite recuperar JavaScript desde una pregunta que te va a acompañar cada vez que delegues trabajo en un agente. ¿Qué información tenía disponible el programa cuando tomó cada decisión? La respuesta requiere distinguir cuatro momentos. La persona expresa una intención. La aplicación la registra. Un servicio devuelve una respuesta. Alguien decide si esa respuesta todavía sirve para actualizar la pantalla. El cuarto momento suele desaparecer de los pedidos de código. Uno escribe «conectá el buscador con la API» y da por resuelta una decisión de producto.</p>
+<p>En los volúmenes anteriores estudiaste por qué un modelo genera una secuencia y cómo una herramienta trae información externa. Ahora imaginá que la consulta de lima activa una interpretación de lenguaje natural y la de limón se resuelve con una coincidencia local. La primera tarda dos segundos. La segunda, prácticamente nada. Haber elegido una arquitectura más rápida para la segunda consulta hizo más visible un defecto que ya existía. Para repararlo vamos a construir el recorrido desde los datos hasta la pantalla, sin depender de que la red tenga justo el mal día que necesitamos para probarlo.</p>
+<h3 id="v28-una-colección-y-tres-preguntas-distintas">Una colección y tres preguntas distintas</h3>
+<p>Un producto tiene identidad, nombre y unidades disponibles. Podés representar esos atributos con un objeto, una agrupación de propiedades identificadas por nombres. Si almacenás varios de esos objetos en un array, obtenés una colección ordenada. El orden tiene sentido para quien está mirando una lista. La identidad tiene sentido para quien intenta recuperar el mismo producto después de ordenar esa lista por otro criterio. Conviene mantener separados los dos conceptos desde el primer boceto.</p>
+<p>Supongamos que traés tres registros. Hay una limonada de un litro, una limonada chica sin existencias y un agua. Querés mostrar primero cuánto hay disponible y después presentar las opciones que contienen la palabra buscada. Podés filtrar para obtener los elementos que cumplen una condición, transformar cada resultado en un texto legible y acumular valores para calcular un total. Esas operaciones corresponden a tres preguntas. Cuáles pasan, cómo se presenta cada uno y qué se obtiene al considerar el conjunto.</p>
+<pre class="js"><code>const productos = [
+  { id: &#39;L1&#39;, nombre: &#39;Limonada de un litro&#39;, stock: 2 },
+  { id: &#39;L2&#39;, nombre: &#39;Limonada chica&#39;, stock: 0 },
+  { id: &#39;A1&#39;, nombre: &#39;Agua&#39;, stock: 5 }
+];
+
+const visibles = productos.filter(p =&gt;
+  p.nombre.toLowerCase().includes(&#39;limo&#39;)
+);
+const etiquetas = visibles.map(p =&gt;
+  p.stock &gt; 0 ? p.nombre : p.nombre + &#39; · Agotado&#39;
+);
+const unidades = visibles.reduce((total, p) =&gt; total + p.stock, 0);
+console.log(etiquetas, unidades);</code></pre>
+<p>La respuesta contiene dos etiquetas y dos unidades. Cambiá el stock de la primera limonada a cinco. Ahora obtenés dos etiquetas y cinco unidades. El ejemplo original escondía una confusión frecuente porque ambos totales coincidían. Cuando le pidas a una IA que muestre el «total de resultados», indicá la unidad de medida y prepará datos donde las interpretaciones posibles produzcan cifras diferentes. Esa decisión aparentemente pequeña tiene más valor que especificar si la función debe ocupar una o tres líneas.</p>
+<p>Hay otra ambigüedad. El buscador podría ocultar todo lo agotado. Suena razonable hasta que alguien busca exactamente la presentación chica y concluye que GIRA nunca la vende. Tal vez convenga mostrarla con una explicación y una alternativa. O tal vez el negocio necesite priorizar exclusivamente la compra inmediata. El código que filtra tiene que expresar la política elegida. Antes de aceptar un cambio automático, preguntate si el agente resolvió una decisión que todavía necesitaba una conversación con producto.</p>
+<h3 id="v28-cómo-se-modifica-algo-que-nunca-tocaste">Cómo se modifica algo que nunca tocaste</h3>
+<p>Guardá la lista original y, para ensayar una promoción, creá una segunda lista con los mismos productos. Si copiás solamente el array y descontás una unidad del primer objeto, esa modificación puede aparecer también en la lista original. Los dos arrays son estructuras distintas y sus primeras posiciones apuntan al mismo objeto. El desconcierto viene de imaginar que copiar una carpeta implica duplicar todo su contenido. En este caso se parece más a armar otra lista de contactos con los mismos números.</p>
+<pre class="js"><code>const ensayo = [...productos];
+console.log(ensayo === productos);       // false
+console.log(ensayo[0] === productos[0]); // true
+
+const actualizados = productos.map(p =&gt;
+  p.id === &#39;L1&#39; ? { ...p, stock: p.stock - 1 } : p
+);
+console.log(productos[0].stock, actualizados[0].stock); // 2 1</code></pre>
+<p>La última transformación construye otro objeto para la limonada afectada y reutiliza los demás. Esta práctica, llamada actualización inmutable, permite comparar el antes y el después. Tiene un límite preciso. Si existiera un objeto anidado con el inventario de cada sucursal, copiar el producto seguiría compartiendo ese inventario. Para modificar una sucursal habría que reemplazar cada contenedor del camino afectado. Copiar indiscriminadamente todo el catálogo en cada tecla también tiene un costo, tanto de memoria como de procesamiento. El criterio es preservar las versiones que todavía tienen lectores.</p>
+<p>En una revisión de código generado buscá especialmente las operaciones que reordenan una colección en el mismo lugar. Si una vista ordena por precio un array prestado por otra, puede alterar la segunda vista sin avisar. Crear una copia antes de ordenar da a cada vista su propio orden. Volveremos a este problema cuando hablemos de identidad en React.</p>
+<h3 id="v28-de-una-tecla-a-una-promesa">De una tecla a una promesa</h3>
+<p>Un evento es una notificación de algo que ocurrió. Cuando cambia el contenido del campo, el navegador puede notificarlo mediante un evento de entrada. Registrás una función para que se ejecute cuando llegue esa notificación. La función que entregás para que otra parte del sistema la invoque se conoce como callback. Conviene leer el valor del campo en ese momento. Si guardás una referencia al elemento y consultás su valor después de esperar una respuesta, la persona puede haber escrito algo distinto.</p>
+<p>Una función puede recibir otra función como argumento. En este capítulo aprovecharemos esa propiedad para separar el acto de consultar del acto de publicar el resultado. En producción, consultar podría llamar a un servicio. En una prueba, devolverá una respuesta que podemos liberar cuando queramos. Ese reemplazo es el primer ejemplo de arquitectura independiente del proveedor. El lenguaje ya te da las piezas básicas sin instalar una infraestructura de agentes.</p>
+<p>Una promesa representa un resultado que puede estar pendiente y, más adelante, cumplirse con un valor o rechazarse con un motivo. Cuando una función asíncrona espera una promesa, suspende su propia continuación. Mientras tanto, la aplicación puede procesar otras entradas. Cuando la respuesta queda disponible, la continuación espera su turno. Por eso escribir las instrucciones en el orden correcto dentro de una función no garantiza el orden entre dos invocaciones independientes.</p>
+<p>Probá este fragmento en una consola libre. Antes de correrlo, imaginá dónde aparecerá la segunda línea que contiene la palabra «consulta».</p>
+<pre class="js"><code>console.log(&#39;consulta iniciada&#39;);
+setTimeout(() =&gt; console.log(&#39;temporizador&#39;), 0);
+Promise.resolve().then(() =&gt; console.log(&#39;consulta resuelta&#39;));
+console.log(&#39;campo disponible&#39;);</code></pre>
+<p>Primero aparecen los dos mensajes escritos directamente. Después se ejecuta la continuación de la promesa ya cumplida y finalmente el temporizador. El entorno termina el trabajo sincrónico en curso y procesa las microtareas pendientes, entre ellas esa continuación, antes de atender la siguiente tarea del temporizador. Un temporizador con demora cero solicita una oportunidad futura. Este experimento explica la cola de trabajo, pero no permite pronosticar cuánto tardarán dos servicios externos. La aplicación necesita seguir funcionando con cualquiera de los dos órdenes.</p>
+<h3 id="v28-el-cierre-que-recuerda-para-qué-salió-cada-consulta">El cierre que recuerda para qué salió cada consulta</h3>
+<p>Una función creada dentro de otra puede seguir accediendo a los nombres de su entorno de creación incluso después de que la función exterior haya terminado. A ese vínculo lo llamamos cierre o closure. El matiz relevante es que un cierre conserva acceso a una variable, que podría seguir cambiando. Si querés recordar exactamente el número de una consulta, asignalo a una constante propia de cada invocación. Si querés comparar ese número con el último emitido, necesitás además una variable compartida por todas las invocaciones de ese buscador.</p>
+<pre class="js"><code>function crearBuscador(consultar, publicar) {
+  let ultima = 0;
+  return async function buscar(entrada) {
+    const turno = ++ultima;
+    const texto = entrada.trim();
+    if (!texto) {
+      publicar({ estado: &#39;inicial&#39; });
+      return;
+    }
+    publicar({ estado: &#39;cargando&#39;, texto });
+    let datos;
+    try {
+      datos = await consultar(texto);
+    } catch {
+      if (turno === ultima) publicar({ estado: &#39;error&#39;, texto });
+      return;
+    }
+    if (turno === ultima) publicar({ estado: &#39;listo&#39;, texto, datos });
+  };
+}</code></pre>
+<p>Seguí mentalmente la ejecución. La primera búsqueda toma el turno uno. La segunda toma el dos. Cuando vuelve la segunda, su número coincide con el último emitido y puede publicar. Cuando vuelve la primera, compara uno con dos y descarta el resultado. Cada invocación conserva su turno. Ambas observan el contador actualizado. Si movieras el contador adentro de la función de búsqueda, empezarías siempre en cero. Si lo colocaras en una variable global, dos buscadores de pantallas independientes podrían invalidarse mutuamente.</p>
+<p>¿Por qué incrementamos el contador antes de revisar si hay texto? Imaginá que escribís «lima» y después borrás todo. Si el campo vacío se resolviera antes de avanzar el contador, la respuesta de lima seguiría autorizada a llenar una pantalla que acabás de limpiar. El caso vacío es una intención nueva. Algo similar ocurre con los errores. Un fallo tardío de una consulta antigua podría borrar resultados válidos si protegieras únicamente la rama exitosa.</p>
+<h3 id="v28-laboratorio-de-tiempo-controlado">Laboratorio de tiempo controlado</h3>
+<p>Pegá el bloque anterior y el siguiente en una misma sesión. Esta vez vas a decidir el orden de llegada con tus manos. La cola de pendientes contiene las funciones necesarias para resolver o rechazar cada petición. Al invocarlas, liberás las continuaciones que estaban esperando. El ejercicio evita demoras arbitrarias y se puede repetir en una máquina rápida o lenta.</p>
+<pre class="js"><code>async function probarCarrera() {
+  const pendientes = [];
+  const eventos = [];
+  const buscar = crearBuscador(
+    texto =&gt; new Promise((resolver, fallar) =&gt; {
+      pendientes.push({ texto, resolver, fallar });
+    }),
+    evento =&gt; eventos.push(evento)
+  );
+  const primera = buscar(&#39;lima&#39;);
+  const segunda = buscar(&#39;limo&#39;);
+  pendientes[1].resolver([&#39;Limonada&#39;]);
+  await segunda;
+  pendientes[0].resolver([&#39;Gaseosa de lima&#39;]);
+  await primera;
+  console.assert(eventos.length === 3);
+  console.assert(eventos.at(-1).texto === &#39;limo&#39;);
+
+  const tercera = buscar(&#39;agua&#39;);
+  await buscar(&#39;  &#39;);
+  pendientes[2].fallar(new Error(&#39;respuesta tardía&#39;));
+  await tercera;
+  console.assert(eventos.at(-1).estado === &#39;inicial&#39;);
+  return eventos;
+}
+probarCarrera().then(console.table);</code></pre>
+<p>Las primeras dos notificaciones indican carga. La tercera informa que llegó la limonada. Luego empieza la consulta de agua y el campo vuelve al inicio. Deben aparecer cinco notificaciones en total. Como comprobación adicional, eliminá la condición de la rama de error y repetí el experimento. Si el ensayo detecta el defecto que acabás de introducir, tenés una evidencia más fuerte de que la prueba está observando el comportamiento correcto.</p>
+<p>En una aplicación real también te interesa evitar trabajo innecesario. Esperar un intervalo breve después de la última tecla reduce la cantidad de búsquedas. Esa técnica se conoce como debounce. Cancelar una solicitud mediante una señal de aborto puede ahorrar recursos si la capa que consulta admite esa señal. Ignorar resultados vencidos protege la pantalla incluso cuando el servicio no admite cancelación. Son decisiones complementarias. El ahorro merece medirse aparte de la corrección.</p>
+<h3 id="v28-qué-delegar-cuando-la-aplicación-usa-ia">Qué delegar cuando la aplicación usa IA</h3>
+<p>Usá el siguiente encargo al trabajar con un agente que tenga acceso a tu buscador.</p>
+<blockquote>
+<p>Reconstruí la secuencia desde el evento de entrada hasta la publicación de resultados. Identificá qué variable pertenece al buscador y cuál a cada petición. Antes de cambiar la implementación, escribí una prueba que libere dos respuestas en orden inverso y otra donde el campo quede vacío antes de un rechazo. Conservá independientes dos instancias del buscador. Mostrame la falla obtenida, el cambio mínimo y la nueva traza. Si no podés ejecutar una prueba, señalala como pendiente.</p>
+</blockquote>
+<p>La última comprobación pone a prueba una respuesta plausible pero equivocada. Un contador compartido por toda la aplicación pasaría las dos primeras pruebas y fallaría al abrir dos instancias. Para comprobarlo, iniciá una consulta en el buscador del encabezado y otra en el selector de productos del carrito. Ambas deben poder terminar. Ahora cambiá el ejemplo por dos conversaciones con un asistente. Ya sabés qué parte de la solución puede transferirse y qué información adicional necesitás para identificar cada conversación.</p>
+<p>Queda una frontera importante. Una búsqueda devuelve información. Una compra modifica el mundo. Si enviás dos solicitudes de compra y ocultás la primera respuesta, todavía podrías haber creado dos pedidos. Antes de delegar una acción con efectos, hay que definir cómo reconoce el servidor una misma operación reintentada y qué resultado conserva. Llevate al próximo capítulo esa pregunta sobre la autoridad. Si una respuesta llega a tiempo, ¿qué te permite confiar en lo que trae?</p>

@@ -1,0 +1,31 @@
+#lectura3,#indice3,#taller{scroll-margin-top:3rem}
+.workshop .v3intro{font-size:1.15rem;max-width:65ch}
+.workshop .v3menu{display:flex;flex-wrap:wrap;gap:.6rem 1.3rem;margin:1.25rem 0}
+.workshop .v3index{margin:.5rem 0;border-top:1px solid var(--line)}
+.v3index summary{padding:.8rem 0;font-weight:bold;cursor:pointer}
+.v3index a{display:grid;grid-template-columns:2rem 1fr auto;gap:.65rem;padding:.65rem 0;border-top:1px solid var(--line);align-items:baseline;text-decoration:none}
+.v3index a:hover span{text-decoration:underline}
+.v3index time{font-size:.85rem;color:var(--ink)}
+.v3index b{font-size:.9rem;font-variant-numeric:tabular-nums}
+.workshop .v3ctrl{margin:2.4rem 0;border:1px solid var(--line);border-radius:18px;padding:clamp(.85rem,3vw,1.6rem)}
+.v3ctrl audio,.v3ctrl select{width:100%;margin:.65rem 0}
+.v3ctrl button,.v3ctrl select{background:transparent;border:1px solid var(--line);color:inherit;font:inherit;border-radius:10px;padding:.6rem;cursor:pointer}
+.v3ctrl button:disabled{opacity:.45}
+.v3ctrl select{font-weight:600;text-overflow:ellipsis}
+.v3ctrl .v3menu,.workshop .v3ctrl p{font-size:.94rem;margin:.55rem 0;align-items:center}
+.v3ctrl input,.v3chapter input{accent-color:var(--blue);width:1.15rem;height:1.15rem;vertical-align:middle}
+.v3chapter{max-width:71ch;margin:auto}
+.v3chapter p,.v3chapter li{line-height:1.76}
+.workshop .v3chapter h2,.workshop .v3chapter h3{line-height:1.18;letter-spacing:-.025em}
+.workshop .v3chapter h3{font-size:1.55rem;margin-top:2.5rem}
+.v3chapter code{font-size:.9em}
+.workshop .v3chapter pre{overflow:auto;white-space:pre;font-size:.93rem;padding:1rem;background:#101a2d;color:#ebf4ff;border:1px solid #36435d;border-radius:12px}
+.workshop .v3chapter table{display:block;overflow:auto}
+.workshop .v3chapter td{min-width:8rem}
+.v3map{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;text-align:center;font-size:.96rem;margin:2rem 0}
+.v3map div{padding:.85rem .35rem;border:1px solid var(--line);border-radius:12px}
+.v3map .span{grid-column:1/-1;color:var(--blue);border-color:currentColor;font-weight:bold}
+@media(max-width:520px){.v3map{grid-template-columns:1fr}.workshop .v3menu{gap:.6rem}.workshop h1{font-size:2rem}.workshop{font-size:1.04rem}}
+.v3encargo{padding-top:1rem;border-top:1px solid var(--line);margin-top:1rem}
+.v3encargo summary{cursor:pointer;color:var(--blue);font-weight:bold}
+.v3encargo textarea{display:block;box-sizing:border-box;width:100%;background:transparent;color:inherit;font:inherit;line-height:1.45;padding:.8rem;border-radius:10px;border:1px solid var(--line);margin-bottom:1rem}

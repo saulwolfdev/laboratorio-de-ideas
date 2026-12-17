@@ -1,0 +1,150 @@
+<h3 id="v34-la-mañana-en-que-llegó-un-segundo-catálogo">La mañana en que llegó un segundo catálogo</h3>
+<p>GIRA consigue un segundo comercio. El primero llama a la limonada con un código alfanumérico y expresa el precio en centavos. El segundo usa un número de artículo, separa el inventario por local y envía el precio como texto en pesos. En las dos aplicaciones de origen la información es válida. En tu pantalla querés que la persona siga viendo el mismo componente, pueda comparar bebidas y conserve las cantidades cuando cambia el orden. El comercio te pregunta cuánto va a costar integrar la nueva fuente. Abrís el proyecto y descubrís que hay doce componentes leyendo directamente propiedades específicas de la primera API.</p>
+<p>Parte de la respuesta se juega meses antes de esa reunión, cuando definís qué vocabulario usa la vista. Si un botón depende del nombre de una columna de un proveedor, cambiar el almacenamiento puede convertirse en un rediseño accidental. Si un asistente necesita leer doce componentes para entender cómo se forma el precio, va a gastar contexto reconstruyendo una decisión implícita. La arquitectura puede reducir simultáneamente el costo de mantenimiento humano y la cantidad de información que necesitás entregar al agente.</p>
+<p>Este cierre del primer bloque tiene una prueba concreta. Vamos a construir una consulta de catálogo con dos fuentes incompatibles, convertirlas a un contrato común y demostrar que el resultado relevante para la vista se conserva. Después trasladaremos el mismo razonamiento a dos asistentes de programación y a dos modelos conectados al producto. Son tres cambios distintos. Saber separarlos te permite explicar con precisión qué significa que tu arquitectura sea agnóstica.</p>
+<h3 id="v34-desde-la-decisión-de-la-persona-hacia-los-archivos">Desde la decisión de la persona hacia los archivos</h3>
+<p>Empezá por contar la tarea con palabras de quien usa la aplicación. «Quiero comparar bebidas disponibles en mi sucursal y saber si lo que elegí entra en mi presupuesto». El verbo comparar sugiere una colección de productos que use unidades compatibles. La palabra disponibles necesita una observación de inventario. La mención de sucursal introduce un alcance. La elección debe vincularse a cada producto mediante una identidad que sobreviva al orden. El presupuesto necesita moneda y una definición de qué gastos incluye.</p>
+<p>Ahora asigná responsabilidades. El catálogo obtiene productos de la sucursal indicada. El carrito registra la intención. La revisión calcula si esa intención entra en las condiciones observadas. La vista presenta el resultado y recoge las correcciones. La recomendación inteligente puede interpretar una frase como «algo para compartir» y proponer una selección. El mismo recorrido debe seguir disponible para una persona que prefiere elegir a mano.</p>
+<p>En una organización por funcionalidades, reunís las piezas que suelen cambiar juntas por un motivo de negocio. El equipo que modifica la búsqueda encuentra allí la vista de resultados, el caso de consulta, sus pruebas y los adaptadores que necesita. El equipo que modifica el carrito encuentra allí la política de cantidades y el cálculo de diferencias. Un botón genérico y una escala tipográfica pueden pertenecer al sistema de diseño. La lógica que decide si una bebida admite una unidad más pertenece al dominio de la compra, aunque termine afectando el aspecto del botón.</p>
+<p>El primer error al adoptar esta organización es crear carpetas para toda posibilidad futura. Una aplicación de veinte líneas puede necesitar solamente una función para traducir una respuesta y una prueba para demostrarla. En este capítulo vamos a mantener los ejemplos en un archivo para facilitar su ejecución. Después, cuando exista una razón verificable para separar las piezas, podrás moverlas sin cambiar el contrato.</p>
+<h3 id="v34-un-puerto-es-una-pregunta-formulada-desde-adentro">Un puerto es una pregunta formulada desde adentro</h3>
+<p>En arquitectura de software, un puerto describe una capacidad que una parte del sistema necesita u ofrece. En nuestro caso necesitamos una función que reciba una sucursal y, en algún momento, devuelva productos válidos o indique que la operación falló. El adaptador conoce las particularidades del servicio concreto y traduce entre esa forma externa y el contrato interno.</p>
+<p>Un repositorio de datos puede agrupar capacidades relacionadas, por ejemplo listar productos y consultar uno por identificador. Si solo necesitás listar, una función puede expresar el puerto completo. Una interfaz con veinte métodos obligaría a crear implementaciones falsas de diecinueve capacidades que no estamos usando. La pregunta para evaluar la abstracción es si permite cambiar algo que sabemos que puede variar mientras mantiene visible el significado del negocio.</p>
+<p>Para GIRA elegimos que el precio se exprese en centavos de peso argentino, el stock en unidades enteras disponibles y la identidad mediante un identificador interno de presentación. El código del comercio y el identificador interno pueden diferir. En esta práctica existe una tabla de correspondencias comprobada previamente. En producción, gestionar equivalencias entre artículos de proveedores es un problema de catálogo por derecho propio. Una coincidencia de nombres o dos embeddings parecidos pueden sugerir una equivalencia para revisión. Una bebida de un litro y otra de trescientos mililitros pueden tener descripciones casi iguales y seguir siendo presentaciones diferentes.</p>
+<p>Antes de escribir código probá una variación. Dos comercios ofrecen la misma bebida, pero querés mostrar ambas ofertas al mismo tiempo. Ahora el identificador de presentación puede seguir representando el producto compartido y necesitás además un identificador de oferta que distinga comercio y condiciones. El ejemplo que sigue supone proveedores alternativos para una misma sucursal y una sola oferta por presentación. Hacer explícita esa restricción evita reutilizar el modelo donde ya no alcanza.</p>
+<h3 id="v34-construí-el-contrato-y-exigí-evidencia-de-los-datos">Construí el contrato y exigí evidencia de los datos</h3>
+<p>Guardá los cuatro bloques siguientes, en orden, dentro de un archivo llamado cambio.mjs. Podés ejecutarlo con Node y no necesita una biblioteca externa. Usamos verificaciones manuales para que se vea cada decisión. El esquema del capítulo 29 puede reemplazar la parte estructural si ya trabajás con Zod.</p>
+<pre class="js"><code>import assert from &#39;node:assert/strict&#39;;
+
+function exigir(condicion, mensaje) {
+  if (!condicion) throw new Error(mensaje);
+}
+
+function normalizar(id, nombre, precioCentavos, stock) {
+  exigir(typeof id === &#39;string&#39; &amp;&amp; id.length &gt; 0, &#39;Falta equivalencia&#39;);
+  exigir(typeof nombre === &#39;string&#39; &amp;&amp; nombre.trim(), &#39;Falta nombre&#39;);
+  exigir(Number.isSafeInteger(precioCentavos) &amp;&amp; precioCentavos &gt;= 0,
+    &#39;Precio inválido&#39;);
+  exigir(Number.isSafeInteger(stock) &amp;&amp; stock &gt;= 0, &#39;Stock inválido&#39;);
+  return { id, nombre: nombre.trim(), precioCentavos, stock };
+}
+
+function pesosACentavos(texto) {
+  exigir(typeof texto === &#39;string&#39;, &#39;Se esperaba precio en texto&#39;);
+  const partes = /^(0|[1-9][0-9]*)[.]([0-9]{2})$/.exec(texto);
+  exigir(partes, &#39;Formato monetario desconocido&#39;);
+  const valor = Number(partes[1] + partes[2]);
+  exigir(Number.isSafeInteger(valor), &#39;Precio fuera de rango&#39;);
+  return valor;
+}</code></pre>
+<p>El formato admitido por el segundo proveedor usa punto decimal, sin separadores de miles y con dos cifras fraccionarias. Para tres mil pesos, recibimos tres mil seguido de un punto y dos ceros. Al unir la parte entera y los dos decimales obtenemos trescientos mil centavos. Evitamos interpretar un importe local como si perteneciera a otro convenio. El texto «tres punto cero cero cero» puede resultar ambiguo entre países. Si aparece un dato fuera del contrato, nuestra decisión es rechazarlo y pedir una revisión de la fuente.</p>
+<p>¿Por qué aceptamos precio cero? Para este ejemplo el catálogo admite regalos promocionales. Eso no autoriza convertir un precio ausente en cero. Un valor gratuito explícito y un valor desconocido pertenecen a situaciones distintas. Si el comercio no admite regalos, la prueba debe reflejar ese requisito y la validación cambiaría a un valor estrictamente positivo. Una buena regla técnica puede ser incorrecta para otro producto.</p>
+<h3 id="v34-dos-traducciones-y-un-solo-vocabulario">Dos traducciones y un solo vocabulario</h3>
+<p>El primer servicio devuelve un array. El segundo envuelve las filas en una propiedad y guarda el stock en un objeto por local. Las funciones que crean cada adaptador reciben una operación de lectura. Eso permite ensayarlas con datos en memoria y cambiarlas después por un transporte real que maneje HTTP y autenticación.</p>
+<pre class="js"><code>const equivalencias = new Map([[71, &#39;L1&#39;], [82, &#39;A1&#39;]]);
+
+function adaptarUno(leer) {
+  return async sucursal =&gt; {
+    const filas = await leer(sucursal);
+    exigir(Array.isArray(filas), &#39;Colección inválida&#39;);
+    return filas.map(f =&gt;
+      normalizar(f.codigo, f.nombre, f.centavos, f.disponible)
+    );
+  };
+}
+
+function adaptarDos(leer) {
+  return async sucursal =&gt; {
+    const respuesta = await leer(sucursal);
+    exigir(Array.isArray(respuesta?.articulos), &#39;Colección inválida&#39;);
+    return respuesta.articulos.map(f =&gt;
+      normalizar(equivalencias.get(f.numero), f.descripcion,
+        pesosACentavos(f.pesos), f.locales?.[sucursal])
+    );
+  };
+}</code></pre>
+<p>Fijate qué ocurre si el segundo proveedor devuelve existencias para otro local. La propiedad que buscamos queda ausente y la validación impide convertirla en un número conocido. En esta implementación un registro inválido hace fallar el conjunto. Es una decisión conservadora que facilita entender el ejercicio. Para un catálogo de miles de artículos quizás convenga separar las filas utilizables, informar que la lista está incompleta y registrar las excepciones para el equipo. Esa alternativa exige que el puerto pueda expresar un resultado parcial. Si simplemente eliminás las filas inválidas, la búsqueda podría responder «sin coincidencias» cuando en realidad faltaba información.</p>
+<p>La dependencia también cambió de dirección. El código que presenta productos ya no necesita conocer qué comercio usa centavos o cómo se llama el diccionario de sucursales. Los dos adaptadores se ajustan al vocabulario que necesita la aplicación. Esta es una forma práctica de aplicar inversión de dependencias. Una regla importante para el negocio queda expresada independientemente de los módulos que hablan con servicios externos.</p>
+<h3 id="v34-un-cálculo-que-se-puede-revisar-sin-abrir-react">Un cálculo que se puede revisar sin abrir React</h3>
+<p>La función siguiente recibe un lector de catálogo, una sucursal, un mapa de cantidades elegidas y un presupuesto ya expresado en centavos. Recorre las elecciones en lugar de limitarse a recorrer los productos que llegaron. De ese modo también detecta que una bebida elegida desapareció de la fuente.</p>
+<pre class="js"><code>async function revisarCompra(listar, sucursal, cesta, presupuesto) {
+  exigir(Number.isSafeInteger(presupuesto) &amp;&amp; presupuesto &gt;= 0,
+    &#39;Presupuesto inválido&#39;);
+  const items = await listar(sucursal);
+  const indice = new Map(items.map(p =&gt; [p.id, p]));
+  exigir(indice.size === items.length, &#39;Identidad duplicada&#39;);
+  const problemas = [];
+  let subtotalConocido = 0;
+  for (const [id, cantidad] of cesta) {
+    exigir(Number.isSafeInteger(cantidad) &amp;&amp; cantidad &gt; 0, &#39;Cantidad inválida&#39;);
+    const p = indice.get(id);
+    if (!p) {
+      problemas.push({ id, motivo: &#39;ausente&#39; });
+      continue;
+    }
+    if (cantidad &gt; p.stock) {
+      problemas.push({ id, motivo: &#39;stock&#39;, faltan: cantidad - p.stock });
+    }
+    subtotalConocido += p.precioCentavos * cantidad;
+    exigir(Number.isSafeInteger(subtotalConocido), &#39;Importe fuera de rango&#39;);
+  }
+  const completo = !problemas.some(e =&gt; e.motivo === &#39;ausente&#39;);
+  return {
+    subtotalConocido,
+    dentroDelPresupuesto: completo ? subtotalConocido &lt;= presupuesto : null,
+    problemas,
+    revisable: cesta.size &gt; 0 &amp;&amp; problemas.length === 0 &amp;&amp;
+      subtotalConocido &lt;= presupuesto
+  };
+}</code></pre>
+<p>El subtotal corresponde a lo pedido con precio conocido, incluso si falta stock. Eso permite dimensionar el pedido original. Si hay un artículo desaparecido, suspendemos el juicio sobre el presupuesto. Cuando el subtotal conocido ya supera el presupuesto podríamos deducir que agregar artículos de precio no negativo tampoco lo va a resolver. Preferimos conservar una única política de evaluación incompleta para que la interfaz pueda explicarla con claridad.</p>
+<p>El campo revisable indica que se puede avanzar a una revisión posterior con los datos observados. No confirma una venta. En el flujo real un servicio volvería a calcular las condiciones definitivas incluyendo entrega, promociones y disponibilidad. El agente que implementa la tarjeta debe saber cuál es el nombre y el alcance de cada afirmación. Una insignia que diga «compra garantizada» sobre esta función sería un error de producto aun si la lógica interna estuviera perfectamente probada.</p>
+<h3 id="v34-la-prueba-de-sustitución">La prueba de sustitución</h3>
+<p>Ahora vamos a entregar los mismos productos en órdenes opuestos. El primer comercio devuelve la limonada antes del agua. El segundo entrega el agua primero. También vamos a probar el límite exacto del presupuesto, una cantidad imposible, un artículo desconocido y un identificador repetido.</p>
+<pre class="js"><code>const uno = adaptarUno(async () =&gt; [
+  { codigo: &#39;L1&#39;, nombre: &#39;Limonada&#39;, centavos: 300000, disponible: 2 },
+  { codigo: &#39;A1&#39;, nombre: &#39;Agua&#39;, centavos: 100000, disponible: 3 }
+]);
+const dos = adaptarDos(async () =&gt; ({ articulos: [
+  { numero: 82, descripcion: &#39;Agua&#39;, pesos: &#39;1000.00&#39;, locales: { norte: 3 } },
+  { numero: 71, descripcion: &#39;Limonada&#39;, pesos: &#39;3000.00&#39;, locales: { norte: 2 } }
+]}));
+
+const cesta = new Map([[&#39;L1&#39;, 2], [&#39;A1&#39;, 1]]);
+const verificar = (fuente, pedido = cesta, tope = 700000) =&gt;
+  revisarCompra(fuente, &#39;norte&#39;, pedido, tope);
+
+for (const fuente of [uno, dos]) {
+  const normal = await verificar(fuente);
+  assert.deepEqual(normal, {
+    subtotalConocido: 700000, dentroDelPresupuesto: true,
+    problemas: [], revisable: true
+  });
+  assert.equal((await verificar(fuente, cesta, 699999)).revisable, false);
+  const exceso = await verificar(fuente, new Map([[&#39;L1&#39;, 3]]));
+  assert.deepEqual(exceso.problemas, [{ id: &#39;L1&#39;, motivo: &#39;stock&#39;, faltan: 1 }]);
+  const fuera = await verificar(fuente, new Map([[&#39;X&#39;, 1]]));
+  assert.equal(fuera.dentroDelPresupuesto, null);
+}
+await assert.rejects(dos(&#39;sur&#39;), /Stock inválido/);
+assert.throws(() =&gt; pesosACentavos(&#39;3.000,00&#39;), /Formato/);
+const repetida = async () =&gt; [...await uno(&#39;norte&#39;), ...await uno(&#39;norte&#39;)];
+await assert.rejects(verificar(repetida), /duplicada/);
+console.log(&#39;Dos fuentes, una misma revisión de compra.&#39;);</code></pre>
+<p>Ejecutá el archivo con el comando siguiente.</p>
+<pre class="sh"><code>node cambio.mjs</code></pre>
+<p>La cantidad elegida representa siete mil pesos. Con un centavo menos de presupuesto la revisión se bloquea. Al pedir tres limonadas falta una. El proveedor que responde en orden inverso da el mismo resultado de compra porque buscamos cada objeto mediante su identificador. Si cambiás deliberadamente la equivalencia del artículo setenta y uno para que también apunte al agua, la comprobación de identidad duplicada evita que una fila reemplace silenciosamente a la otra.</p>
+<p>La prueba todavía tiene un límite. Una fuente podría devolver el nombre equivocado y mantener exactamente los mismos importes. El cálculo seguiría pasando. Si tu tarea incluye etiquetas visibles, agregá una comprobación independiente de nombres, presentaciones y unidades de medida. Cuando evalúes la equivalencia de dos proveedores, definí para qué observador deben ser equivalentes. Un contador, un lector de pantalla y un sistema de auditoría necesitan evidencias diferentes.</p>
+<h3 id="v34-qué-cambia-cuando-la-fuente-es-un-modelo">Qué cambia cuando la fuente es un modelo</h3>
+<p>Un modelo puede interpretar una consulta libre y producir una sugerencia de carrito. El primer adaptador podría recibir un objeto estructurado. Otro podría recibir texto que hay que analizar y validar. Ambos deberían devolver una propuesta del dominio o una salida explícita que indique que falta información. Si el segundo modelo carece de una capacidad necesaria, el adaptador puede informar esa limitación y ofrecer una forma manual de continuar. Simular éxito con una respuesta inválida anularía el beneficio de separar capas.</p>
+<p>La evaluación también cambia. Para proveedores de inventario esperamos que dos conjuntos equivalentes den el mismo cálculo. Para modelos generativos pueden existir varias recomendaciones aceptables. Una persona pide dos opciones para compartir por menos de siete mil pesos. Dos propuestas distintas podrían cumplir el presupuesto y usar artículos válidos. En ese contexto conviene probar propiedades de la respuesta, como que todo identificador exista, que la suma respete el tope y que una incertidumbre relevante produzca una pregunta. Para juzgar variedad o pertinencia, necesitás además revisión de ejemplos representativos.</p>
+<p>El BFF, que es el servicio diseñado para las necesidades del frontend, puede organizar el recorrido. Recibe la intención, obtiene el catálogo autorizado, invoca al intérprete cuando hace falta, valida la propuesta y devuelve una respuesta apta para la pantalla. React sigue mostrando datos estructurados mediante componentes conocidos. Si la consulta llega desde un formulario tradicional, podés saltarte la interpretación y reutilizar la misma revisión. Esa ruta manual también constituye una alternativa útil cuando el modelo está temporalmente indisponible.</p>
+<h3 id="v34-el-traspaso-entre-asistentes-de-programación">El traspaso entre asistentes de programación</h3>
+<p>Queda la tercera prueba de independencia. Guardá en el repositorio una breve decisión que explique las unidades, el alcance por sucursal, el significado de revisable y las condiciones que obligan a rechazar una respuesta. Adjuntá una muestra válida y otra inválida de cada comercio. Si otra herramienta abre el repositorio mañana, debería poder reconstruir la solución sin leer tu conversación anterior.</p>
+<p>Entregale a un agente este encargo.</p>
+<blockquote>
+<p>Incorporá un tercer lector para un archivo con columnas referencia, nombre, importe en centavos y unidades. La entrada ya llega como filas analizadas. No modifiques la función de revisión ni los componentes. Conservá la validación compartida y ejecutá la misma batería con los productos en orden inverso. Detectá la ausencia de una referencia equivalente y explicá cómo se comunica una fuente incompleta. Mostrá la lista de archivos tocados y el resultado real de cada prueba.</p>
+</blockquote>
+<p>Una solución mínima mapea la referencia al identificador interno, verifica que el importe y las unidades lleguen en el tipo acordado y llama a la función de normalización. Si el archivo entrega números como cadenas, definí primero si acepta signos, espacios, decimales o ceros iniciales. Una conversión genérica puede transformar una cadena vacía en cero. Agregá una prueba que lo impida. Después pedile a otro asistente, o a una conversación nueva, que intente romper la traducción sin modificar las reglas de negocio.</p>
+<p>Por último, mostrá la secuencia completa de GIRA. Una consulta lenta vuelve tarde y se descarta. El contrato rechaza un precio inventado. La lista cambia de orden y conserva las cantidades. La tarjeta de recomendados y el carrito coinciden. Una sucursal nueva informa una incompatibilidad y la persona puede revisar su decisión. El proveedor de inventario cambia y las pruebas siguen comprobando las mismas reglas. Cada prueba responde por una frontera diferente del sistema.</p>
+<p>En el próximo bloque vas a trasladar esa misma disciplina al lenguaje visual. El color, la densidad, la jerarquía y el foco también tienen un significado que conviene preservar cuando cambia una herramienta. Si pudiste separar el precio de su representación externa, podés empezar a separar la intención de una acción visual del valor concreto de un color.</p>

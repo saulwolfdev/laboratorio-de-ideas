@@ -1,0 +1,88 @@
+<h3 id="v30-la-botella-equivocada">La botella equivocada</h3>
+<p>Hay dos filas en la pantalla. Arriba aparece una limonada de tres mil pesos. Abajo, un agua de mil. En la primera fila subís el contador a dos unidades. Después tocás «menor precio». El agua sube, la limonada baja y las dos unidades aparecen junto al agua. La base de datos sigue intacta. La respuesta de la API contiene los nombres correctos. Incluso el componente recibe las propiedades correctas. ¿De dónde salieron esas dos botellas?</p>
+<p>Antes de mirar el código, dibujá la pantalla en dos momentos. En la primera versión encerrá con un círculo lo que una persona espera que se conserve. Después explicá qué debería permanecer fijo al ordenar. Si tu respuesta es «el primer contador se mantiene en dos», el programa ya cumple. Si tu respuesta es «quiero seguir comprando dos limonadas», acabás de introducir un dato que faltaba en el contrato de la interfaz. El contador pertenece a una entidad, aunque visualmente ocupe una posición.</p>
+<p>El ejercicio conecta con la pregunta por el estado del primer volumen. Dos configuraciones visibles casi idénticas pueden representar intenciones diferentes. En React vamos a estudiar cómo se reconoce una instancia entre dos representaciones sucesivas y en qué momento el navegador efectivamente cambia lo que ves. Después llevaremos ese razonamiento a una interfaz que recibe sugerencias de un modelo mientras la persona ya está interactuando.</p>
+<h3 id="v30-una-reproducción-con-un-defecto-intencional">Una reproducción con un defecto intencional</h3>
+<p>Creá una página de práctica en un entorno React con JSX y usá este componente. Las filas guardan su cantidad localmente. Por ahora eso nos ayuda a aislar el fenómeno. La aplicación invierte el orden de dos productos y mantiene fijos los identificadores que vienen del catálogo.</p>
+<pre class="jsx"><code>import { useState } from &#39;react&#39;;
+
+const catalogo = [
+  { id: &#39;limonada&#39;, nombre: &#39;Limonada&#39;, precio: 3000 },
+  { id: &#39;agua&#39;, nombre: &#39;Agua&#39;, precio: 1000 }
+];
+
+function Fila({ producto }) {
+  const [cantidad, cambiar] = useState(0);
+  return (
+    &lt;li&gt;
+      {producto.nombre} · {producto.precio} pesos
+      &lt;button onClick={() =&gt; cambiar(n =&gt; n + 1)}&gt;
+        Agregar {producto.nombre} · {cantidad}
+      &lt;/button&gt;
+    &lt;/li&gt;
+  );
+}
+
+export default function Prueba() {
+  const [baratos, ordenar] = useState(false);
+  const lista = baratos
+    ? [...catalogo].sort((a, b) =&gt; a.precio - b.precio)
+    : catalogo;
+  return (
+    &lt;&gt;
+      &lt;button onClick={() =&gt; ordenar(valor =&gt; !valor)}&gt;
+        {baratos ? &#39;Orden original&#39; : &#39;Menor precio&#39;}
+      &lt;/button&gt;
+      &lt;ul&gt;
+        {lista.map((producto, posicion) =&gt;
+          &lt;Fila key={posicion} producto={producto} /&gt;
+        )}
+      &lt;/ul&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+<p>Hacé la secuencia de la apertura. Después repetila dejando ambos contadores en cero. En la segunda vuelta el error parece desaparecer. La identidad sigue siendo incorrecta, pero ambos estados contienen el mismo valor. Esta es una razón para preparar pruebas con cantidades desiguales, nombres distinguibles y precios que inviertan realmente el orden. La calidad de una prueba depende de que pueda hacer visible una diferencia.</p>
+<p>Revisá también la copia que hacemos antes de ordenar. Si el ordenamiento hubiera modificado el array original, el botón para volver podría fallar por una razón distinta. Separar los dos problemas hace que el experimento enseñe algo concreto. Un buen informe de falla elimina explicaciones rivales hasta que queda una hipótesis comprobable.</p>
+<h3 id="v30-qué-hace-react-después-de-un-clic">Qué hace React después de un clic</h3>
+<p>Cuando apretás el botón, el navegador entrega un evento. La función asociada solicita una actualización. Un render consiste en que React llama a los componentes necesarios para calcular cómo debería quedar la interfaz a partir de sus entradas actuales. Un componente que devuelve JSX está describiendo elementos. La descripción puede contener el tipo de elemento, sus propiedades y los hijos que deberían aparecer debajo.</p>
+<p>En esa etapa React puede calcular que el texto de un botón debe pasar de cero a uno. También puede llamar a un componente y concluir que la salida relevante se mantiene. La etapa en la que aplica las modificaciones necesarias al documento del navegador recibe el nombre de commit. Después el navegador puede calcular geometría, pintar y componer lo que finalmente llega a la pantalla. Estas distinciones importan cuando una herramienta de diagnóstico muestra muchas llamadas a funciones y alguien concluye que la página completa se está dibujando otra vez.</p>
+<p>El DOM es la estructura de objetos con la que el navegador representa el documento. Cuando escuchás hablar del DOM virtual, conviene imaginar una descripción en memoria de lo que se quiere representar. Esa imagen ayuda a entender la diferencia entre calcular una interfaz y aplicarla. Se vuelve engañosa si la interpretás como una fotografía completa de cada píxel o una copia independiente de todo el navegador. La descripción de React y el documento efectivo tienen responsabilidades distintas.</p>
+<p>En el ejemplo, cambiar el orden produce dos descripciones sucesivas de una lista. Para decidir qué puede conservar, React necesita relacionar los hijos del mismo padre entre una descripción y la siguiente. Ese proceso forma parte de la reconciliación. Una clave explícita le aporta la identidad de cada hijo dentro de ese grupo. Cuando se usa la posición, la fila cero sigue siendo la fila cero aunque cambie el producto que recibe. El estado queda asociado a la fila que React conservó.</p>
+<h3 id="v30-el-cambio-de-una-sola-línea">El cambio de una sola línea</h3>
+<p>Reemplazá la expresión que recorre los productos por la siguiente.</p>
+<pre class="jsx"><code>{lista.map(producto =&gt;
+  &lt;Fila key={producto.id} producto={producto} /&gt;
+)}</code></pre>
+<p>Ahora el identificador de la limonada viaja con ella. Cuando pasa al segundo lugar, React puede relacionar esa fila con la instancia anterior de la limonada. El tipo del componente sigue siendo Fila y el padre sigue siendo la misma lista. Probá agregar dos limonadas y un agua, invertir el orden dos veces y verificar el texto de ambos botones. Hacé la comprobación por nombre, porque una prueba que mire exclusivamente la primera posición repetiría la confusión original.</p>
+<p>Una clave tiene un alcance local entre hermanos. El mismo identificador puede aparecer en dos listas independientes sin que se fusionen sus estados. Si la limonada figura en recomendados y en catálogo, hay dos instancias distintas de Fila. Con la implementación actual cada una tendría su propio contador. Ése es el límite de la reparación. Resolviste el reordenamiento dentro de un grupo y todavía falta decidir quién administra el carrito compartido.</p>
+<p>Otra pista aparece si filtrás la limonada hasta quitarla del árbol y después volvés a mostrarla. La fila que desapareció dejó de estar montada. Al volver, la clave permite identificarla dentro de la nueva lista, pero el estado local que tenía antes de desaparecer ya se descartó. Si el usuario espera conservarlo durante toda la compra, la cantidad tiene que vivir en un lugar que sobreviva al filtro.</p>
+<p>Hay situaciones en que sí querés perder ese estado. Si una persona está escribiendo una nota privada para un pedido y cambia a otro pedido, mostrar el mismo borrador en el segundo puede causar una equivocación. Usar una clave de pedido en el editor puede forzar una instancia nueva. Antes de hacerlo, definí si el borrador anterior se descarta, se guarda o requiere avisar. La decisión de reiniciar tiene consecuencias para quien estaba escribiendo.</p>
+<h3 id="v30-una-instantánea-del-estado">Una instantánea del estado</h3>
+<p>Durante un render, las variables leídas por el componente corresponden a esa ejecución. Si una función de evento captura la cantidad dos y luego solicita un cambio, esa misma variable sigue representando dos en el resto de esa ejecución. Podés pensarlo como una fotografía que conserva el contexto de la función. Una actualización posterior traerá otra fotografía.</p>
+<pre class="jsx"><code>function sumarDos() {
+  cambiar(cantidad + 1);
+  cambiar(cantidad + 1);
+}</code></pre>
+<p>Las dos expresiones calculan el mismo próximo valor. Si partís de dos, ambas solicitan tres. Al usar una función que recibe el valor pendiente, la segunda operación puede incorporar el resultado de la primera.</p>
+<pre class="jsx"><code>function sumarDos() {
+  cambiar(previa =&gt; previa + 1);
+  cambiar(previa =&gt; previa + 1);
+}</code></pre>
+<p>Ahora la cola puede llevarte de dos a tres y de tres a cuatro. En una compra real todavía falta respetar el máximo permitido. Si quedan tres unidades y el usuario quiere agregar dos de golpe, ¿aceptás una, rechazás el conjunto o preguntás antes? El ejemplo técnico revela una elección de producto. Si optás por limitar el resultado a tres, la interfaz debe comunicar que la cantidad solicitada se ajustó.</p>
+<p>Estas funciones de actualización tienen que poder evaluarse sin provocar efectos externos. Si dentro de ellas registrás una compra o enviás una notificación, tu efecto quedará ligado a la manera en que React evalúa actualizaciones. Mantené el cálculo puro y procesá la acción comercial con una identidad propia. Aun en desarrollo, una evaluación adicional puede servir para detectar una función que altera datos compartidos.</p>
+<h3 id="v30-fiber-explicado-desde-la-experiencia-de-escribir">Fiber, explicado desde la experiencia de escribir</h3>
+<p>Imaginá un catálogo grande. Escribís una letra y la aplicación necesita actualizar el campo de inmediato, recalcular una colección costosa y representar cientos de coincidencias. La persona percibe muy distinto una demora de cien milisegundos en la aparición de la letra y la misma demora en una lista secundaria. La arquitectura interna de React organiza trabajo que puede tener distinta prioridad.</p>
+<p>Fiber es el nombre asociado a esa estructura interna de trabajo y reconciliación. Para orientarte, imaginá registros relacionados que describen unidades del árbol, con referencias a su posición, sus entradas y el trabajo pendiente. React puede preparar una nueva versión mientras conserva la versión que ya se ve. En recorridos que admiten interrupción puede dejar pendiente parte de un cálculo, atender una actualización más urgente o descartar trabajo que quedó viejo. Esta explicación es un modelo mental. Los detalles de esos registros pueden cambiar y una aplicación debe apoyarse en las interfaces públicas de React.</p>
+<p>Lo que sí necesitás controlar es que calcular una versión de la pantalla no tenga efectos irreversibles. Si registrás «impresión de producto» cada vez que se invoca la función de una tarjeta, podrías contar versiones que nunca llegaron a estar visibles. Incluso un elemento montado puede estar fuera de la parte visible de la página. Para medir una impresión, acordá primero qué significa ser visto y observá una condición apropiada en el navegador. El evento de negocio y el render tienen relojes distintos.</p>
+<p>Una opción práctica para explorar prioridades es mantener inmediata la entrada de texto y usar una versión diferida del texto para una región pesada. La función de React que permite pedir esa versión se llama useDeferredValue. La lista puede seguir mostrando la versión previa mientras se prepara la siguiente. Mostrá esa diferencia de manera comprensible y probá el comportamiento con teclado. Una lista vieja que acepta una compra como si ya correspondiera al filtro nuevo recrearía el incidente del capítulo anterior. Además, diferir un valor no limita por sí solo la frecuencia de consultas en la red.</p>
+<h3 id="v30-cuando-las-recomendaciones-cambian-en-vivo">Cuando las recomendaciones cambian en vivo</h3>
+<p>Supongamos que un modelo propone primero limonada y agua y después decide promover el agua porque acaba de recibir una preferencia adicional. Las dos propuestas contienen identificadores válidos. Estás a punto de tocar un botón. ¿Conviene reordenar la lista apenas llega cada sugerencia? Aunque el estado acompañe correctamente a cada producto, la superficie táctil puede moverse debajo del dedo.</p>
+<p>Una solución posible consiste en acumular una nueva propuesta y ofrecer un control que diga «Hay dos recomendaciones nuevas». La persona puede aplicarla cuando termine de comparar. Otra opción es mantener estable la lista y presentar una sección separada para los nuevos resultados. El costo de cada estrategia depende de cuán importante sea la actualización. Un cambio de disponibilidad de un producto requiere una atención distinta a una mejora marginal del orden sugerido. Podés bloquear la acción de compra inválida sin mover toda la lista.</p>
+<p>Usá esta indicación para una revisión asistida.</p>
+<blockquote>
+<p>Reproducí una lista con dos cantidades diferentes. Invertí el orden, quitá una fila mediante un filtro y mostrá el mismo producto en otra sección. Para cada transición indicá qué instancia conserva React, qué estado debería conservar la persona y dónde divergen. Separá el arreglo de claves del cambio de dueño del carrito. No agregues memoización hasta identificar un costo medido.</p>
+</blockquote>
+<p>Si te entregan una solución que genera una clave aleatoria en cada render, probala escribiendo dentro de un campo en la fila. El texto puede desaparecer y el foco puede perderse porque la instancia se reemplaza continuamente. Si te entregan una que usa el nombre, duplicá el nombre con dos presentaciones distintas. Si te entregan una que usa el producto, examiná el caso de una misma bebida con dos personalizaciones diferentes dentro del carrito. El dominio podría requerir un identificador de línea propio para distinguirlas.</p>
+<h3 id="v30-una-conclusión-que-se-puede-demostrar">Una conclusión que se puede demostrar</h3>
+<p>Prepará tres grabaciones cortas. En la primera mostrás la cantidad que salta de producto. En la segunda probás el arreglo mediante la clave estable. En la tercera mostrás que filtrar todavía descarta el estado. Esta última grabación suele ser la más valiosa en una entrevista. Te permite delimitar el alcance real de una corrección y justificar la arquitectura del capítulo siguiente.</p>
+<p>Para profundizar en la computadora, consultá las guías de React sobre <a href="https://react.dev/learn/preserving-and-resetting-state">preservar y reiniciar estado</a> y <a href="https://react.dev/learn/render-and-commit">render y commit</a>.</p>

@@ -1,0 +1,90 @@
+<p>Una tarde de ensayo, la persona que administra Fraternity App está en la puerta, con una mano ocupada, mirando el celular bajo el sol. Tiene dos minutos para responder una pregunta. Quiere saber a quiénes del grupo Azul les queda una cuota abierta en noviembre y dejar preparados los recordatorios. Escribe «Azul, noviembre, preparame lo que falta». La pantalla devuelve dos nombres. Uno de ellos ya pagó. En el escritorio alguien abre las herramientas de desarrollo y descubre que todas las peticiones terminaron correctamente. El modelo respondió, la consulta devolvió registros y React mostró exactamente lo que había recibido. ¿Dónde buscarías el error?</p>
+<p>Antes de mirar el código, preguntaría qué significa abierta. Para administración puede significar que todavía queda un saldo contable. Para quien manda recordatorios puede excluir a las personas que enviaron un comprobante pendiente de revisión. Para quien está en la puerta podría significar que hace falta una conversación. Las tres interpretaciones podrían producir resultados distintos sobre los mismos datos. La primera decisión arquitectónica consiste en elegir qué pregunta va a responder el producto y con qué autoridad. Acá vamos a construir un flujo que consulta cuotas, distingue las que requieren revisión y prepara borradores locales. No tiene capacidad de enviar mensajes. Todos los ejemplos de este bloque usan datos inventados.</p>
+<h3 id="v52-la-primera-versión-que-conviene-dibujar">La primera versión que conviene dibujar</h3>
+<p>Dibujá tres rectángulos en un papel. En el primero escribí «¿Qué quisiste consultar?». En el segundo, «¿Qué figura en los registros?». En el tercero, «¿Qué estás por hacer con el resultado?». Ya tenés las tres zonas de la interfaz. La primera contiene el grupo, el mes y el año como filtros editables. La segunda muestra los resultados con el estado de cada cuota y la fecha del corte. La tercera permite revisar un texto que todavía no salió de la aplicación. Si la interpretación automática falla, los filtros continúan disponibles. Si el servicio de datos falla, todavía podés corregir la consulta. Si falla la redacción, conservás los resultados.</p>
+<p>Estos límites son también una estrategia para depurar. Si el encabezado muestra diciembre cuando pediste noviembre, investigás la interpretación o el cambio de estado en la interfaz. Si muestra noviembre y aparecen cuotas de diciembre, revisás la consulta, el aislamiento de la caché y la correspondencia de las respuestas. Si las filas son correctas y el borrador menciona otro importe, revisás la composición del texto. Diseñar una interfaz que haga visibles estas etapas permite localizar errores sin abrir cinco paneles de diagnóstico.</p>
+<p>Volvé al primer volumen, cuando distinguimos una palabra de su representación. La asociación que un modelo aprende entre «lo que falta» y una deuda puede ser muy útil para sugerir un filtro. La vigencia de una cuota pertenece a otra clase de conocimiento. Puede haber cambiado hace treinta segundos. Un vector parecido a la expresión del usuario sirve para recuperar un instructivo de cobranza. La existencia de un pago exige consultar el sistema que registra las operaciones. Esta diferencia te permite decidir, antes de elegir bibliotecas, dónde conviene invertir una llamada al modelo.</p>
+<h3 id="v52-qué-significa-poner-un-backend-al-servicio-de-una-interfaz">Qué significa poner un backend al servicio de una interfaz</h3>
+<p>Un BFF, abreviatura de Backend for Frontend, es un servicio que adapta las capacidades del sistema a las necesidades de una experiencia concreta. Imaginá que la pantalla requiere el nombre visible del grupo, el total de registros en revisión y una lista paginada de cuotas. Internamente eso podría requerir servicios separados. El BFF puede coordinarlos, retirar campos innecesarios y devolver un contrato sencillo. El navegador deja de conocer la estructura interna de cada servicio. A cambio, alguien tiene que hacerse cargo de la coherencia del resultado. Si la lista se cargó y el contador falló, ¿devolvés cero? Cero afirma algo sobre el negocio. Una respuesta parcial debería decir que ese dato falta.</p>
+<p>En una aplicación Next.js podés colocar esta frontera en un manejador de ruta para las consultas que inicia el navegador. Si una página se prepara en el servidor, su componente de servidor puede invocar directamente el caso de uso y evitar una vuelta por HTTP a la misma aplicación. La autorización tiene que conservarse en ambos caminos. Si ya tenés una API Express mantenida por otro equipo o necesitás servir dos clientes con ciclos de entrega distintos, puede convenirte una ruta independiente. No hace falta duplicar el caso de uso en Next y Express para demostrar que entendés las dos opciones.</p>
+<p>A esa operación la vamos a llamar preparar revisión. Habla el lenguaje del producto. Recibe una selección que una persona confirmó, un contexto de sesión obtenido por el servidor y una forma de consultar cuotas. La operación desconoce si la selección llegó desde un selector, desde una frase interpretada por un modelo o desde un acceso directo. Esta propiedad te regala una prueba barata. Si ingresás los mismos filtros a mano y mediante lenguaje natural, el resultado debe coincidir para la misma identidad y el mismo corte de datos.</p>
+<h3 id="v52-el-expediente-de-prueba">El expediente de prueba</h3>
+<p>El grupo Azul de la organización ficticia Sur tiene tres cuotas en noviembre de 2026. La primera corresponde al alias Río. Debía diez mil pesos y se le imputaron seis mil. La segunda corresponde a Sol. Tiene un comprobante por el total en verificación y ningún pago imputado. La tercera corresponde a Mar. Su saldo es cero. Otra organización, Norte, también tiene un grupo Azul. Allí hay una cuota con un saldo enorme que sirve para detectar una mezcla entre organizaciones. Para facilitar el cálculo trabajamos con pesos enteros, una sola moneda y un único registro por cuota. En un sistema con centavos, fijá una unidad mínima común y acordá el tratamiento de ajustes antes de sumar.</p>
+<p>El criterio del ejercicio es separar los comprobantes en revisión, dejar fuera las cuotas saldadas y preparar un borrador por cada saldo positivo confirmado que quede disponible. Si aparece un importe imposible según las reglas del ejercicio, paramos la preparación y pedimos conciliación. En otros productos un excedente puede ser un crédito válido. No le corresponde al frontend decidirlo por intuición.</p>
+<pre class="ts"><code>type Sesion = { organizacion: string; grupos: readonly string[] }
+type Filtro = { grupo: string; periodo: string }
+type Cuota = Filtro &amp; {
+  organizacion: string; id: string; alias: string
+  cargo: number; imputado: number; enRevision: boolean
+}
+type Buscar = (f: Filtro &amp; { organizacion: string }) =&gt; Promise&lt;Cuota[]&gt;
+
+export async function preparar(s: Sesion, f: Filtro, buscar: Buscar) {
+  if (!s.grupos.includes(f.grupo)) throw Error(&quot;SIN_ACCESO&quot;)
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(f.periodo)) throw Error(&quot;PERIODO&quot;)
+  const filas = await buscar({
+    organizacion: s.organizacion, grupo: f.grupo, periodo: f.periodo
+  })
+  const revisar: string[] = []
+  const borradores: { id: string; alias: string; saldo: number }[] = []
+  for (const c of filas) {
+    if (c.organizacion !== s.organizacion || c.grupo !== f.grupo ||
+        c.periodo !== f.periodo) throw Error(&quot;FUERA_DE_ALCANCE&quot;)
+    if (![c.cargo, c.imputado].every(Number.isSafeInteger) ||
+        c.imputado &lt; 0 || c.cargo &lt; c.imputado) throw Error(&quot;CONCILIAR&quot;)
+    if (c.enRevision) { revisar.push(c.id); continue }
+    const saldo = c.cargo - c.imputado
+    if (saldo &gt; 0) borradores.push({ id: c.id, alias: c.alias, saldo })
+  }
+  return { revisar, borradores }
+}</code></pre>
+<p>Leé la función como si siguieras una conversación. Primero pregunta si este grupo está dentro del alcance de la sesión. Después comprueba que el período tenga una forma aceptable. Consulta un conjunto acotado y, si llega una fila ajena al pedido, interrumpe la operación. En una aplicación real la consulta debe filtrar desde el origen. Esta segunda comprobación sirve para detectar un defecto del adaptador. No justifica traer todas las cuotas a memoria. El ejemplo asume que una capa anterior validó la forma de los registros, la unicidad de los identificadores y el permiso específico de preparar borradores. TypeScript por sí solo no verifica la respuesta de una red.</p>
+<p>El resultado esperado es un borrador para Río por cuatro mil pesos y una revisión para Sol. El registro de Mar queda fuera. Si agregás la cuota de Norte a la respuesta del repositorio simulado, el caso de uso falla sin devolver el conjunto. Si el grupo está prohibido, la función de búsqueda debe haber sido llamada cero veces. Probá también que un período con mes trece no llegue al repositorio. Las últimas dos pruebas observan trabajo que nunca debió ejecutarse. Son especialmente valiosas cuando ese trabajo implica dinero o acceso a información sensible.</p>
+<h3 id="v52-un-adaptador-que-realmente-puedas-cambiar">Un adaptador que realmente puedas cambiar</h3>
+<p>En el volumen II trabajaste con herramientas. Una herramienta describe una capacidad invocable, como consultar cuotas. Un adaptador traduce una interfaz propia hacia una implementación particular. Podrías definir un adaptador de interpretación cuya única tarea sea devolver un grupo sugerido y un período, o indicar que falta información. La versión de prueba puede reconocer dos frases conocidas. La versión remota invoca un proveedor y valida su resultado. Una tercera usa un modelo local. Todas deben aceptar que el usuario quizá escribió algo imposible de resolver con los datos disponibles.</p>
+<pre class="ts"><code>type Sugerencia =
+  | { tipo: &quot;propuesta&quot;; grupo: string; periodo: string }
+  | { tipo: &quot;pregunta&quot;; falta: &quot;grupo&quot; | &quot;periodo&quot; | &quot;aclaracion&quot; }
+
+type Interpretar = (texto: string, signal: AbortSignal) =&gt; Promise&lt;Sugerencia&gt;
+
+const interpretarDePrueba: Interpretar = async (texto, signal) =&gt; {
+  signal.throwIfAborted()
+  if (texto.trim() === &quot;Azul noviembre 2026&quot;)
+    return { tipo: &quot;propuesta&quot;, grupo: &quot;Azul&quot;, periodo: &quot;2026-11&quot; }
+  return { tipo: &quot;pregunta&quot;, falta: &quot;aclaracion&quot; }
+}</code></pre>
+<p>Este doble de prueba tiene un vocabulario deliberadamente pobre. Te permite desarrollar el panel, comprobar la cancelación antes de empezar y probar el camino de aclaración sin pagar por inferencia. No mide calidad lingüística. Para evaluar al proveedor real prepará expresiones que jamás recibió el doble. Probá «noviembre del año pasado» con una fecha de referencia explícita, «todo menos Azul» y «mostrame lo de ellos» sin antecedente. Si el contrato solo admite un grupo, la segunda frase requiere aclaración. Un modelo que inventa un grupo produce un valor válido para TypeScript y una decisión equivocada para la persona.</p>
+<p>Una arquitectura agnóstica también reconoce diferencias. Si un proveedor acepta salida restringida por un esquema y otro devuelve texto libre, cada adaptador debe resolver su propia validación. Si uno carece de una capacidad indispensable, declaralo incompatible para esa operación o elegí el modo manual. Evitá una interfaz común que devuelva cualquier cosa y obligue a cada componente React a preguntar qué proveedor se usó. Esa pregunta delata que una diferencia técnica llegó demasiado lejos.</p>
+<h3 id="v52-dos-caminos-http-para-un-mismo-núcleo">Dos caminos HTTP para un mismo núcleo</h3>
+<p>En este fragmento de integración los nombres de sesión, lectura y traducción de errores representan funciones de tu proyecto. El objetivo es ubicar la frontera. El manejador de Next recibe un objeto Request y devuelve una respuesta. Express ofrece una petición, un objeto para responder y una vía para derivar errores al middleware. Ambos llaman a la función que acabás de estudiar.</p>
+<pre class="ts"><code>// Next.js, app/api/revision/route.ts
+export async function POST(req: Request) {
+  try {
+    const sesion = await exigirPermiso(req, &quot;preparar&quot;)
+    const filtro = leerFiltro(await req.json())
+    const datos = await preparar(sesion, filtro, buscarCuotas)
+    return Response.json(datos, { headers: { &quot;Cache-Control&quot;: &quot;no-store&quot; } })
+  } catch (e) {
+    return traducirError(e)
+  }
+}
+
+// Alternativa en Express, con parser JSON acotado y sesión ya configurados
+app.post(&quot;/api/revision&quot;, async (req, res, next) =&gt; {
+  try {
+    const sesion = await exigirPermisoExpress(req, &quot;preparar&quot;)
+    const resultado = await preparar(sesion, leerFiltro(req.body), buscarCuotas)
+    res.set(&quot;Cache-Control&quot;, &quot;no-store&quot;).json(resultado)
+  } catch (e) { next(e) }
+})</code></pre>
+<p>La interfaz necesita distinguir una sesión vencida, una selección inválida, una acción prohibida y un servicio temporalmente interrumpido. En el primero conviene ofrecer reingreso, en el segundo enfocar el filtro que necesita corrección, en el tercero explicar el alcance y en el último conservar el trabajo para reintentar. Si devolvés el mismo mensaje genérico para todo, la persona probará las mismas acciones ante problemas distintos. Si volcás la excepción completa en pantalla, exponés detalles internos que además rara vez ayudan. Traducir un fallo a una acción posible también es diseño de producto.</p>
+<h3 id="v52-ensayo-para-tu-laboratorio">Ensayo para tu laboratorio</h3>
+<p>Pedile al asistente que primero identifique dónde vive la sesión, dónde se validan datos externos y qué componente representa el alcance de la búsqueda. Pasale el expediente ficticio y esta consigna.</p>
+<blockquote>
+<p>Proponé un cambio que permita confirmar filtros sugeridos antes de consultar cuotas. Separá interpretación y consulta. Conservá el modo manual y el componente de filtros existente. Mostrá cómo probarías que una respuesta tardía no reemplaza una selección nueva. No agregues envío de mensajes. Antes de editar, enumerá los archivos necesarios y explicá qué dato nunca debería recibir el modelo.</p>
+</blockquote>
+<p>Al revisar, buscá un detalle que no está resuelto en los fragmentos. ¿Qué sucede si una consulta a noviembre demora y la persona elige diciembre? Asociá a cada solicitud un identificador nuevo. Al recibir una respuesta, comparalo con el último identificador vigente antes de actualizar el estado. Cancelá el trabajo anterior cuando sea posible. Un identificador del período por sí solo falla si la persona viaja de noviembre a diciembre y vuelve a noviembre. La primera respuesta antigua y la tercera comparten mes. Esa pequeña secuencia demuestra por qué la identidad de una interacción merece su propio dato.</p>
+<p>Para cerrar el capítulo, explicá el producto en voz alta sin nombrar ningún proveedor. Una persona propone una búsqueda. La aplicación le permite revisar los filtros. Un servidor limita la consulta a su alcance, verifica las cifras y prepara borradores. Si sacás el modelo, la persona todavía resuelve el problema. Ahora sí podés medir si volver a incorporarlo le ahorra tiempo o errores. Ese es el punto de partida para estudiar qué conviene mostrar mientras llega una respuesta.</p>
+<h3 id="v52-referencia-para-la-computadora">Referencia para la computadora</h3>
+<p><a href="https://nextjs.org/docs/app/guides/backend-for-frontend">Guía oficial de Next.js sobre Backend for Frontend</a></p>

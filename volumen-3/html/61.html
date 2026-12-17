@@ -1,0 +1,105 @@
+<p>Tomá una tarjeta de producto, elegí un nombre de ocho letras, usá una pantalla de escritorio y prepará una captura para aprobar el componente. El precio entra en una línea. El botón respira. El foco se distingue sobre una superficie oscura. Ahora imaginá la misma tarjeta a las once de la noche en manos de alguien que aumentó el tamaño del texto, sostiene el teléfono con una mano y tiene que distinguir dos presentaciones de la misma bebida. La diferencia entre un litro y medio litro aparece al final del nombre. Alguien aplicó puntos suspensivos para que la grilla quedara pareja. Acabás de perder el único dato que esa persona necesitaba comparar.</p>
+<p>La simetría del catálogo y la eficacia de la compra acaban de entrar en conflicto. Ninguna herramienta de comparación visual puede decidir por su cuenta qué información tiene que sobrevivir al recorte. Vos podés establecer ese criterio, preparar la situación en la que se vuelve visible y usar un navegador automatizado para conservar el resultado aprobado. Así empezamos a convertir la experiencia de diseño en una forma de control de calidad que el equipo puede mantener.</p>
+<h3 id="v61-un-recorrido-tiene-memoria">Un recorrido tiene memoria</h3>
+<p>En el capítulo anterior montamos la tarjeta en un documento simulado. Ahora queremos partir de la dirección que abre una persona, esperar a que se cargue el programa, interactuar con los controles y observar cómo se presenta el resultado en un navegador. Playwright permite dirigir un navegador mediante instrucciones. Su ejecutor de pruebas organiza escenarios, abre contextos de navegación, registra fallas y compara resultados.</p>
+<p>Un contexto de navegación te permite iniciar una prueba con un conjunto independiente de cookies y almacenamiento del navegador. Esa independencia es especialmente valiosa cuando la aplicación recuerda el tema o el carrito. Si una prueba solo pasa después de otra porque la anterior dejó una preferencia guardada, el orden se convirtió en parte secreta de la preparación. Un contexto nuevo ayuda a descubrirlo. Si ambas consultan un mismo servidor que conserva pedidos, la independencia de las cookies por sí sola no limpia los datos de ese servidor.</p>
+<p>Reservemos una parte de la memoria para el recorrido que sí nos interesa. En la misma prueba voy a agregar una bebida, cambiar de tema, cambiar de variante, provocar una respuesta inválida y recuperar una propuesta válida. Necesito que la cantidad inicial acompañe la secuencia completa. Separar cada paso en pruebas que abren una página nueva borraría precisamente el defecto que quiero buscar. La unidad correcta de trabajo es la promesa que le hicimos a la persona.</p>
+<h3 id="v61-definir-una-evidencia-antes-de-abrir-el-navegador">Definir una evidencia antes de abrir el navegador</h3>
+<p>El producto se compromete a conservar una unidad elegida aunque cambie el aspecto de la tarjeta o llegue una propuesta descartada. También promete impedir una tercera unidad donde solo hay dos. La experiencia de lectura exige que se vea la presentación de un litro sin desplazar horizontalmente la página. El sistema de diseño espera que las dos variantes tengan una jerarquía coherente en ambos temas. Cada promesa requiere una observación diferente.</p>
+<p>Para la cantidad, alcanza con leer el estado antes y después. Para el límite queremos verificar que el botón realmente esté inhabilitado. Para el desplazamiento podemos comparar dos medidas del documento. Para la jerarquía visual conviene revisar imágenes generadas con el mismo entorno y establecer una referencia aprobada. Las cuatro observaciones pueden coexistir en un mismo equipo sin depender del mismo tipo de comprobación.</p>
+<p>Imaginá ahora que una herramienta de IA propone «validar que el texto exista en el código fuente». El nombre completo podría estar en el documento y quedar recortado por estilos. Si pedís que se compruebe que el elemento sea visible, todavía podrías tener una caja visible pero un final de texto oculto. Para una presentación comercial importante, una buena solución de diseño puede ser separar la medida en un elemento propio y garantizarle espacio. Si elegís conservarla dentro del título, incluí el nombre largo en la referencia visual y revisá esa zona expresamente.</p>
+<h3 id="v61-una-prueba-de-navegador-desde-el-laboratorio">Una prueba de navegador desde el Laboratorio</h3>
+<p>El ejemplo parte de la carpeta 02-conceptos-locales. Usa una copia de desarrollo con el taller seleccionado mediante el parámetro tokens. Al instalar Playwright también tenés que disponer del motor de navegador que vas a ejecutar. En este caso empezamos por Chromium. Si estás trabajando en una máquina con instalaciones gestionadas, usá el motor que permita ese entorno y registrá esa diferencia junto con la referencia visual.</p>
+<pre class="sh"><code>npm install --save-dev @playwright/test
+npx playwright install chromium</code></pre>
+<p>Guardá esta configuración como playwright.config.ts en la raíz de esa aplicación. Elegimos un puerto explícito, impedimos que el servidor cambie silenciosamente de puerto y pedimos que cada ejecución levante su propia instancia. Antes de empezar, liberá ese puerto si lo estuvieras usando en otra práctica. La configuración mantiene trazas de las fallas para poder reconstruirlas sin grabar manualmente la pantalla.</p>
+<pre class="ts"><code>import { defineConfig } from &#39;@playwright/test&#39;
+
+export default defineConfig({
+  testDir: &#39;./e2e&#39;,
+  use: {
+    baseURL: &#39;http://127.0.0.1:4183&#39;,
+    viewport: { width: 360, height: 800 },
+    locale: &#39;es-AR&#39;,
+    reducedMotion: &#39;reduce&#39;,
+    trace: &#39;retain-on-failure&#39;,
+  },
+  webServer: {
+    command: &#39;npm run dev -- --host 127.0.0.1 --port 4183 --strictPort&#39;,
+    url: &#39;http://127.0.0.1:4183&#39;,
+    reuseExistingServer: false,
+  },
+})</code></pre>
+<p>Ahora creá la carpeta e2e y adentro el archivo gira.spec.ts. El primer recorrido comienza donde todavía no se agregó nada. El segundo grupo controla la forma visual con dos anchos de página. Los nombres de las imágenes identifican la variante y el tema para que la revisión posterior tenga sentido.</p>
+<pre class="ts"><code>import { test, expect } from &#39;@playwright/test&#39;
+
+test(&#39;la cantidad pertenece al carrito&#39;, async ({page}) =&gt; {
+  await page.goto(&#39;/?tokens&#39;)
+  const boton = (name: string) =&gt;
+    page.getByRole(&#39;button&#39;, {name, exact: true})
+  const cantidad = page.getByText(&#39;En carrito: 1 de 2&#39;, {exact: true})
+  await boton(&#39;Agregar&#39;).click()
+  await expect(cantidad).toBeVisible()
+  await boton(&#39;Probar tema claro&#39;).click()
+  await boton(&#39;Destacado&#39;).click()
+  await expect(cantidad).toBeVisible()
+  await boton(&#39;Stock inventado&#39;).click()
+  await expect(page.getByText(/Campos fuera del contrato: stock/)).toBeVisible()
+  await expect(boton(&#39;Agregar&#39;)).toHaveCount(0)
+  await boton(&#39;Catálogo&#39;).click()
+  await expect(cantidad).toBeVisible()
+  await boton(&#39;Agregar&#39;).click()
+  await expect(boton(&#39;Máximo alcanzado&#39;)).toBeDisabled()
+  await expect(page.getByText(&#39;En carrito: 2 de 2&#39;)).toBeVisible()
+})
+
+for (const ancho of [360, 1024]) {
+  test(&#39;tarjeta en &#39; + ancho, async ({page}) =&gt; {
+    await page.setViewportSize({width: ancho, height: 800})
+    await page.goto(&#39;/?tokens&#39;)
+    const tarjeta = page.locator(&#39;[data-gira]&#39;)
+    for (const tema of [&#39;noche&#39;, &#39;dia&#39;]) {
+      if (tema === &#39;dia&#39;) {
+        await page.getByRole(&#39;button&#39;, {name: &#39;Probar tema claro&#39;}).click()
+      }
+      await expect(tarjeta).toHaveAttribute(&#39;data-gira&#39;, tema)
+      for (const vista of [&#39;Catálogo&#39;, &#39;Destacado&#39;]) {
+        await page.getByRole(&#39;button&#39;, {name: vista, exact: true}).click()
+        const exceso = await page.evaluate(() =&gt;
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth
+        )
+        expect(exceso).toBeLessThanOrEqual(0)
+        await expect(tarjeta).toHaveScreenshot(
+          [ancho, tema, vista].join(&#39;-&#39;) + &#39;.png&#39;,
+          { animations: &#39;disabled&#39; }
+        )
+      }
+    }
+  })
+}</code></pre>
+<p>Un localizador describe cómo volver a encontrar algo en la página. Cuando la propuesta inválida retira la tarjeta y después se vuelve a montar, la consulta de cantidad vuelve a buscar el elemento actual. Esto difiere de conservar una referencia al elemento anterior, que ya podría estar separado del documento. En una interfaz dinámica, la continuidad del criterio de búsqueda puede ser más importante que la continuidad del objeto que existió en un instante.</p>
+<p>También hay dos capas de tema. Una corresponde al sitio y otra al ejemplo de la tarjeta. Si el agente tocara el control general del sitio para comprobar los colores de la tarjeta, podría producir imágenes idénticas de las dos supuestas variantes. Verificar el atributo del contenedor antes de cada captura hace visible esa confusión. En otra aplicación usarías una señal distinta, como la elección persistida o el estado accesible del selector.</p>
+<h3 id="v61-la-primera-imagen-es-una-candidata">La primera imagen es una candidata</h3>
+<p>Para preparar las referencias en una rama de práctica nueva, ejecutá el comando de actualización de imágenes. Hacelo una vez y examiná los archivos antes de incorporarlos al control de versiones. El segundo comando verifica contra las referencias existentes. En ejecución habitual usá el segundo.</p>
+<pre class="sh"><code>npx playwright test e2e/gira.spec.ts --update-snapshots
+npx playwright test e2e/gira.spec.ts</code></pre>
+<p>Dos anchos por dos temas por dos variantes producen ocho imágenes. Cada imagen demuestra qué llegó a dibujarse en un entorno concreto. Aprobá una por vez. Mirá si la unidad de medida queda al alcance de la lectura, si la acción se diferencia del estado, si el borde se percibe sobre el fondo y si el nombre largo empuja el botón hasta un lugar incómodo. Una captura recortada al componente facilita revisar su interior. Para juzgar el espacio entre dos productos o la relación con una barra fija agregá una captura que incluya los elementos vecinos.</p>
+<p>Cuando mañana se produzca una diferencia, el trabajo consiste en descubrir si cambió una decisión aprobada, si cambió el entorno o si apareció una regresión genuina. Un ejemplo de cambio aprobado sería que el equipo haya aumentado el tamaño de los controles táctiles y eso modifique la altura de todas las tarjetas. Un ejemplo de cambio ambiental sería que falte la tipografía habitual en la máquina de integración. Una regresión sería que el control se coloque fuera de la tarjeta en el ancho menor. Actualizar las ocho referencias de manera automática ante cualquiera de estas tres situaciones eliminaría la capacidad de distinguirlas.</p>
+<p>Los píxeles dependen del motor, el sistema operativo, las fuentes y su forma de dibujarse. En un equipo que comparte pruebas visuales, resulta práctico producir y comparar la referencia dentro de un entorno acordado. Si el equipo trabaja con varios sistemas, decidí deliberadamente qué combinaciones querés mantener. Una tolerancia visual amplia puede esconder una diferencia pequeña pero decisiva, como la pérdida del indicador de foco. Para elementos críticos separá la prueba de comportamiento de la captura general.</p>
+<h3 id="v61-leer-una-falla-como-una-historia">Leer una falla como una historia</h3>
+<p>Imaginá que el recorrido falla al intentar entrar en Destacado. El reporte muestra un botón con el nombre esperado, visible, pero otra superficie ocupa su posición. Una reacción habitual es ampliar el tiempo de espera. Antes de hacerlo, abrí la traza del caso y recorré el instante anterior a la acción. ¿Apareció un cartel de preferencias? ¿Se abrió un diálogo que debía cerrarse? ¿Hay una barra transparente que quedó por encima de los controles después de una transición? Forzar el clic podría hacer pasar la prueba de algo que una persona sigue sin poder hacer.</p>
+<pre class="sh"><code>npx playwright show-trace ruta/al/trace.zip</code></pre>
+<p>Reemplazá la ruta por la que informa la ejecución fallida. Una traza puede contener información del documento, solicitudes de red y capturas. Trabajá con datos ficticios y revisá lo que compartís, particularmente si la práctica se adapta a Fraternity App. Una demostración del defecto puede ser igual de convincente con una identidad inventada y un identificador de operación de prueba.</p>
+<p>Otra falla puede producirse por una respuesta de IA que tarda en llegar. Si usás un modelo real en cada comparación visual, las palabras, el largo y el tiempo de espera pueden cambiar sin que haya cambiado tu componente. Guardá un ejemplo de respuesta aceptada, uno de rechazo, uno de falta de evidencia y otro que represente una espera prolongada. Usalos como entradas controladas para la interfaz. Mantené a un lado la evaluación del servicio real. Vas a saber si falló la presentación o si cambió la distribución de las respuestas del modelo.</p>
+<h3 id="v61-el-ejercicio-del-foco-perdido">El ejercicio del foco perdido</h3>
+<p>Entrá al taller con teclado y recorré la página con tabulaciones. Identificá qué control tiene foco después de elegir una propuesta inválida. En este ejercicio la propuesta se elige desde un botón que sigue existiendo cuando desaparece la tarjeta. Ahora imaginá otra versión donde el botón de regenerar vive dentro de la tarjeta que se acaba de eliminar. Al desmontarla, el foco puede quedar sin un destino útil. La persona que navega con teclado puede terminar recorriendo media página otra vez.</p>
+<p>Diseñá una política de recuperación adecuada para el segundo caso. Si aparece un error que necesita corrección, podés ofrecer un destino claro cerca del campo de entrada. Si se trata de una actualización informativa que llega mientras alguien escribe, mover el foco automáticamente podría interrumpir la tarea. Escribí quién inició la acción, qué elemento conservó su identidad y qué debería poder hacerse inmediatamente después. Después simulá la interacción con teclado y verificá el destino. El código que simplemente llama a enfocar el primer botón disponible rara vez expresa toda esa intención.</p>
+<h3 id="v61-una-revisión-visual-que-podés-delegar">Una revisión visual que podés delegar</h3>
+<blockquote>
+<p>Revisá las ocho referencias por ancho, tema y variante. Separá las diferencias que observaste de las hipótesis sobre su causa. Para cada cambio importante indicá qué tarea podría dificultar y proponé una comprobación independiente. Si no podés abrir las imágenes, informá esa limitación. Conservá los archivos de referencia hasta que se decida cuáles cambios están aprobados.</p>
+</blockquote>
+<p>La salida que buscás se parece a una observación de investigación de UX. «En trescientos sesenta píxeles, la última línea del título queda parcialmente tapada por el botón en la vista compacta. El recorte impide leer la presentación. Puede reproducirse cambiando la altura del texto desde el inspector. Falta determinar si el contenedor limita su altura». La hipótesis queda abierta y la acción de reproducción es concreta. Una respuesta que simplemente afirma que la interfaz se ve profesional aporta poca información para resolver el problema.</p>
+<p>Al cerrar la práctica, tenés una secuencia funcional, ocho referencias candidatas y un método para investigar diferencias. Todavía queda una dimensión de la experiencia que una imagen estática oculta por completo. Podés haber dibujado la pantalla correcta después de hacer esperar demasiado a la persona. En el próximo capítulo vamos a medir ese intervalo y a decidir qué parte vale la pena optimizar.</p>
+<h3 id="v61-documentación-de-referencia">Documentación de referencia</h3>
+<p><a href="https://playwright.dev/docs/test-snapshots">Comparaciones visuales</a> · <a href="https://playwright.dev/docs/locators">Localizadores</a> · <a href="https://playwright.dev/docs/trace-viewer">Visor de trazas</a></p>

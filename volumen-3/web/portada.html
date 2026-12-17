@@ -1,0 +1,40 @@
+<h1>Volumen III · Frontend Product Engineering con IA</h1>
+<p class="v3intro">Del encargo al producto. Aprendé a dirigir un agente, traducir diseño a código y demostrar que una interfaz funciona. Podés usar el mismo método con diferentes asistentes.</p>
+<div class="v3menu"><a href="#indice3">43 capítulos ↓</a><a href="#lectura3">Leer y escuchar ↓</a><a href="/practica/?tokens">Probar GIRA →</a><a href="/Norte-III.epub" download>EPUB ↓</a><a href="/gira-kit.zip" download>Descargar proyecto ↓</a></div>
+<p>Si venís de React, empezá por <a data-abrir="35" href="#capitulo-35">diseño</a>, pasá a <a data-abrir="37" href="#capitulo-37">tokens</a> y <a data-abrir="39" href="#capitulo-39">Storybook</a>. Después dirigí al agente con <a data-abrir="45" href="#capitulo-45">contexto</a> y <a data-abrir="47" href="#capitulo-47">especificaciones</a>. Cerrá el recorrido con <a data-abrir="52" href="#capitulo-52">el BFF</a> y <a data-abrir="61" href="#capitulo-61">pruebas en navegador</a>. El primer bloque permite repasar JavaScript a medida que lo necesitás.</p>
+<div class="v3map" role="group" aria-label="Cómo se relacionan contexto, ejecución y revisión">
+<div class="span">1 · Especificá qué necesita resolver la persona</div>
+<div>Figma<br>Variables y estados</div><div>React<br>Componentes y eventos</div><div>Storybook<br>Ejemplos y límites</div>
+<div class="span">2 · Entregá estas fuentes al agente y revisá su cambio</div>
+<div>Interfaz<br>Presenta e informa</div><div>BFF<br>Valida y autoriza</div><div>Modelo opcional<br>Propone una variante</div>
+<div class="span">3 · Probá el flujo y documentá el resultado</div>
+</div>
+<p>El <a href="/norte-tecnologico">Norte Tecnológico</a> organiza tu mes. Volvé al <a href="/#teoria">volumen I</a> para los fundamentos y al <a href="/#volumen-2">II</a> para los servicios. En este volumen tenés una práctica por capítulo, un <a href="#taller">taller inicial</a> y un <a href="https://github.com/saulwolfdev/laboratorio-de-ideas/tree/main/volumen-3/kit">kit de código</a> para ejecutar en tu computadora. GIRA usa un proveedor simulado y datos ficticios. Podés probarlo sin contratar una API.</p>
+<p><a href="https://github.com/saulwolfdev/laboratorio-de-ideas/blob/main/volumen-3/continuidad.md">Cómo sumar un curso al Laboratorio ↗</a></p>
+<h2 id="indice3">Índice de lectura y audio</h2>
+<p>Los tiempos corresponden al audio de la narración. El código y las tablas quedan en la lectura. Reservá el laboratorio para cuando estés frente a la computadora.</p>
+<p id="progreso3"></p>
+@@indice@@
+<div id="lectura3" class="v3ctrl">
+<label for="selector3">Escuchar · Voz masculina sintética en español de España</label>
+<select id="selector3">@@opciones@@</select>
+<audio id="voz3" controls preload="metadata"></audio>
+<div class="v3menu"><button id="ant3">← Anterior</button><button id="sig3">Siguiente →</button><label><input id="auto3" type="checkbox" checked> Continuar al terminar</label></div>
+<div class="v3menu"><a id="mp3" download>Descargar MP3</a><a id="fuente3">Markdown ↗</a><a href="#indice3">Índice ↑</a></div>
+<p>El avance se guarda en este navegador. Si el teléfono suspende la página, podés escuchar el MP3 descargado en tu reproductor.</p>
+<p role="status" id="aviso3"></p>
+<details class="v3encargo">
+<summary>Preparar un encargo para mi asistente</summary>
+<p>Elegí un momento de trabajo. Ajustá el texto a los archivos disponibles y copialo en el asistente que uses. El formulario se arma en tu navegador.</p>
+<label>Trabajo<select id="rol3"><option>Diseño en Figma</option><option selected>Implementación en React</option><option>Contrato del BFF</option><option>Revisión independiente</option></select></label>
+<label>Contexto del proyecto<textarea rows="3" id="contexto3" maxlength="3000">GIRA. Catálogo de bebidas ficticio. El usuario compara productos desde el teléfono. Revisá el README y AGENTS.md del kit.</textarea></label>
+<label>Encargo editable<textarea id="pedido3" rows="10"></textarea></label>
+<button type="button" id="copiar3">Copiar encargo</button>
+<span role="status" id="estado3"></span>
+</details>
+
+</div>
+<noscript>Para el lector interactivo activá JavaScript o usá <a href="https://github.com/saulwolfdev/laboratorio-de-ideas/tree/main/volumen-3">los capítulos en Markdown</a>.</noscript>
+@@capitulos@@
+<details><summary>Programa original y taller inicial de GIRA</summary>@@taller@@</details>
+<script defer src="/lector-iii.js"></script>

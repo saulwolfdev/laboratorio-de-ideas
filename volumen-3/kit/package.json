@@ -1,0 +1,6 @@
+{
+  "name":"gira-lab","private":true,"type":"module",
+  "scripts":{"dev":"vite","api":"node api.mjs","test":"node --test pruebas.mjs","build":"tsc --noEmit && vite build","storybook":"storybook dev -p 6006","catalogo":"storybook build"},
+  "dependencies":{"react":"^19.1.0","react-dom":"^19.1.0"},
+  "devDependencies":{"@types/react":"^19.1.0","@types/react-dom":"^19.1.0","typescript":"^5.8.3","vite":"^6.3.0","storybook":"^9.1.0","@storybook/react-vite":"^9.1.0"}
+}

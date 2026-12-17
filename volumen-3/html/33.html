@@ -1,0 +1,115 @@
+<h3 id="v33-una-página-rápida-que-tarda-en-dejarte-comprar">Una página rápida que tarda en dejarte comprar</h3>
+<p>Abrís un enlace de GIRA desde un teléfono con conexión irregular. A los pocos instantes ves una limonada, una foto, el precio y un botón. Lo tocás y no ocurre nada visible. Volvés a tocarlo. Un momento después el contador empieza a moverse. La pantalla apareció rápido, pero durante un intervalo no sabías si el pedido había quedado registrado. Un informe que midiera solamente la aparición del título celebraría una mejora. La persona que hizo la prueba hablaría de incertidumbre.</p>
+<p>Esta diferencia ayuda a entender Next.js desde una pregunta de diseño. ¿Qué necesita recibir el teléfono para que cada parte de la experiencia pueda cumplir lo que promete? Un nombre de producto puede leerse en un documento HTML. Un contador local que responde inmediatamente necesita comportamiento en el navegador. Un cambio de inventario que afecta a todos los compradores requiere una operación sobre el sistema del comercio. Una recomendación generada por IA quizá aparezca unos segundos después. Aunque todo se vea dentro de una misma tarjeta, hay varios lugares y momentos de ejecución.</p>
+<p>Vamos a recorrer una ruta de catálogo con el App Router de Next.js. El ejemplo es una práctica independiente de la demo de GIRA que corre con Vite. En una aplicación con Vite podés construir una solución cliente con un servicio separado. Acá exploramos cómo cambia la distribución de responsabilidades cuando el framework también participa en la preparación de la pantalla desde el servidor.</p>
+<h3 id="v33-de-una-dirección-a-un-conjunto-de-decisiones">De una dirección a un conjunto de decisiones</h3>
+<p>En el App Router, una carpeta representa una parte de la ruta y un archivo de página define lo que se muestra al llegar a ella. Un layout puede envolver varias páginas y conservar una estructura común al navegar entre ellas. Imaginá que el encabezado y el carrito permanecen visibles al pasar del catálogo al detalle de una bebida. Si el proveedor de la compra se monta dentro de una página que desaparece al navegar, la selección local puede perderse. Si se instala en una región común que permanece montada durante ese recorrido, tiene la oportunidad de sobrevivir.</p>
+<p>La prueba de arquitectura consiste en buscar una bebida, agregarla, abrir su detalle y volver. Después recargá el navegador. La primera prueba observa continuidad entre regiones de la aplicación. La segunda abre una instancia nueva del documento y exige decidir qué información persistir. Un layout compartido puede resolver la primera sin resolver la segunda. Si tu equipo promete recuperar el carrito después de cerrar el teléfono, hace falta otra estrategia de persistencia.</p>
+<p>Al recibir una solicitud, el servidor puede conocer el contexto de la sesión, consultar un catálogo mediante credenciales privadas y producir una representación destinada al navegador. El navegador puede conocer el ancho efectivo de la ventana, los eventos de puntero, el foco actual y determinados datos almacenados localmente. Hacer una lista de la información que necesita cada componente permite decidir dónde ubicarlo antes de introducir directivas o dependencias.</p>
+<h3 id="v33-server-components-y-client-components">Server Components y Client Components</h3>
+<p>Un componente de servidor se ejecuta en el entorno servidor y puede componer la página con información que obtiene allí. Su implementación como componente de servidor no necesita enviarse para ejecutarse en el navegador. Un componente de cliente permite incorporar estado interactivo, manejadores de eventos y capacidades del navegador. La directiva de cliente establece una frontera en el árbol de módulos. Los módulos que importa directamente ese archivo para funcionar del lado cliente pasan a formar parte de ese recorrido de dependencias. Por eso conviene revisar qué importa un componente interactivo pequeño.</p>
+<p>La palabra cliente suele generar una confusión. En una primera visita, Next.js también puede preparar HTML inicial para una región interactiva. La persona puede llegar a ver su contenido antes de que el código cliente termine de activarlo. La hidratación es el proceso mediante el cual React conecta ese contenido inicial con el comportamiento de la aplicación en el navegador. Un componente de cliente puede participar en la vista previa del servidor y después volverse interactivo. Por eso leer el almacenamiento del navegador durante el cálculo inicial de esa vista puede fallar.</p>
+<p>Los datos que cruzan desde el componente de servidor hacia las propiedades del componente de cliente tienen que poder representarse en el protocolo de React. Para el ejemplo vamos a transferir cadenas de texto y números. Es una frontera adecuada para seleccionar los campos visibles. Si la aplicación dispone de un registro de producto con costo interno, información del proveedor y precios de venta, el contador solo necesita la parte pública vinculada a su tarea. Una propiedad que se entrega al navegador puede inspeccionarse aunque el componente nunca la muestre en pantalla.</p>
+<h3 id="v33-construcción-en-dos-archivos">Construcción en dos archivos</h3>
+<p>En una aplicación de práctica con App Router y TypeScript, agregá el archivo app/catalogo/Cantidad.tsx. Guardaremos exclusivamente una cantidad tentativa. La etiqueta hace explícito que la persona todavía está eligiendo.</p>
+<pre class="tsx"><code>&#39;use client&#39;;
+
+import { useState } from &#39;react&#39;;
+
+export default function Cantidad({ nombre, maximo }: {
+  nombre: string;
+  maximo: number;
+}) {
+  const [elegidas, editar] = useState(0);
+  return (
+    &lt;div&gt;
+      &lt;button disabled={elegidas &gt;= maximo}
+        onClick={() =&gt; editar(n =&gt; Math.min(n + 1, maximo))}&gt;
+        Sumar {nombre}
+      &lt;/button&gt;
+      &lt;button disabled={elegidas === 0}
+        onClick={() =&gt; editar(n =&gt; Math.max(n - 1, 0))}&gt;
+        Restar {nombre}
+      &lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;Selección tentativa: {elegidas}&lt;/p&gt;
+      {elegidas &gt; maximo &amp;&amp;
+        &lt;p&gt;La disponibilidad cambió. Revisá la cantidad.&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre>
+<p>Ahora creá app/catalogo/page.tsx. Vamos a simular una consulta rápida al catálogo y una respuesta complementaria lenta. El temporizador introduce una demora intencional para estudiar el orden de presentación. No hay un proveedor de IA conectado ni un inventario real detrás de este ejemplo.</p>
+<pre class="tsx"><code>import { Suspense } from &#39;react&#39;;
+import Cantidad from &#39;./Cantidad&#39;;
+
+async function consultarCatalogo() {
+  return [
+    { id: &#39;L1&#39;, nombre: &#39;Limonada&#39;, stock: 2, costoInterno: 400 },
+    { id: &#39;A1&#39;, nombre: &#39;Agua&#39;, stock: 4, costoInterno: 250 }
+  ];
+}
+
+async function Sugerencia() {
+  await new Promise(resolve =&gt; setTimeout(resolve, 1800));
+  return &lt;p&gt;Para comparar presentaciones, revisá el precio por litro.&lt;/p&gt;;
+}
+
+export default async function Catalogo() {
+  const productos = await consultarCatalogo();
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Elegí las cantidades&lt;/h1&gt;
+      {productos.map(p =&gt; (
+        &lt;article key={p.id}&gt;
+          &lt;h2&gt;{p.nombre}&lt;/h2&gt;
+          &lt;Cantidad nombre={p.nombre} maximo={p.stock} /&gt;
+        &lt;/article&gt;
+      ))}
+      &lt;Suspense fallback={&lt;p&gt;Preparando una sugerencia…&lt;/p&gt;}&gt;
+        &lt;Sugerencia /&gt;
+      &lt;/Suspense&gt;
+    &lt;/main&gt;
+  );
+}</code></pre>
+<p>Abrí la ruta de catálogo en desarrollo y observá qué se presenta primero. Después probá el resultado de una compilación de producción. La consulta simulada podría resolverse durante la preparación estática de la página. Un servidor intermediario o el propio navegador también pueden acumular fragmentos antes de mostrarlos. La demora intencional no garantiza que toda persona espere exactamente un segundo y ocho décimas. Si querés investigar el streaming de una consulta real, hacé la medición con una fuente que se resuelva durante la solicitud y observá las respuestas de red.</p>
+<p>El dato del costo interno permanece en el ejemplo de servidor. Con datos ficticios y un proyecto de prueba, ensayá una variante en la que pasás el objeto completo a un componente de cliente. Inspeccioná la información transferida durante la navegación. Compará ese resultado con la versión que pasa solamente los campos necesarios. Esta comprobación práctica muestra por qué ocultar un campo mediante CSS nunca resuelve un problema de transferencia de datos.</p>
+<h3 id="v33-qué-significa-transmitir-una-pantalla-por-partes">Qué significa transmitir una pantalla por partes</h3>
+<p>El streaming permite entregar partes disponibles mientras otras todavía están pendientes. Una frontera de Suspense especifica qué mostrar en la región que está esperando. En la práctica anterior dejamos la recomendación debajo de la lista. Si la recomendación tarda, las bebidas pueden aparecer de todos modos. Mové ahora la espera lenta al comienzo de Catalogo, antes de devolver la estructura de la página. La frontera que estaba adentro ya no puede ayudar a entregar una estructura que la función todavía no produjo.</p>
+<p>Esta diferencia se escucha mejor como una secuencia de trabajo. Si para decidir qué productos recomendar necesitás primero la lista de productos habilitados para esa sucursal, existe una dependencia real. Si la sugerencia es una ayuda editorial independiente, ambas tareas pueden iniciarse al mismo tiempo. Esperar juntas dos operaciones mediante una promesa combinada puede reducir el tiempo total, pero todavía puede retrasar la presentación de la parte rápida. La decisión de iniciar en paralelo y la de mostrar progresivamente resuelven problemas distintos.</p>
+<p>Una región en espera también ocupa espacio. Si aparece una recomendación grande arriba del botón justo antes de tocarlo, una mejora de rendimiento puede empeorar la interacción. Diseñá el lugar que reservará la sugerencia, elegí si conviene ubicarla después de los controles y prepará una política de fallo. Suspense cubre la espera. Si la consulta complementaria falla, otro mecanismo debe resolver el error o devolver una alternativa local. En este caso podrías conservar el catálogo y permitir volver a intentar la sugerencia.</p>
+<h3 id="v33-cuándo-se-prepara-cada-dato">Cuándo se prepara cada dato</h3>
+<p>Una descripción institucional que cambia una vez por mes puede prepararse antes de que llegue un visitante. Esa idea se suele estudiar como generación estática, conocida por la sigla SSG. Una vista que depende de la sesión actual puede necesitar información obtenida durante la solicitud, una forma de renderizado en servidor asociada a la sigla SSR. Otra estrategia consiste en conservar una representación generada y actualizarla periódicamente o luego de un cambio, como ocurre con la regeneración estática incremental, llamada ISR. En una arquitectura real conviene evaluar cada región y cada lectura, porque una ruta puede combinar tratamientos diferentes.</p>
+<p>Imaginá una ficha con cuatro datos. La descripción de la limonada puede reutilizarse durante mucho tiempo. El precio depende de la sucursal y de una política de vigencia. La disponibilidad interesa ahora y necesita confirmación al reservar. La cantidad seleccionada pertenece a la persona que tiene el teléfono. Si alguien propone «cachear el catálogo», pedile que distinga esos cuatro casos. Una caché almacena una respuesta para poder reutilizarla bajo ciertas condiciones. Vas a necesitar decidir qué la identifica, cuándo deja de ser aceptable y qué evento obliga a revisarla.</p>
+<p>Para una lectura HTTP cuyo resultado necesites volver a obtener en el servidor, podés expresar explícitamente una política de consulta con fetch. El fragmento siguiente presupone una dirección configurada en el servidor y una función de validación del contrato de inventario definida en tu proyecto.</p>
+<pre class="ts"><code>async function leerDisponibilidad(
+  direccion: URL,
+  validar: (entrada: unknown) =&gt; { stock: number }
+) {
+  const respuesta = await fetch(direccion, { cache: &#39;no-store&#39; });
+  if (!respuesta.ok) throw new Error(&#39;Inventario no disponible&#39;);
+  const dato: unknown = await respuesta.json();
+  return validar(dato);
+}</code></pre>
+<p>Decirle a esa lectura que evite la reutilización de la caché de datos no convierte la respuesta en una reserva. El inventario puede cambiar un instante después. Tampoco controla por sí solo todas las cachés del sistema ni corrige un dato viejo dentro del servicio de origen. Este tipo de distinciones te ayuda a evitar un diagnóstico costoso. Antes de vaciar todas las cachés, seguí el identificador de producto, la sucursal y el instante de observación a través de cada frontera.</p>
+<h3 id="v33-cómo-vuelve-una-decisión-al-servidor">Cómo vuelve una decisión al servidor</h3>
+<p>Una acción de servidor permite vincular una operación en el servidor con una interacción, por ejemplo el envío de un formulario. Un manejador de ruta permite definir una interfaz HTTP explícita con métodos, cuerpo, estado y respuesta. Para un formulario interno del producto puede convenir una acción. Para una integración que también usará otro cliente o una automatización, un contrato HTTP puede facilitar la reutilización. Ambos caminos pueden invocar el mismo caso de uso.</p>
+<p>Considerá una acción de demostración que prepara una propuesta de reserva, todavía sin guardarla. Creá un módulo de servidor para estudiar la frontera. El ejemplo exige un identificador y una cantidad positiva en forma decimal, con un máximo de doce unidades para esta práctica.</p>
+<pre class="ts"><code>&#39;use server&#39;;
+
+export async function preparar(formulario: FormData) {
+  const id = formulario.get(&#39;producto&#39;);
+  const valor = formulario.get(&#39;cantidad&#39;);
+  if (typeof id !== &#39;string&#39; || ![&#39;L1&#39;, &#39;A1&#39;].includes(id) ||
+      typeof valor !== &#39;string&#39; || !/^([1-9]|1[0-2])$/.test(valor)) {
+    return { ok: false, mensaje: &#39;Revisá producto y cantidad&#39; };
+  }
+  return { ok: true, producto: id, cantidadSolicitada: Number(valor) };
+}</code></pre>
+<p>Que el formulario provenga de tu propia pantalla no vuelve confiable su contenido. Para una operación real, el servicio tendría que comprobar quién realiza el pedido, qué puede hacer en esa sucursal y si se puede reservar la cantidad indicada en una operación que resuelva la concurrencia. También necesitarías identificar un reintento de la misma intención para evitar reservas duplicadas. El resultado de esta práctica solo confirma que los campos tienen la forma admitida. La distinción debería verse en el texto del botón y del mensaje posterior.</p>
+<h3 id="v33-la-primera-divergencia-de-hidratación">La primera divergencia de hidratación</h3>
+<p>Supongamos que al iniciar el contador en el navegador leés dos unidades guardadas localmente, mientras que el HTML del servidor muestra cero. React intenta vincular su representación inicial con un contenido diferente. El primer paso para diagnosticarlo es preguntar qué información estuvo disponible en cada entorno. Una solución es entregar un valor inicial coherente desde una fuente accesible para el servidor. Otra consiste en mostrar un estado inicial compartido y leer la preferencia local después del montaje. En la segunda opción hay que evitar sobrescribir una acción reciente de la persona con un dato recuperado más tarde.</p>
+<p>Encargale al agente esta investigación.</p>
+<blockquote>
+<p>Trazá la ruta de catálogo desde la solicitud inicial hasta la primera interacción. Distinguí qué módulos se cargan en el cliente, qué datos cruzan la frontera y qué parte espera a la recomendación. Prepará una prueba con red lenta, otra con la recomendación fallida y otra con dos unidades guardadas localmente. Conservá utilizable el catálogo y señalá cualquier dato que el servidor tenga que confirmar.</p>
+</blockquote>
+<p>La prueba final consiste en separar cuatro tiempos observables. Cuándo aparece el nombre de la bebida, cuándo responde el contador, cuándo se completa la sugerencia y cuándo confirma el comercio. Si una optimización reduce el tercer tiempo y empeora el segundo, ya sabés qué conversación mantener con el equipo de producto. La pregunta deja de ser si la aplicación es rápida en abstracto y pasa a ser qué tarea mejoró para quien compra.</p>
+<p>Como lectura para la computadora quedan las guías de Next.js sobre <a href="https://nextjs.org/docs/app/getting-started/server-and-client-components">componentes de servidor y cliente</a>, <a href="https://nextjs.org/docs/app/getting-started/fetching-data">obtención y transmisión de datos</a>, <a href="https://nextjs.org/docs/app/getting-started/updating-data">actualización</a> y <a href="https://nextjs.org/docs/app/getting-started/revalidating">revalidación</a>.</p>

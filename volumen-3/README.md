@@ -1,85 +1,72 @@
 # Volumen III · Frontend Product Engineering con IA
 
-[Ir al taller de GIRA](#taller) · [Abrir la práctica en React](https://laboratorio-de-ideas.netlify.app/practica/?tokens) · [Norte Tecnológico](https://laboratorio-de-ideas.netlify.app/norte-tecnologico)
+[Ir al taller de GIRA](https://laboratorio-de-ideas.netlify.app/volumen-3#taller) · [Abrir la práctica en React](https://laboratorio-de-ideas.netlify.app/practica/?tokens) · [Norte Tecnológico](https://laboratorio-de-ideas.netlify.app/norte-tecnologico)
 
 Norte Tecnológico marca tu objetivo profesional y organiza el mes. El volumen I explica los fundamentos. El II enseña cómo conectar modelos, datos y herramientas. En el III vas a tomar una decisión de producto, convertirla en código y reunir evidencia de que funciona. El resultado de cada práctica debería poder mostrarse en una entrevista.
 
-**Primera entrega.** Están disponibles el programa de 43 capítulos y el taller inicial de los bloques II y III. Los títulos numerados son el plan de desarrollo de la obra. La numeración continúa después de Lumbre. Podés empezar por el taller sin volver a estudiar React desde cero.
+[Proyecto de GIRA](kit/) · [Cómo sumar cursos](continuidad.md) · [Método de narración](audio.md)
 
-## Seis bloques y seis entregas
 
-### I · JavaScript y React a partir de problemas reales
+## I · JavaScript y React a partir de problemas reales
 
-28. **JavaScript moderno.** Arrays, objetos, funciones, eventos, closures y promesas. Reproducí dos consultas que llegan en orden inverso.
-29. **TypeScript y validación.** Uniones, genéricos y esquemas con Zod. Detectá una respuesta que inventa campos.
-30. **Renderizado de React.** Identidad, claves, reconciliación y Fiber. Averiguá por qué un cambio de orden mueve la cantidad al producto equivocado.
-31. **Composición.** Props, callbacks y hooks. Separá la tarjeta de las decisiones del carrito.
-32. **Estado y datos remotos.** Compará Context, Zustand y TanStack Query al actualizar stock.
-33. **Next.js.** Servidor, cliente, hidratación, caché, streaming y acciones. Decidí dónde consultar el catálogo.
-34. **Arquitectura por funcionalidades.** Sustituí el proveedor de datos sin reescribir la vista.
+- [Capítulo 28. JavaScript moderno y el pedido que llegó tarde](md/28.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-28)
+- [Capítulo 29. TypeScript y el dato que parecía verdadero](md/29.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-29)
+- [Capítulo 30. Renderizado de React y la identidad que se perdió al ordenar](md/30.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-30)
+- [Capítulo 31. Composición, una sola compra en tres lugares](md/31.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-31)
+- [Capítulo 32. Estado y datos remotos cuando se vende la última unidad](md/32.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-32)
+- [Capítulo 33. Next.js y el recorrido invisible de una pantalla](md/33.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-33)
+- [Capítulo 34. Arquitectura por funcionalidades y la prueba de cambiar de proveedor](md/34.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-34)
 
-Entrega de GIRA: un carrito que conserva la selección correcta bajo cambios de orden y latencia.
+## II · Design Engineering y sistemas de diseño
 
-### II · Design Engineering y sistemas de diseño
+- [Capítulo 35. Del signo a la interacción](md/35.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-35)
+- [Capítulo 36. Inventario y gobierno](md/36.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-36)
+- [Capítulo 37. Design tokens](md/37.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-37)
+- [Capítulo 38. Tailwind, Radix y shadcn/ui](md/38.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-38)
+- [Capítulo 39. Storybook](md/39.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-39)
+- [Capítulo 40. Figma y código](md/40.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-40)
+- [Capítulo 41. Accesibilidad](md/41.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-41)
+- [Capítulo 42. Catálogo para agentes](md/42.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-42)
 
-35. **Del signo a la interacción.** Convertí jerarquía, contraste y proximidad en decisiones verificables.
-36. **Inventario y gobierno.** Detectá duplicados, definí responsables y decidí cuándo crear una variante.
-37. **Design tokens.** Construí primitivas, roles semánticos, alias y temas claro y oscuro.
-38. **Tailwind, Radix y shadcn/ui.** Adaptá una primitiva al sistema y verificá el foco al cerrar un diálogo.
-39. **Storybook.** Documentá estados extremos y escribí una prueba de interacción.
-40. **Figma y código.** Rastreá una variable hasta React, compará Code Connect y MCP y detectá divergencias.
-41. **Accesibilidad.** Probá teclado, zoom, contraste, lectura y tamaños de pantalla.
-42. **Catálogo para agentes.** Publicá las propiedades permitidas, ejemplos válidos y contraejemplos.
+## III · Dirigir y revisar agentes de desarrollo
 
-Entrega: una tarjeta reutilizable con dos temas, variantes y evidencia visual.
+- [Capítulo 43. Autonomía. Qué le delegás a una máquina cuando le pedís una pantalla](md/43.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-43)
+- [Capítulo 44. Prompts eficientes. El costo de llegar a una solución aceptable](md/44.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-44)
+- [Capítulo 45. Ingeniería de contexto. Qué necesita saber el agente para tomar la próxima decisión](md/45.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-45)
+- [Capítulo 46. Un repositorio que explica cómo trabajar](md/46.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-46)
+- [Capítulo 47. De la historia de usuario a una especificación que se puede discutir](md/47.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-47)
+- [Capítulo 48. Skills. Convertir tu criterio de revisión en una práctica reutilizable](md/48.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-48)
+- [Capítulo 49. MCP en la mesa de diseño y desarrollo](md/49.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-49)
+- [Capítulo 50. Orquestación de agentes. El problema de hacer coincidir tres buenas soluciones](md/50.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-50)
+- [Capítulo 51. Portabilidad. El día que cambiás de asistente y conservás el proyecto](md/51.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-51)
 
-### III · Dirigir y revisar agentes de desarrollo
+## IV · Construcción de productos con IA
 
-43. **Autonomía.** Decidí qué puede leer, editar o ejecutar el asistente.
-44. **Prompts eficientes.** Compará encargos con la misma tarea y medí correcciones.
-45. **Ingeniería de contexto.** Elegí qué archivos, restricciones y ejemplos aportar.
-46. **Repositorio compartido.** Mantené reglas comunes y entradas delgadas para AGENTS.md y CLAUDE.md.
-47. **Desarrollo por especificaciones.** Convertí una historia de usuario en casos de aceptación.
-48. **Skills.** Empaquetá una revisión de componentes repetible con entradas y criterios de salida.
-49. **MCP para desarrollo.** Consultá catálogos y documentación con permisos acotados.
-50. **Orquestación.** Distribuí implementación y revisión, ordená dependencias y resolvé conflictos.
-51. **Portabilidad.** Compará Codex, Claude Code y Antigravity sobre el mismo cambio cuando tengas acceso.
+- [Capítulo 52. Del pedido de una persona al contrato de una aplicación](md/52.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-52)
+- [Capítulo 53. Vercel AI SDK y la experiencia de esperar](md/53.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-53)
+- [Capítulo 54. Generative UI y el derecho a elegir una interfaz](md/54.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-54)
+- [Capítulo 55. Diseñar la incertidumbre sin trasladarle el problema al usuario](md/55.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-55)
+- [Capítulo 56. Elegir dónde guardar lo que la interfaz promete](md/56.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-56)
+- [Capítulo 57. De la voz y la imagen a una acción que se puede revisar](md/57.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-57)
+- [Capítulo 58. Cuánta autoridad y cuánto presupuesto necesita una aplicación con IA](md/58.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-58)
 
-Entrega: un encargo reproducible, un cambio de código y una revisión independiente de la herramienta.
+## V · Calidad, infraestructura y entrega
 
-### IV · Construcción de productos con IA
+- [Capítulo 59. El cambio que te animás a firmar](md/59.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-59)
+- [Capítulo 60. Una prueba que sabe lo que importa](md/60.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-60)
+- [Capítulo 61. La captura correcta de una decisión equivocada](md/61.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-61)
+- [Capítulo 62. De qué está hecha una espera](md/62.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-62)
+- [Capítulo 63. Una limonada, dos teléfonos y tres versiones del catálogo](md/63.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-63)
+- [Capítulo 64. Publicar con la posibilidad de volver](md/64.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-64)
 
-52. **Arquitectura.** Conectá React y Next.js con un BFF en Node o Express y un adaptador de modelos.
-53. **Vercel AI SDK.** Mostrá una respuesta progresiva y probá cancelación y errores.
-54. **Generative UI.** Resolvé propuestas estructuradas con un registro cerrado de componentes.
-55. **UX de la incertidumbre.** Diseñá revisión, corrección y recuperación ante datos insuficientes.
-56. **Persistencia.** Empezá con MongoDB y compará Firebase, Supabase y PostgreSQL según la consulta.
-57. **Voz, imágenes y agentes.** Convertí una petición en acciones revisables.
-58. **Seguridad y costos.** Limitá permisos, llamadas, datos enviados y gasto por operación.
+## VI · Producto y trabajo
 
-Entrega de Fraternity App: consultar cuotas ficticias y preparar borradores sin enviar mensajes.
-
-### V · Calidad, infraestructura y entrega
-
-59. **Git y GitHub.** Aislá cambios y defendé una revisión de código.
-60. **Vitest y Testing Library.** Probá la regla y el comportamiento observable.
-61. **Playwright.** Automatizá el recorrido completo y compará capturas por tema.
-62. **Rendimiento.** Medí latencia y renderizados antes de optimizar.
-63. **Cloud.** Seguí una petición desde DNS y CDN hasta la función y el almacenamiento.
-64. **CI/CD y observabilidad.** Bloqueá una regresión y ensayá la recuperación del despliegue.
-
-Entrega del Laboratorio de Ideas: una prueba que falla ante una regresión real y una versión recuperable.
-
-### VI · Producto y trabajo
-
-65. **Discovery.** Priorizá un problema observado y definí una medida de éxito.
-66. **Decisiones de arquitectura.** Documentá costos, alternativas y condiciones para revisar la elección.
-67. **Portfolio.** Mostrá el problema, la demo, el fallo y su corrección.
-68. **Entrevista.** Explicá el flujo de eventos y defendé dónde usar IA.
-69. **Perfil profesional.** Alineá CV, GitHub y LinkedIn con evidencia verificable.
-70. **Proyecto integrador.** Entregá una funcionalidad con diseño, código, pruebas y despliegue.
-
-Entrega: un caso de Frontend Product Engineer que puedas defender con el repositorio abierto.
+- [Capítulo 65. Discovery. La consulta que parecía pedir un chatbot](md/65.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-65)
+- [Capítulo 66. Decisiones de arquitectura que sobreviven a un cambio de modelo](md/66.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-66)
+- [Capítulo 67. Portfolio. Cómo mostrar la decisión que una captura no puede contar](md/67.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-67)
+- [Capítulo 68. Entrevista técnica. Pensar mientras otra persona cambia el problema](md/68.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-68)
+- [Capítulo 69. Perfil profesional. Una misma historia en el CV, GitHub y LinkedIn](md/69.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-69)
+- [Capítulo 70. Proyecto integrador. De una carpeta vacía a una decisión de producto demostrable](md/70.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-70)
 
 <a id="taller"></a>
 
@@ -169,3 +156,4 @@ En GIRA guardá capturas de las dos variantes y el cambio que muestra las unidad
 Si tenés dos horas, reservá treinta minutos para seguir el código, treinta para experimentar con el agente, treinta para aplicar el cambio en un proyecto y treinta para documentarlo o postularte. Si disponés de cuatro horas, duplicá cada tramo. Mientras manejás podés escuchar los fundamentos de los volúmenes anteriores. Dejá la revisión visual y el código para cuando estés frente a la computadora.
 
 Para cerrar, grabá una demostración breve. Mostrá una propuesta que funciona, una que intenta cambiar el stock y una que el sistema acepta aunque perjudique la comparación. Si podés explicar las tres sin mencionar la marca del asistente, ya tenés una primera evidencia de criterio propio.
+

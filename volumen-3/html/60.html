@@ -1,0 +1,110 @@
+<p>Te propongo empezar con una apuesta. Tengo dos versiones de una función. Una de las dos deja vender una botella que ya no existe. Podés hacer una sola pregunta y elegir cualquier combinación de números. Si preguntás qué pasa cuando hay diez botellas y todavía no agregaste ninguna, vas a recibir la misma respuesta de las dos versiones. Si preguntás por el momento exacto en que la cantidad elegida iguala la existencia, las versiones se separan. Acabás de elegir una entrada que aporta información.</p>
+<p>En proyectos con inteligencia artificial vas a encontrar pruebas prolijas, bien nombradas y perfectamente ejecutables que hacen la primera pregunta veinte veces. El modelo vio una función que suma y propuso varios ejemplos donde la suma funciona. Como responsable del producto, te corresponde pensar qué observación distinguiría una implementación útil de otra que se parece mucho y se equivoca justo donde más duele.</p>
+<h3 id="v60-lo-que-una-prueba-necesita-para-poder-discutir-con-el-código">Lo que una prueba necesita para poder discutir con el código</h3>
+<p>En el taller inicial de GIRA hay dos funciones pequeñas. Una determina la nueva cantidad después de pedir una unidad. La otra interpreta una propuesta de interfaz que llega como texto. Empecemos por la primera. En este ejercicio tanto la cantidad como la existencia son números enteros, cero o mayores, y se parte de una cantidad que cabe en la existencia disponible. Para ese dominio, si queda espacio, una pulsación agrega exactamente una unidad. Si alcanzaste el límite, otra pulsación conserva el valor.</p>
+<p>Prestá atención a lo que hicimos antes de tocar Vitest. Definimos qué entradas tienen sentido y qué resultado esperamos. Esta descripción externa nos da un criterio para juzgar la función. En pruebas se usa la palabra oráculo para hablar del mecanismo que permite decidir si el resultado es correcto. Puede ser un ejemplo resuelto a mano, una regla del negocio, una propiedad matemática, el resultado de una implementación independiente o el juicio de una persona con conocimiento del dominio.</p>
+<p>Si el modelo genera una función, la ejecuta y copia cada resultado como valor esperado de su propia prueba, acabás de documentar el comportamiento actual. Eso puede servir cuando querés reorganizar código antiguo y te interesa detectar cualquier cambio accidental. Si intentás demostrar que el código cumple una regla nueva, te conviene disponer de una expectativa que no dependa de lo que haya calculado ese código. El ejemplo del carrito permite resolverla contando con los dedos. En una aplicación de pagos podés preparar un libro de movimientos ficticios y acordar con tesorería qué saldo corresponde a cada caso antes de programar.</p>
+<p>Hay otra decisión que vale la pena explicitar. Si una reserva vence y el inventario baja de dos a una mientras el carrito sigue teniendo dos, estás fuera de las condiciones iniciales del ejercicio. Reducir automáticamente el carrito, conservarlo con una advertencia o bloquear la confirmación son alternativas con consecuencias distintas. Una prueba que espera una de esas decisiones sin hablarlo con producto puede consolidar una política que jamás aprobaste.</p>
+<h3 id="v60-tres-pruebas-que-responden-preguntas-diferentes">Tres pruebas que responden preguntas diferentes</h3>
+<p>La primera pregunta es si la función conserva el límite. Para contestarla alcanza con ejecutar JavaScript. La segunda es si una persona que pulsa el botón ve el estado correcto. Necesitás montar el componente y observar el árbol de elementos de la interfaz. La tercera es si el texto se puede leer sin superponerse cuando el ancho disponible es pequeño. Ahí importa cómo un navegador distribuye espacio y pinta las letras. Si mezclás las tres preguntas en un único recorrido largo, ante una falla te va a costar averiguar dónde empezó.</p>
+<p>Vitest ejecuta los archivos de prueba, organiza los casos, informa los errores y proporciona herramientas para expresar expectativas. Testing Library ofrece maneras de montar y consultar la interfaz a través de características observables. JSDOM implementa en JavaScript numerosas partes de las interfaces que normalmente ofrece un navegador. Es útil para inspeccionar elementos, responder a eventos y actualizar el documento en pruebas de componentes. Para medir la geometría visual de la tarjeta vamos a usar un navegador en el próximo capítulo.</p>
+<p>El taller del Laboratorio ya incluye comprobaciones con las herramientas de Node. Conservá ese punto de partida. En una rama de práctica, desde la carpeta 02-conceptos-locales, agregá las dependencias de desarrollo de este ejemplo si todavía no están instaladas. Usá una versión de Node compatible con las versiones que resuelva tu proyecto y revisá cualquier incompatibilidad en la instalación. La elección queda registrada en el archivo de bloqueo de dependencias.</p>
+<pre class="sh"><code>npm install --save-dev vitest jsdom @testing-library/react @testing-library/dom @testing-library/user-event</code></pre>
+<h3 id="v60-elegir-una-frontera-y-cruzarla-a-propósito">Elegir una frontera y cruzarla a propósito</h3>
+<p>Escribí el siguiente ejemplo en el archivo contrato.vitest.test.ts de la carpeta src. Los números son deliberadamente pequeños. Al encontrar una falla vas a poder explicar cada fila sin mirar la implementación.</p>
+<pre class="ts"><code>import { describe, expect, it } from &#39;vitest&#39;
+import { agregar, validar } from &#39;./contrato&#39;
+
+describe(&#39;Cantidad solicitada&#39;, () =&gt; {
+  it.each([
+    [0, 0, 0],
+    [0, 1, 1],
+    [1, 2, 2],
+    [2, 2, 2],
+  ])(&#39;desde %i con stock %i queda en %i&#39;, (cantidad, stock, final) =&gt; {
+    expect(agregar(cantidad, stock)).toBe(final)
+  })
+})
+
+describe(&#39;Propuesta de interfaz&#39;, () =&gt; {
+  const base = { componente: &#39;Producto&#39;, variante: &#39;compacta&#39; }
+
+  it(&#39;acepta la forma acordada&#39;, () =&gt; {
+    expect(validar(JSON.stringify(base))).toEqual(base)
+  })
+
+  it.each([&#39;stock&#39;, &#39;precio&#39;, &#39;color&#39;])(&#39;rechaza la clave %s&#39;, clave =&gt; {
+    const texto = JSON.stringify({ ...base, [clave]: 1 })
+    expect(() =&gt; validar(texto)).toThrow()
+  })
+})</code></pre>
+<p>La comparación de números puede preguntar si el resultado es exactamente el valor que esperabas. En la comparación de la propuesta querés saber si los datos coinciden, aunque el resultado sea otro objeto creado al leer el texto. Dos objetos con las mismas propiedades pueden ocupar lugares diferentes de memoria. Preguntar si son el mismo objeto daría una respuesta negativa incluso cuando la propuesta fuera impecable. Elegir la comparación correcta exige entender qué representa cada dato.</p>
+<p>En el último grupo, la función que puede lanzar una excepción se entrega envuelta en otra función. Así la herramienta controla el instante en que se ejecuta y puede observar si se produce el error. Si la invocaras primero, la excepción escaparía antes de que la expectativa pudiera examinarla. Fijate también que la entrada sin campos extra está aceptada en una prueba propia. Una función que rechazara absolutamente todo pasaría las tres pruebas negativas y quedaría descubierta por la positiva.</p>
+<p>Corré esta selección desde la carpeta de la aplicación. Elegimos el archivo de manera explícita porque ya existe un ejercicio construido para otro ejecutor.</p>
+<pre class="sh"><code>npx vitest run src/contrato.vitest.test.ts</code></pre>
+<h3 id="v60-cuando-una-prueba-se-pone-verde-demasiado-pronto">Cuando una prueba se pone verde demasiado pronto</h3>
+<p>En tu copia de experimentación, cambiá por un momento la comparación estricta por otra que admita la igualdad. Guardá antes el cambio original para poder recuperarlo sin afectar trabajo ajeno. Volvé a ejecutar las pruebas. Deberías observar dos fallas en las filas con cero sobre cero y dos sobre dos. En las otras dos filas todavía quedaba al menos una unidad. Volvé a la comparación original y repetí. Acabás de realizar una prueba de mutación manual. Introdujiste un defecto conocido para investigar si las comprobaciones lo detectan.</p>
+<p>Ahora inventá una segunda mutación. La función devuelve siempre la cantidad inicial. Conserva el máximo y evita sumar cuando no corresponde, pero vuelve inútil el botón. Las filas donde sí había lugar deberían detectarla. Esta experiencia te muestra por qué conviene formular también una propiedad de progreso. Un sistema que bloquea cualquier acción puede mantener muchas condiciones de seguridad y, al mismo tiempo, impedir que alguien complete su tarea.</p>
+<p>Si querés ampliar el experimento, probá todas las cantidades válidas para existencias entre cero y veinte. En vez de construir una copia de la misma expresión condicional, descomponé el resultado en propiedades. La cantidad nunca disminuye, permanece dentro del máximo, cambia como mucho en uno y, cuando había lugar, aumenta. Estas cuatro observaciones juntas describen con bastante precisión el resultado para enteros. Si la función pudiera devolver fracciones, agregá la condición de integridad.</p>
+<pre class="ts"><code>it(&#39;respeta capacidad y progreso en carritos pequeños&#39;, () =&gt; {
+  for (let stock = 0; stock &lt;= 20; stock++) {
+    for (let previa = 0; previa &lt;= stock; previa++) {
+      const final = agregar(previa, stock)
+      expect(Number.isInteger(final)).toBe(true)
+      expect(final).toBeGreaterThanOrEqual(previa)
+      expect(final).toBeLessThanOrEqual(stock)
+      expect(final - previa).toBeLessThanOrEqual(1)
+      if (previa &lt; stock) expect(final).toBeGreaterThan(previa)
+    }
+  }
+})</code></pre>
+<p>Son doscientas treinta y una combinaciones. Para stock cero hay una cantidad válida. Para stock uno, dos. Para veinte, veintiuna. La suma de los enteros del uno al veintiuno da doscientas treinta y una. La cobertura es exhaustiva dentro del pequeño conjunto elegido. Decir exactamente eso es más útil que afirmar que todas las posibilidades del negocio quedaron cubiertas.</p>
+<h3 id="v60-cómo-observa-una-persona-una-interfaz">Cómo observa una persona una interfaz</h3>
+<p>Abrí el taller. Una persona encuentra un botón para agregar, lo pulsa, cambia de variante y quiere saber si la cantidad elegida se conservó. En ningún momento accede al nombre de la variable de estado. Tal vez mañana decidas trasladar ese dato a un contexto compartido o reemplazar dos estados locales por una función reductora. Si la experiencia permanece estable, sería deseable que la prueba siguiera pasando.</p>
+<p>Creá Taller.test.tsx en src. El comentario de la primera línea selecciona el documento simulado para este archivo. La limpieza después de cada prueba permite que la siguiente encuentre una pantalla nueva. El usuario simulado coordina los eventos de una interacción. Esperamos cada pulsación porque una acción puede necesitar varios pasos antes de terminar.</p>
+<pre class="tsx"><code>// @vitest-environment jsdom
+import { afterEach, expect, it } from &#39;vitest&#39;
+import { cleanup, render, screen } from &#39;@testing-library/react&#39;
+import userEvent from &#39;@testing-library/user-event&#39;
+import Taller from &#39;./Taller&#39;
+
+afterEach(cleanup)
+
+it(&#39;conserva la cantidad al destacar y detiene la compra en dos&#39;, async () =&gt; {
+  const persona = userEvent.setup()
+  render(&lt;Taller /&gt;)
+  const boton = (name: string) =&gt; screen.getByRole(&#39;button&#39;, {name})
+  await persona.click(boton(&#39;Agregar&#39;))
+  await persona.click(boton(&#39;Destacado&#39;))
+  expect(screen.getByText(&#39;En carrito: 1 de 2&#39;)).toBeTruthy()
+  await persona.click(boton(&#39;Agregar&#39;))
+  expect(screen.getByText(&#39;En carrito: 2 de 2&#39;)).toBeTruthy()
+  expect(boton(&#39;Máximo alcanzado&#39;).hasAttribute(&#39;disabled&#39;)).toBe(true)
+})
+
+it(&#39;retira la vista previa si la propuesta pretende elegir stock&#39;, async () =&gt; {
+  const persona = userEvent.setup()
+  render(&lt;Taller /&gt;)
+  screen.getByRole(&#39;button&#39;, {name: &#39;Agregar&#39;})
+  await persona.click(screen.getByRole(&#39;button&#39;, {name: &#39;Stock inventado&#39;}))
+  expect(screen.queryByRole(&#39;button&#39;, {name: &#39;Agregar&#39;})).toBeNull()
+  expect(screen.getByText(/Campos fuera del contrato: stock/)).toBeTruthy()
+  await persona.click(screen.getByRole(&#39;button&#39;, {name: &#39;Catálogo&#39;}))
+  screen.getByRole(&#39;button&#39;, {name: &#39;Agregar&#39;})
+})</code></pre>
+<p>La consulta que empieza por get espera encontrar un único elemento ya presente y falla si encuentra cero o más de uno. Una consulta que empieza por query permite examinar la ausencia. Una que empieza por find espera la aparición del elemento de manera asíncrona, algo útil cuando la interfaz aguarda una consulta. Si aparece una falla por coincidencia múltiple, leela antes de agregar un índice arbitrario. El taller tiene dos regiones de estado, una para la propuesta y otra para la cantidad. Una consulta que busque cualquier estado sin identificar la parte de la página puede confundir ambas.</p>
+<pre class="sh"><code>npx vitest run src/contrato.vitest.test.ts src/Taller.test.tsx</code></pre>
+<p>La prueba observa el atributo de inhabilitación en un botón nativo. Si el equipo cambia el componente por un enlace con apariencia de botón, la consulta por rol puede señalar el cambio. Si lo reemplaza por un elemento genérico con un rol agregado a mano, todavía habría que comprobar teclado, foco y conducta efectiva. Para una revisión más estricta, verificá también que el control sea un botón nativo cuando ese sea un requisito del sistema.</p>
+<h3 id="v60-la-tarde-en-que-el-modelo-respondió-dos-veces">La tarde en que el modelo respondió dos veces</h3>
+<p>Extendamos mentalmente el taller. La persona escribe «quiero comparar bebidas» y llega una propuesta compacta. Un segundo después cambia de intención y escribe «mostrame solo la limonada». La respuesta para destacar puede llegar antes que la de comparación. Si el código adopta cada respuesta apenas llega, una consulta vieja termina controlando la interfaz. La aplicación procesó dos respuestas válidas y aun así falló la experiencia.</p>
+<p>Para probar esa situación necesitás controlar el orden de resolución. Una pausa elegida al azar según el rendimiento de tu computadora provoca pruebas inestables. Podés representar cada consulta con una promesa cuya resolución queda en tus manos. La segunda se completa primero, comprobás que la presentación elegida sea amplia y recién después permitís que termine la primera. El resultado final debe seguir siendo amplio.</p>
+<p>En un proyecto real, sustituiría el servicio que habla con el modelo por una función de prueba que devuelva esas dos promesas. Mantendría el validador verdadero y la lógica que compara identificadores de solicitud. Si reemplazás por un doble precisamente la parte que podría aceptar una respuesta vieja, te quedás sin la oportunidad de detectar el defecto. El límite entre lo que simulás y lo que dejás funcionar determina cuánto aprendés del experimento.</p>
+<p>Esta separación sirve también para cuidar el presupuesto. Podés probar cientos de entradas grabadas y ficticias sin llamar a un proveedor. Para saber si un modelo reconoce bien la intención de distintas personas, necesitás otro experimento, con entradas representativas, resultados esperados, configuración registrada y una medida de calidad. En el volumen II trabajaste la evaluación de respuestas. Acá la estamos colocando al lado de la prueba determinista del componente. Si el modelo propone una variante incorrecta y el componente la representa fielmente, la prueba de React puede pasar mientras el conjunto de evaluación revela una pérdida de calidad.</p>
+<h3 id="v60-encargo-de-revisión-y-salida-del-taller">Encargo de revisión y salida del taller</h3>
+<blockquote>
+<p>Leé el contrato y el componente. Elegí una falla que pueda pasar inadvertida aunque el recorrido normal funcione. Antes de modificar archivos, escribí la entrada, el resultado esperado y la razón de negocio que sostiene esa expectativa. Prepará una prueba mínima y explicá qué defecto deliberado la haría fallar. Separá los resultados de pruebas locales, navegador y evaluación de modelo. Usá datos ficticios y mantené las llamadas externas desactivadas.</p>
+</blockquote>
+<p>Cuando recibas el resultado, buscá un caso donde el agente haya confiado en la implementación para decidir qué debía suceder. Un ejemplo sería comprobar que el máximo es el valor que otra función de la misma aplicación acaba de calcular con la misma regla. Pedile que resuelva a mano un caso pequeño. Después pedile que agregue uno donde el resultado correcto sea diferente. Esa combinación suele revelar respuestas codificadas para un único ejemplo.</p>
+<p>Guardá como evidencia la salida de la prueba fallida durante la mutación, el motivo por el cual esa falla tiene sentido y la ejecución correcta después de retirar la mutación. Para tu portfolio, el contraste entre ambas ejecuciones explica algo difícil de mostrar con un porcentaje de cobertura. Tu prueba tiene sensibilidad frente a un defecto que le importa a alguien. En la próxima práctica vamos a verificar qué ve esa persona cuando abre el mismo recorrido en una pantalla de teléfono.</p>
+<h3 id="v60-lectura-técnica-complementaria">Lectura técnica complementaria</h3>
+<p><a href="https://vitest.dev/guide/environment">Entornos de Vitest</a> · <a href="https://testing-library.com/docs/react-testing-library/setup/">Preparación de React Testing Library</a> · <a href="https://testing-library.com/docs/queries/about/">Cómo elegir una consulta</a></p>
