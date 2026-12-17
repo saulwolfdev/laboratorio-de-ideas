@@ -99,3 +99,7 @@ const profile=page.replace(/<title>.*?<\/title>/,'<title>Norte Tecnológico · L
   .replace(/<main[\s\S]*?<\/main>/,()=>'<main class="wrap north">'+north+'</main>')
 writeFileSync('dist/norte-tecnologico.html',profile)
 for(const name of ['perfil.svg','arquitectura.svg']) copyFileSync('norte-tecnologico/'+name,'dist/'+name)
+
+const workshop = readFileSync('volumen-3/contenido.html','utf8')
+writeFileSync('dist/volumen-3.html',page.replace(/<title>.*?<\/title>/,'<title>Volumen III · Frontend Product Engineering con IA</title>')
+  .replace(/<main[\s\S]*?<\/main>/,()=>'<main class="wrap north workshop">'+workshop+'</main>'))

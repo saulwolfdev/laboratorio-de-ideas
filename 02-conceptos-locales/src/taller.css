@@ -1,0 +1,13 @@
+.tallerGira{max-width:780px;overflow-wrap:anywhere}
+.tallerGira a{color:inherit;text-decoration:underline}
+.tallerGira textarea{display:block;width:100%;font:1rem/1.6 monospace}
+.tallerGira summary{cursor:pointer}
+[data-gira]{--lima:#bef264;--bosque:#24532a;--papel:#fafaf5;--carbon:#161b17;
+  --superficie:var(--carbon);--texto:var(--papel);--accion:var(--lima);--sobre-accion:var(--carbon)}
+[data-gira=dia]{--superficie:var(--papel);--texto:var(--carbon);--accion:var(--bosque);--sobre-accion:var(--papel)}
+.tallerGira .fichaGira{display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:var(--superficie);color:var(--texto);padding:18px;border:1px solid;border-radius:16px}
+.fichaGira strong{flex:1 1 13rem;min-width:0}
+.fichaGira.amplia strong{flex-basis:100%;font-size:1.55rem;line-height:1.25}
+.tallerGira .fichaGira button{background:var(--accion);color:var(--sobre-accion);border:1px solid transparent;font-weight:700}
+.tallerGira .fichaGira button:disabled{background:transparent;color:inherit;border-color:currentColor;cursor:default}
+.fichaGira button:focus-visible{outline:3px solid var(--texto);outline-offset:3px}

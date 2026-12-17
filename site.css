@@ -128,3 +128,13 @@ html.dark{--ink:#f2f3f8;--blue:#98adff;--line:#343947;--muted:#b4baca;--panel:#1
 .vol{margin:38px 0 15px;letter-spacing:-.035em;font-size:clamp(23px,3vw,29px);line-height:1.2}
 .entry{margin:0 0 20px}.entry a{color:var(--blue);font-weight:600;line-height:2}
 @media(max-width:590px){.hero .listen{display:inline-block;margin:1rem 1rem 0 0}.hero .cta{display:block;width:max-content}.heading h2{font-size:29px}}
+
+.workshop{overflow-wrap:anywhere;font-size:1.1rem;line-height:1.72}
+.workshop h1{font-size:clamp(32px,5vw,56px);line-height:1.1;letter-spacing:-.04em}
+.workshop li{margin-bottom:.75rem}
+.workshop li::marker{color:var(--blue);font-weight:bold}
+.workshop blockquote{margin:1rem 0;border-left:3px solid var(--blue);padding-left:1rem}
+.workshop pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.workshop td,.workshop th{min-width:0}
+.workshop a{text-decoration:underline}
+.workshop #taller{display:block;scroll-margin-top:50px}

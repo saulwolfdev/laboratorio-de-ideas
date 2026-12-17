@@ -1,5 +1,8 @@
 # Laboratorio de ideas
 
+[Volumen III · Programa y taller de GIRA](volumen-3/)
+
+
 [Inicio](https://laboratorio-de-ideas.netlify.app/) · [Norte Tecnológico](norte-tecnologico/) · [Libro](introduccion-a-la-ia/) · [105 gráficos](introduccion-a-la-ia/Graficos.md) · [85 sesiones](https://laboratorio-de-ideas.netlify.app/#escuchar)
 
 ## Ruta de lectura y práctica

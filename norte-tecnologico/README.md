@@ -1,5 +1,8 @@
 # Norte Tecnológico
 
+[Volumen III · Programa y taller de GIRA](../volumen-3/)
+
+
 ## UX/UI con IA · Product Designer con IA · Frontend con IA
 
 Diseño de producto, React y arquitectura de aplicaciones inteligentes. El objetivo es poder seguir una decisión desde la necesidad de la persona hasta el dato que la interfaz presenta, explicar cómo se obtuvo y demostrar qué ocurre cuando falla.
