@@ -1,7 +1,8 @@
 [build]
   base = "."
-  command = "node build.mjs && npm --prefix 02-conceptos-locales install --no-audit --no-fund && npm --prefix 02-conceptos-locales run build -- --base=/practica/ --outDir=../dist/practica"
+  command = "node build.mjs && python -m pip install -q -r requirements.txt && python narrar.py && npm --prefix 02-conceptos-locales install --no-audit --no-fund && npm --prefix 02-conceptos-locales run build -- --base=/practica/ --outDir=../dist/practica"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "22"
+  PYTHON_VERSION = "3.12"

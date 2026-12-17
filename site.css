@@ -124,3 +124,7 @@ html.dark{--ink:#f2f3f8;--blue:#98adff;--line:#343947;--muted:#b4baca;--panel:#1
 @media(max-width:840px){.dark nav a:first-child{background:var(--panel)}}
 @media(max-width:410px){.top .brand{font-size:17px;gap:5px}.brand svg{width:25px}.git{font-size:13px}}
 @media(max-width:365px){.top .brand{font-size:16px}.site-tools{gap:6px}.brand svg{display:none}}
+
+.vol{margin:38px 0 15px;letter-spacing:-.035em;font-size:clamp(23px,3vw,29px);line-height:1.2}
+.entry{margin:0 0 20px}.entry a{color:var(--blue);font-weight:600;line-height:2}
+@media(max-width:590px){.hero .listen{display:inline-block;margin:1rem 1rem 0 0}.hero .cta{display:block;width:max-content}.heading h2{font-size:29px}}

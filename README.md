@@ -1,6 +1,6 @@
 # Laboratorio de ideas
 
-[Inicio](https://laboratorio-de-ideas.netlify.app/) · [Norte Tecnológico](norte-tecnologico/) · [Libro](introduccion-a-la-ia/) · [60 gráficos](introduccion-a-la-ia/Graficos.md) · [40 sesiones](https://laboratorio-de-ideas.netlify.app/#escuchar)
+[Inicio](https://laboratorio-de-ideas.netlify.app/) · [Norte Tecnológico](norte-tecnologico/) · [Libro](introduccion-a-la-ia/) · [105 gráficos](introduccion-a-la-ia/Graficos.md) · [85 sesiones](https://laboratorio-de-ideas.netlify.app/#escuchar)
 
 ## Ruta de lectura y práctica
 
@@ -21,15 +21,39 @@ Cada capítulo combina teoría, ejemplos y una práctica. La última columna ind
 | XI | [Contexto y diseño](introduccion-a-la-ia/Norte-11.md) | Traducir requisitos de interfaz a pruebas observables. |
 | XII | [Ingeniería de producto](introduccion-a-la-ia/Norte-12.md) | Defender una arquitectura de frontend con IA en una entrevista. |
 
+## Volumen II · Ingeniería de aplicaciones con IA
+
+[Índice de lectura](https://laboratorio-de-ideas.netlify.app/#volumen-2) · [Método transferible](norte-tecnologico/) · [Lumbre en React](02-conceptos-locales/src/lumbre/)
+
+- [Capítulo XIII · Modelos locales e inferencia con Ollama](introduccion-a-la-ia/Norte-13.md)
+- [Capítulo XIV · MongoDB, documentos y búsqueda vectorial](introduccion-a-la-ia/Norte-14.md)
+- [Capítulo XV · RAG avanzado con MongoDB y Next.js](introduccion-a-la-ia/Norte-15.md)
+- [Capítulo XVI · Ingeniería de contexto y prompts para producto](introduccion-a-la-ia/Norte-16.md)
+- [Capítulo XVII · Agentes, herramientas y planificación en TypeScript](introduccion-a-la-ia/Norte-17.md)
+- [Capítulo XVIII · Cliente y servidor MCP con Node.js](introduccion-a-la-ia/Norte-18.md)
+- [Capítulo XIX · Sistemas multiagente y decisiones en equipo](introduccion-a-la-ia/Norte-19.md)
+- [Capítulo XX · Skills, memoria y reglas reutilizables](introduccion-a-la-ia/Norte-20.md)
+- [Capítulo XXI · Automatización con Node.js, webhooks y n8n](introduccion-a-la-ia/Norte-21.md)
+- [Capítulo XXII · Privacidad, permisos y supervisión humana](introduccion-a-la-ia/Norte-22.md)
+- [Capítulo XXIII · Evaluación de IA y experiencia de uso](introduccion-a-la-ia/Norte-23.md)
+- [Capítulo XXIV · Observabilidad y comunicación entre agentes](introduccion-a-la-ia/Norte-24.md)
+- [Capítulo XXV · Del sistema de diseño a React con IA](introduccion-a-la-ia/Norte-25.md)
+- [Capítulo XXVI · Cloud, entrega continua y recuperación](introduccion-a-la-ia/Norte-26.md)
+- [Capítulo XXVII · Lumbre · Proyecto de UX, producto y frontend con IA](introduccion-a-la-ia/Norte-27.md)
+
 ## Ejemplos ejecutables
+
+- [Lumbre](https://laboratorio-de-ideas.netlify.app/practica/?lumbre) · Probá el mismo contrato con respuestas de distintos asistentes.
 
 - [Conceptos locales](02-conceptos-locales/) · Cinco simulaciones en React y TypeScript.
 - [React + LLM + MCP](01-react-llm-mcp/) · Integración avanzada con backend local y clave de API.
+
+[15 ejemplos ejecutables con Node y TypeScript](introduccion-a-la-ia/laboratorios/) · [Cliente y servidor MCP](introduccion-a-la-ia/laboratorios/mcp/)
 
 ## Publicación
 
 Netlify utiliza el comando de [netlify.toml](netlify.toml) desde la raíz. La compilación de los ejemplos locales queda en la carpeta de práctica. La integración con una clave privada se ejecuta en tu equipo.
 
-Para verificar el portal de lectura con Node.js 22 o posterior, ejecutá `node build.mjs` y luego `node test-lectura.mjs`. La prueba simula la voz del navegador y verifica la carga, pausa, reanudación y reinicio de cada sesión. La reproducción audible depende de las voces del dispositivo.
+Para verificar el portal con Node 22.18 o posterior, ejecutá `node build.mjs` y `node test-volumen-ii.mjs`. Para crear los MP3 masculinos con eSpeak NG y LAME, instalá las dependencias de requirements.txt en un entorno de Python 3.12 y ejecutá `python narrar.py`. El reproductor usa archivos de audio nativos y guarda el segundo de cada sesión en el navegador. La lectura integrada del HTML sin conexión depende de las voces locales.
 
 El progreso se guarda en el almacenamiento local del navegador. No se sincroniza entre equipos.

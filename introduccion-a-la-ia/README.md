@@ -1,6 +1,6 @@
 # Introducción a la IA
 
-[Ver los 60 gráficos](Graficos.md) · [Abrir galería web](https://laboratorio-de-ideas.netlify.app/graficos)
+[Ver los 105 gráficos](Graficos.md) · [Abrir galería web](https://laboratorio-de-ideas.netlify.app/graficos)
 
 Norte Tecnológico · IA aplicada a React, diseño de interfaces y arquitectura de producto.
 
@@ -18,6 +18,25 @@ Norte Tecnológico · IA aplicada a React, diseño de interfaces y arquitectura 
 - [Capítulo X · Agentes, skills, memoria y orquestación](Norte-10.md)
 - [Capítulo XI · Prompts, contexto y automatización del diseño](Norte-11.md)
 - [Capítulo XII · Arquitectura de producto con React e IA](Norte-12.md)
+
+## Volumen II · Ingeniería de aplicaciones con IA
+
+- [Capítulo XIII · Modelos locales e inferencia con Ollama](Norte-13.md)
+- [Capítulo XIV · MongoDB, documentos y búsqueda vectorial](Norte-14.md)
+- [Capítulo XV · RAG avanzado con MongoDB y Next.js](Norte-15.md)
+- [Capítulo XVI · Ingeniería de contexto y prompts para producto](Norte-16.md)
+- [Capítulo XVII · Agentes, herramientas y planificación en TypeScript](Norte-17.md)
+- [Capítulo XVIII · Cliente y servidor MCP con Node.js](Norte-18.md)
+- [Capítulo XIX · Sistemas multiagente y decisiones en equipo](Norte-19.md)
+- [Capítulo XX · Skills, memoria y reglas reutilizables](Norte-20.md)
+- [Capítulo XXI · Automatización con Node.js, webhooks y n8n](Norte-21.md)
+- [Capítulo XXII · Privacidad, permisos y supervisión humana](Norte-22.md)
+- [Capítulo XXIII · Evaluación de IA y experiencia de uso](Norte-23.md)
+- [Capítulo XXIV · Observabilidad y comunicación entre agentes](Norte-24.md)
+- [Capítulo XXV · Del sistema de diseño a React con IA](Norte-25.md)
+- [Capítulo XXVI · Cloud, entrega continua y recuperación](Norte-26.md)
+- [Capítulo XXVII · Lumbre · Proyecto de UX, producto y frontend con IA](Norte-27.md)
+
 - [Descargar el libro para Apple Books (EPUB)](https://raw.githubusercontent.com/saulwolfdev/laboratorio-de-ideas/main/introduccion-a-la-ia/Norte-Tecnologico.epub)
 - [Lector HTML con ejercicios y síntesis de voz](Norte-Tecnologico.html). Descargá el archivo y abrilo en un navegador compatible. La vista de código de GitHub no ejecuta el lector.
 
@@ -25,7 +44,7 @@ Norte Tecnológico · IA aplicada a React, diseño de interfaces y arquitectura 
 
 En Configuración → Accesibilidad → Lectura y voz activá **Leer pantalla**. Abrí una sesión en Safari y deslizá dos dedos desde el borde superior hacia abajo. También podés pedirle a Siri «Leé la pantalla en voz alta». [Guía de Apple](https://support.apple.com/es-lamr/guide/iphone/iph96b214f0/ios).
 
-Las sesiones son texto para la voz del dispositivo. Omiten código, tablas, mapas y bibliografía. Para los ejercicios visuales consultá los capítulos completos. Duraciones estimadas a 160 palabras por minuto.
+La web reproduce MP3 con voz masculina sintética. Los enlaces de esta lista abren las transcripciones. Omiten código, tablas, mapas y bibliografía. Para los ejercicios visuales consultá los capítulos completos. Duraciones estimadas a 160 palabras por minuto.
 
 ### Capítulo 1
 
@@ -88,7 +107,99 @@ Las sesiones son texto para la voz del dispositivo. Omiten código, tablas, mapa
 - [39 · Cómo diseñar un BFF que podamos explicar con un contrato](escucha/39.txt) · 14 min
 - [40 · Llevar el aprendizaje a GIRA y dejar caer dos servicios a propósito](escucha/40.txt) · 22 min
 
+### Capítulo XIII
+
+- [41 · Dos personas, un mismo botón y dos trabajos distintos](escucha/41.txt) · 18 min
+- [42 · Una computadora que también tiene que dibujar la pantalla](escucha/42.txt) · 17 min
+- [43 · Quién es dueño de la respuesta cuando cambia el pedido](escucha/43.txt) · 16 min
+
+### Capítulo XIV
+
+- [44 · Escuchá cómo piden una pantalla](escucha/44.txt) · 16 min
+- [45 · Guardar, editar y encontrar sin inteligencia artificial](escucha/45.txt) · 17 min
+- [46 · Construí un índice vectorial en Atlas](escucha/46.txt) · 20 min
+
+### Capítulo XV
+
+- [47 · La frase que cambió el sentido de una pantalla](escucha/47.txt) · 16 min
+- [48 · Combinar listas sin confundir sus puntajes](escucha/48.txt) · 16 min
+- [49 · Cuándo necesitás seguir relaciones con GraphRAG](escucha/49.txt) · 21 min
+
+### Capítulo XVI
+
+- [50 · Una palabra que cambia la pantalla](escucha/50.txt) · 16 min
+- [51 · Decidir qué entra en la consulta](escucha/51.txt) · 15 min
+- [52 · Una interfaz que permite cambiar de opinión](escucha/52.txt) · 21 min
+
+### Capítulo XVII
+
+- [53 · El comprobante que se pierde al cerrar la ventana](escucha/53.txt) · 16 min
+- [54 · Plan and Solve para preparar una búsqueda](escucha/54.txt) · 16 min
+- [55 · Darle forma a una ejecución que puede interrumpirse](escucha/55.txt) · 21 min
+
+### Capítulo XVIII
+
+- [56 · Dos buscadores para el mismo equipo](escucha/56.txt) · 16 min
+- [57 · El contrato que vamos a compartir](escucha/57.txt) · 15 min
+- [58 · Llevar la evidencia a una interfaz de React](escucha/58.txt) · 21 min
+
+### Capítulo XIX
+
+- [59 · El restaurante que seguía recibiendo pedidos](escucha/59.txt) · 17 min
+- [60 · Qué significa estar de acuerdo](escucha/60.txt) · 16 min
+- [61 · Diseñar una pantalla que conserve el desacuerdo](escucha/61.txt) · 19 min
+
+### Capítulo XX
+
+- [62 · Una preferencia que viajó demasiado lejos](escucha/62.txt) · 15 min
+- [63 · Qué tipo de memoria necesita un diseñador](escucha/63.txt) · 16 min
+- [64 · Habilidades que llaman a otras habilidades](escucha/64.txt) · 21 min
+
+### Capítulo XXI
+
+- [65 · Los ocho píxeles que nadie volvió a mirar](escucha/65.txt) · 16 min
+- [66 · Un programa de Node que decide qué revisar](escucha/66.txt) · 15 min
+- [67 · Qué ve la persona que tiene que decidir](escucha/67.txt) · 21 min
+
+### Capítulo XXII
+
+- [68 · La captura que nadie quería compartir](escucha/68.txt) · 16 min
+- [69 · Qué puede decidir el asistente](escucha/69.txt) · 17 min
+- [70 · Qué queda después de cerrar la ventana](escucha/70.txt) · 20 min
+
+### Capítulo XXIII
+
+- [71 · Ocho personas eligieron la misma pantalla](escucha/71.txt) · 19 min
+- [72 · Evaluar lo que Lumbre se animó a decir](escucha/72.txt) · 17 min
+- [73 · Cambiar de modelo sin perder la comparación](escucha/73.txt) · 17 min
+
+### Capítulo XXIV
+
+- [74 · La espera que desapareció de los informes](escucha/74.txt) · 17 min
+- [75 · Encargar una revisión mediante A2A](escucha/75.txt) · 16 min
+- [76 · Qué hace el equipo cuando la señal cambia](escucha/76.txt) · 19 min
+
+### Capítulo XXV
+
+- [77 · El minuto que se perdió después del clic](escucha/77.txt) · 16 min
+- [78 · Ensayar respuestas imposibles antes de dibujarlas](escucha/78.txt) · 15 min
+- [79 · Storybook como mesa de revisión compartida](escucha/79.txt) · 20 min
+
+### Capítulo XXVI
+
+- [80 · Un enlace cambia el encargo](escucha/80.txt) · 16 min
+- [81 · Empaquetar una versión que puedas reconocer](escucha/81.txt) · 16 min
+- [82 · Construir una sola vez y pedir evidencia en cada cambio](escucha/82.txt) · 21 min
+
+### Capítulo XXVII
+
+- [83 · Seguí el viaje de un componente](escucha/83.txt) · 17 min
+- [84 · Recuperar la pieza correcta y poder demostrarlo](escucha/84.txt) · 15 min
+- [85 · Cuánto aporta la IA cuando el catálogo ya funciona](escucha/85.txt) · 20 min
+
 ## Práctica
+
+- [Lumbre · Asistentes intercambiables](../02-conceptos-locales/src/lumbre/)
 
 - [React, LLM y MCP](../01-react-llm-mcp/)
 - [Conceptos locales](../02-conceptos-locales/)

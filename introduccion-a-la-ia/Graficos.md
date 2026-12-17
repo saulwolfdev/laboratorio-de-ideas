@@ -65,6 +65,52 @@
 - [59 · Cuando un servicio falla](#figura-59)
 - [60 · Una demo para una entrevista](#figura-60)
 
+- [61 · ¿Local a qué proceso?](#figura-61)
+- [62 · Presupuesto de memoria](#figura-62)
+- [63 · Una respuesta llega tarde](#figura-63)
+- [64 · Anatomía de una ficha](#figura-64)
+- [65 · De la frase al vector](#figura-65)
+- [66 · La lista que vuelve a React](#figura-66)
+- [67 · Un fragmento recuperable](#figura-67)
+- [68 · Dos maneras de buscar](#figura-68)
+- [69 · ¿Se sostiene la respuesta?](#figura-69)
+- [70 · Qué necesita el asistente](#figura-70)
+- [71 · Lo que permite un contrato](#figura-71)
+- [72 · Una comparación justa](#figura-72)
+- [73 · Qué puede hacer un agente](#figura-73)
+- [74 · Planificar o volver a observar](#figura-74)
+- [75 · Límite de una ejecución](#figura-75)
+- [76 · Quién participa en MCP](#figura-76)
+- [77 · Consultar un componente](#figura-77)
+- [78 · Cuando falta la conexión](#figura-78)
+- [79 · Tres revisiones de una pantalla](#figura-79)
+- [80 · Acuerdo y evidencia](#figura-80)
+- [81 · Un desacuerdo visible](#figura-81)
+- [82 · Una habilidad reutilizable](#figura-82)
+- [83 · Memoria con procedencia](#figura-83)
+- [84 · Recuperar una regla guardada](#figura-84)
+- [85 · Del evento a la aplicación](#figura-85)
+- [86 · El mismo aviso dos veces](#figura-86)
+- [87 · Qué conservar al usar n8n](#figura-87)
+- [88 · Viaje de una captura](#figura-88)
+- [89 · Una confirmación tiene alcance](#figura-89)
+- [90 · Qué queda tras cerrar la vista](#figura-90)
+- [91 · Un caso de evaluación](#figura-91)
+- [92 · Dónde se perdió la respuesta](#figura-92)
+- [93 · Comparar dos versiones](#figura-93)
+- [94 · Una tarea entre servicios](#figura-94)
+- [95 · Qué observar en A2A](#figura-95)
+- [96 · Eventos que llegan al revés](#figura-96)
+- [97 · Del diseño al componente](#figura-97)
+- [98 · Identidad en una interfaz de IA](#figura-98)
+- [99 · Una diferencia en Storybook](#figura-99)
+- [100 · Piezas que se pueden cambiar](#figura-100)
+- [101 · Ruta de una entrega](#figura-101)
+- [102 · Una versión se degrada](#figura-102)
+- [103 · Una pregunta por disciplina](#figura-103)
+- [104 · Ruta de una recomendación](#figura-104)
+- [105 · El ensayo de portabilidad](#figura-105)
+
 ## Figura 01
 
 **Tu recorrido profesional**
@@ -544,4 +590,364 @@ Si falla la interpretación, quedan los filtros manuales. Si falla el catálogo,
 ![Mostrá el problema original, una decisión técnica y evidencia que permita verificar el cambio.](graficos/60.svg)
 
 Mostrá el problema original, una decisión técnica y evidencia que permita verificar el cambio.
+
+## Figura 61
+
+**¿Local a qué proceso?**
+
+![La dirección de retorno pertenece al proceso que hace la llamada al modelo.](graficos/61.svg)
+
+La dirección de retorno pertenece al proceso que hace la llamada al modelo.
+
+## Figura 62
+
+**Presupuesto de memoria**
+
+![Probá el modelo con las aplicaciones que usa el equipo durante una jornada normal.](graficos/62.svg)
+
+Probá el modelo con las aplicaciones que usa el equipo durante una jornada normal.
+
+## Figura 63
+
+**Una respuesta llega tarde**
+
+![Una respuesta antigua debe respetar la elección manual más reciente.](graficos/63.svg)
+
+Una respuesta antigua debe respetar la elección manual más reciente.
+
+## Figura 64
+
+**Anatomía de una ficha**
+
+![Una imagen parecida puede pertenecer a una versión que ya se retiró.](graficos/64.svg)
+
+Una imagen parecida puede pertenecer a una versión que ya se retiró.
+
+## Figura 65
+
+**De la frase al vector**
+
+![El texto del catálogo y la consulta necesitan representaciones compatibles.](graficos/65.svg)
+
+El texto del catálogo y la consulta necesitan representaciones compatibles.
+
+## Figura 66
+
+**La lista que vuelve a React**
+
+![Una lista vacía debe distinguirse de una consulta fallida.](graficos/66.svg)
+
+Una lista vacía debe distinguirse de una consulta fallida.
+
+## Figura 67
+
+**Un fragmento recuperable**
+
+![Recortar la excepción puede invertir el significado de la recomendación.](graficos/67.svg)
+
+Recortar la excepción puede invertir el significado de la recomendación.
+
+## Figura 68
+
+**Dos maneras de buscar**
+
+![Guardá el origen de cada coincidencia para entender por qué entró en el contexto.](graficos/68.svg)
+
+Guardá el origen de cada coincidencia para entender por qué entró en el contexto.
+
+## Figura 69
+
+**¿Se sostiene la respuesta?**
+
+![Una fuente cercana por tema puede ser insuficiente para justificar una decisión.](graficos/69.svg)
+
+Una fuente cercana por tema puede ser insuficiente para justificar una decisión.
+
+## Figura 70
+
+**Qué necesita el asistente**
+
+![Llevá estos tres elementos a una sesión nueva y observá qué cambia.](graficos/70.svg)
+
+Llevá estos tres elementos a una sesión nueva y observá qué cambia.
+
+## Figura 71
+
+**Lo que permite un contrato**
+
+![El formato es una primera prueba. La utilidad se revisa contra el pedido.](graficos/71.svg)
+
+El formato es una primera prueba. La utilidad se revisa contra el pedido.
+
+## Figura 72
+
+**Una comparación justa**
+
+![Cambiar el modelo junto con el contexto impide atribuir una mejora a uno solo.](graficos/72.svg)
+
+Cambiar el modelo junto con el contexto impide atribuir una mejora a uno solo.
+
+## Figura 73
+
+**Qué puede hacer un agente**
+
+![El programa decide qué propuesta puede convertirse en una acción.](graficos/73.svg)
+
+El programa decide qué propuesta puede convertirse en una acción.
+
+## Figura 74
+
+**Planificar o volver a observar**
+
+![Una observación reciente puede dejar sin efecto un plan bien formado.](graficos/74.svg)
+
+Una observación reciente puede dejar sin efecto un plan bien formado.
+
+## Figura 75
+
+**Límite de una ejecución**
+
+![Detenerse debe dejar suficiente información para que una persona pueda continuar.](graficos/75.svg)
+
+Detenerse debe dejar suficiente información para que una persona pueda continuar.
+
+## Figura 76
+
+**Quién participa en MCP**
+
+![Un servidor puede ofrecer acceso al catálogo sin conocer el diseño de la pantalla.](graficos/76.svg)
+
+Un servidor puede ofrecer acceso al catálogo sin conocer el diseño de la pantalla.
+
+## Figura 77
+
+**Consultar un componente**
+
+![La interfaz puede conservar su contrato aunque cambie el servicio.](graficos/77.svg)
+
+La interfaz puede conservar su contrato aunque cambie el servicio.
+
+## Figura 78
+
+**Cuando falta la conexión**
+
+![Si no hay datos verificables, hacé visible qué decisión queda pendiente.](graficos/78.svg)
+
+Si no hay datos verificables, hacé visible qué decisión queda pendiente.
+
+## Figura 79
+
+**Tres revisiones de una pantalla**
+
+![Repartir preguntas permite distinguir lo que cada revisión puede demostrar.](graficos/79.svg)
+
+Repartir preguntas permite distinguir lo que cada revisión puede demostrar.
+
+## Figura 80
+
+**Acuerdo y evidencia**
+
+![Tres agentes pueden repetir el mismo error si comparten un dato desactualizado.](graficos/80.svg)
+
+Tres agentes pueden repetir el mismo error si comparten un dato desactualizado.
+
+## Figura 81
+
+**Un desacuerdo visible**
+
+![Una decisión registrada permite revisar el caso si cambia la evidencia.](graficos/81.svg)
+
+Una decisión registrada permite revisar el caso si cambia la evidencia.
+
+## Figura 82
+
+**Una habilidad reutilizable**
+
+![Una habilidad útil incluye una condición concreta para detenerse.](graficos/82.svg)
+
+Una habilidad útil incluye una condición concreta para detenerse.
+
+## Figura 83
+
+**Memoria con procedencia**
+
+![La preferencia de un proyecto puede ser inadecuada para el siguiente.](graficos/83.svg)
+
+La preferencia de un proyecto puede ser inadecuada para el siguiente.
+
+## Figura 84
+
+**Recuperar una regla guardada**
+
+![Una preferencia histórica necesita ceder ante una decisión actual explícita.](graficos/84.svg)
+
+Una preferencia histórica necesita ceder ante una decisión actual explícita.
+
+## Figura 85
+
+**Del evento a la aplicación**
+
+![Registrar qué evento llegó permite explicar el trabajo que se disparó.](graficos/85.svg)
+
+Registrar qué evento llegó permite explicar el trabajo que se disparó.
+
+## Figura 86
+
+**El mismo aviso dos veces**
+
+![La entrega repetida de una notificación debería conservar un solo efecto.](graficos/86.svg)
+
+La entrega repetida de una notificación debería conservar un solo efecto.
+
+## Figura 87
+
+**Qué conservar al usar n8n**
+
+![El flujo visual puede cambiar sin cambiar la definición de éxito del producto.](graficos/87.svg)
+
+El flujo visual puede cambiar sin cambiar la definición de éxito del producto.
+
+## Figura 88
+
+**Viaje de una captura**
+
+![Reducir lo que se comparte empieza por la selección que ofrece la pantalla.](graficos/88.svg)
+
+Reducir lo que se comparte empieza por la selección que ofrece la pantalla.
+
+## Figura 89
+
+**Una confirmación tiene alcance**
+
+![Una autorización anterior puede perder vigencia si cambia el contenido.](graficos/89.svg)
+
+Una autorización anterior puede perder vigencia si cambia el contenido.
+
+## Figura 90
+
+**Qué queda tras cerrar la vista**
+
+![Explicá qué puede borrar la persona y qué conserva el servicio.](graficos/90.svg)
+
+Explicá qué puede borrar la persona y qué conserva el servicio.
+
+## Figura 91
+
+**Un caso de evaluación**
+
+![Una respuesta puede estar bien expresada con palabras diferentes a la referencia.](graficos/91.svg)
+
+Una respuesta puede estar bien expresada con palabras diferentes a la referencia.
+
+## Figura 92
+
+**Dónde se perdió la respuesta**
+
+![Medí cada etapa para elegir dónde intervenir.](graficos/92.svg)
+
+Medí cada etapa para elegir dónde intervenir.
+
+## Figura 93
+
+**Comparar dos versiones**
+
+![Una media favorable puede esconder la pérdida de una operación importante.](graficos/93.svg)
+
+Una media favorable puede esconder la pérdida de una operación importante.
+
+## Figura 94
+
+**Una tarea entre servicios**
+
+![Una tarea que dura más que una pestaña necesita una identidad recuperable.](graficos/94.svg)
+
+Una tarea que dura más que una pestaña necesita una identidad recuperable.
+
+## Figura 95
+
+**Qué observar en A2A**
+
+![Separá el estado del encargo del contenido que devuelve el agente.](graficos/95.svg)
+
+Separá el estado del encargo del contenido que devuelve el agente.
+
+## Figura 96
+
+**Eventos que llegan al revés**
+
+![El último mensaje en llegar puede describir un estado viejo.](graficos/96.svg)
+
+El último mensaje en llegar puede describir un estado viejo.
+
+## Figura 97
+
+**Del diseño al componente**
+
+![Revisá la equivalencia entre una variante visual y el comportamiento implementado.](graficos/97.svg)
+
+Revisá la equivalencia entre una variante visual y el comportamiento implementado.
+
+## Figura 98
+
+**Identidad en una interfaz de IA**
+
+![Al cambiar la selección también puede cambiar qué explicación corresponde.](graficos/98.svg)
+
+Al cambiar la selección también puede cambiar qué explicación corresponde.
+
+## Figura 99
+
+**Una diferencia en Storybook**
+
+![Una coincidencia visual deja pendientes el teclado y las notificaciones de estado.](graficos/99.svg)
+
+Una coincidencia visual deja pendientes el teclado y las notificaciones de estado.
+
+## Figura 100
+
+**Piezas que se pueden cambiar**
+
+![Las credenciales y las decisiones de acceso se mantienen en el servidor.](graficos/100.svg)
+
+Las credenciales y las decisiones de acceso se mantienen en el servidor.
+
+## Figura 101
+
+**Ruta de una entrega**
+
+![Una verificación en un entorno previo reduce la incertidumbre del despliegue.](graficos/101.svg)
+
+Una verificación en un entorno previo reduce la incertidumbre del despliegue.
+
+## Figura 102
+
+**Una versión se degrada**
+
+![Prepará un camino de recuperación antes de necesitarlo.](graficos/102.svg)
+
+Prepará un camino de recuperación antes de necesitarlo.
+
+## Figura 103
+
+**Una pregunta por disciplina**
+
+![La misma sesión de uso puede aportar evidencia distinta para las tres preguntas.](graficos/103.svg)
+
+La misma sesión de uso puede aportar evidencia distinta para las tres preguntas.
+
+## Figura 104
+
+**Ruta de una recomendación**
+
+![La decisión se puede rastrear desde la propuesta hasta la ficha del componente.](graficos/104.svg)
+
+La decisión se puede rastrear desde la propuesta hasta la ficha del componente.
+
+## Figura 105
+
+**El ensayo de portabilidad**
+
+![Guardá la prueba y la corrección como parte de tu caso de portfolio.](graficos/105.svg)
+
+Guardá la prueba y la corrección como parte de tu caso de portfolio.
 

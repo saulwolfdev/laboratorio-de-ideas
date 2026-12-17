@@ -6,6 +6,7 @@ cpSync(root+'/escucha','dist/escucha',{recursive:true})
 copyFileSync(root+'/Norte-Tecnologico.epub','dist/libro.epub')
 for (const f of ['theme.js','theme.css']) copyFileSync('02-conceptos-locales/public/'+f,'dist/'+f)
 const book = readFileSync(root+'/Norte-Tecnologico.html','utf8')
+  .replace(/(<h2 id="c(1[3-9]|2[0-7])-(?:\d+)([47])-.*?<\/h2>)/g, (h,_,n,k)=>h+'<div class="materials"><a href="/#sesion-'+(41+(Number(n)-13)*3+(k==="4"?1:2))+'">Escuchar desde esta parte →</a></div>')
   .replace('<header>', '<header style="flex-wrap:wrap"><a href="/#teoria" aria-label="Volver al inicio" style="font-size:20px;text-decoration:none">←</a>')
   .replace('<title>','<script src="/theme.js"></script><link rel="stylesheet" href="/theme.css"><title>')
   .replace('<button id="tema">Contraste</button>','<button type="button" data-theme-toggle aria-label="Cambiar tema"></button>')
@@ -29,6 +30,15 @@ const illustrated = book.replace(/<figure[^>]*>([\s\S]*?)<\/figure>/g, (_,conten
     contents.replace(/<img ([^>]*?)src="data:image[^"]+"/, '<img $1data-figure="'+id+'" src="/figuras/'+id+'.svg"')+'</figure>'
 })
 if (!current || current!==figures.length) throw Error('Revisá el índice de gráficos')
+const sonoro = illustrated.replace(/const voz=q[\s\S]*?(?=for\(const el of b.querySelectorAll)/, `q('#voz').onclick=()=>{
+ const ids=[...document.querySelectorAll('main h1[id],main h2[id]')].filter(h=>h.getBoundingClientRect().top<innerHeight*.45)
+ const h=ids.at(-1)||document.querySelector('main h1')
+ const n=Number(h.id.split('-')[0].slice(1))
+ const k=Number(h.innerText.match(/^[0-9]+[.]([0-9]+)/)?.[1]||1)
+ const ses=n===1?1:n===2?7:11+(n-3)*3+(k>=7?2:k>=4?1:0)
+ location.href='/#sesion-'+String(ses).padStart(2,'0')
+}
+`)
 const bookmark = `<script>
 const headings = Array.from(document.querySelectorAll('main h1[id],main h2[id]'))
 let lastScroll
@@ -44,10 +54,11 @@ function remember(){
 addEventListener('scroll',()=>{clearTimeout(lastScroll);lastScroll=setTimeout(remember,350)})
 addEventListener('pagehide',remember)
 </script>`
-const chapterLinks = illustrated.replace(/<h1 id="c(\d+)-[^"]+">.*?<\/h1>/g, (heading, n) => {
+const chapterLinks = sonoro.replace(/<h1 id="c(\d+)-[^"]+">.*?<\/h1>/g, (heading, n) => {
   const session=Number(n)===1?1:Number(n)===2?7:11+(Number(n)-3)*3
   const chapter=String(n).padStart(2,'0')
-  return heading+'<div class="materials"><a href="/#sesion-'+String(session).padStart(2,'0')+'">Primera sesión de voz</a> · <a href="/graficos#mapa-'+String(n==1?1:n==2?28:31+(Number(n)-3)*3).padStart(2,'0')+'">Gráficos</a> · <a href="https://github.com/saulwolfdev/laboratorio-de-ideas/blob/main/introduccion-a-la-ia/Norte-'+chapter+'.md">Markdown ↗</a></div>'
+  const play=Number(n)>=13?'<a href="/practica/?lumbre">Probar Lumbre</a> · ':''
+  return heading+'<div class="materials">'+play+'<a href="/#sesion-'+String(session).padStart(2,'0')+'">Primera sesión de voz</a> · <a href="/graficos#mapa-'+String(n==1?1:n==2?28:31+(Number(n)-3)*3).padStart(2,'0')+'">Gráficos</a> · <a href="https://github.com/saulwolfdev/laboratorio-de-ideas/blob/main/introduccion-a-la-ia/Norte-'+chapter+'.md">Markdown ↗</a></div>'
 })
 writeFileSync('dist/libro.html',chapterLinks.replace('</html>',bookmark+'</html>').replace('<style>', '<style>.materials{font:600 15px/2 system-ui;margin:1em 0 2em}'))
 cpSync(root+'/graficos','dist/figuras',{recursive:true})
@@ -69,7 +80,7 @@ for(const [,id] of figures){
 const html = readFileSync('index.html','utf8')
 const cards = figures.map(([,id,title,caption,file]) => {
   if(id!==file) throw Error('Archivo de gráfico incorrecto')
-  return `<article id="mapa-${id}"><small>Capítulo ${Number(id)<28?'I':Number(id)<31?'II':["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"][3+Math.floor((Number(id)-31)/3)]} · Figura ${id}</small>
+  return `<article id="mapa-${id}"><small>Capítulo ${Number(id)<28?'I':Number(id)<31?'II':["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI", "XXVII"][3+Math.floor((Number(id)-31)/3)]} · Figura ${id}</small>
   <h2>${title}</h2><p>${caption}</p>
   <a data-figure="${id}" href="/figuras/${id}.svg" aria-label="Abrir gráfico ${id} a tamaño completo"><img data-figure="${id}" src="/figuras/${id}.svg" alt="${caption}"></a>
   <div class="heading"><a href="/libro.html#fig-${id}">Leer en contexto →</a><a href="#indice">Índice ↑</a></div></article>`

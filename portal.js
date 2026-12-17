@@ -157,9 +157,234 @@ const added = [
   12,
   "Llevar el aprendizaje a GIRA y dejar caer dos servicios a propósito",
   22
+ ],
+ [
+  13,
+  "Dos personas, un mismo botón y dos trabajos distintos",
+  18
+ ],
+ [
+  13,
+  "Una computadora que también tiene que dibujar la pantalla",
+  17
+ ],
+ [
+  13,
+  "Quién es dueño de la respuesta cuando cambia el pedido",
+  16
+ ],
+ [
+  14,
+  "Escuchá cómo piden una pantalla",
+  16
+ ],
+ [
+  14,
+  "Guardar, editar y encontrar sin inteligencia artificial",
+  17
+ ],
+ [
+  14,
+  "Construí un índice vectorial en Atlas",
+  20
+ ],
+ [
+  15,
+  "La frase que cambió el sentido de una pantalla",
+  16
+ ],
+ [
+  15,
+  "Combinar listas sin confundir sus puntajes",
+  16
+ ],
+ [
+  15,
+  "Cuándo necesitás seguir relaciones con GraphRAG",
+  21
+ ],
+ [
+  16,
+  "Una palabra que cambia la pantalla",
+  16
+ ],
+ [
+  16,
+  "Decidir qué entra en la consulta",
+  15
+ ],
+ [
+  16,
+  "Una interfaz que permite cambiar de opinión",
+  21
+ ],
+ [
+  17,
+  "El comprobante que se pierde al cerrar la ventana",
+  16
+ ],
+ [
+  17,
+  "Plan and Solve para preparar una búsqueda",
+  16
+ ],
+ [
+  17,
+  "Darle forma a una ejecución que puede interrumpirse",
+  21
+ ],
+ [
+  18,
+  "Dos buscadores para el mismo equipo",
+  16
+ ],
+ [
+  18,
+  "El contrato que vamos a compartir",
+  15
+ ],
+ [
+  18,
+  "Llevar la evidencia a una interfaz de React",
+  21
+ ],
+ [
+  19,
+  "El restaurante que seguía recibiendo pedidos",
+  17
+ ],
+ [
+  19,
+  "Qué significa estar de acuerdo",
+  16
+ ],
+ [
+  19,
+  "Diseñar una pantalla que conserve el desacuerdo",
+  19
+ ],
+ [
+  20,
+  "Una preferencia que viajó demasiado lejos",
+  15
+ ],
+ [
+  20,
+  "Qué tipo de memoria necesita un diseñador",
+  16
+ ],
+ [
+  20,
+  "Habilidades que llaman a otras habilidades",
+  21
+ ],
+ [
+  21,
+  "Los ocho píxeles que nadie volvió a mirar",
+  16
+ ],
+ [
+  21,
+  "Un programa de Node que decide qué revisar",
+  15
+ ],
+ [
+  21,
+  "Qué ve la persona que tiene que decidir",
+  21
+ ],
+ [
+  22,
+  "La captura que nadie quería compartir",
+  16
+ ],
+ [
+  22,
+  "Qué puede decidir el asistente",
+  17
+ ],
+ [
+  22,
+  "Qué queda después de cerrar la ventana",
+  20
+ ],
+ [
+  23,
+  "Ocho personas eligieron la misma pantalla",
+  19
+ ],
+ [
+  23,
+  "Evaluar lo que Lumbre se animó a decir",
+  17
+ ],
+ [
+  23,
+  "Cambiar de modelo sin perder la comparación",
+  17
+ ],
+ [
+  24,
+  "La espera que desapareció de los informes",
+  17
+ ],
+ [
+  24,
+  "Encargar una revisión mediante A2A",
+  16
+ ],
+ [
+  24,
+  "Qué hace el equipo cuando la señal cambia",
+  19
+ ],
+ [
+  25,
+  "El minuto que se perdió después del clic",
+  16
+ ],
+ [
+  25,
+  "Ensayar respuestas imposibles antes de dibujarlas",
+  15
+ ],
+ [
+  25,
+  "Storybook como mesa de revisión compartida",
+  20
+ ],
+ [
+  26,
+  "Un enlace cambia el encargo",
+  16
+ ],
+ [
+  26,
+  "Empaquetar una versión que puedas reconocer",
+  16
+ ],
+ [
+  26,
+  "Construir una sola vez y pedir evidencia en cada cambio",
+  21
+ ],
+ [
+  27,
+  "Seguí el viaje de un componente",
+  17
+ ],
+ [
+  27,
+  "Recuperar la pieza correcta y poder demostrarlo",
+  15
+ ],
+ [
+  27,
+  "Cuánto aporta la IA cuando el catálogo ya funciona",
+  20
  ]
 ]
-const roman = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
+const roman = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI", "XXVII"]
 const chapters = [1,1,1,1,1,1,2,2,2,2]
 for(const [n,name,time] of added){chapters.push(n);names.push(name);minutes.push(time)}
 const number = i => String(i+1).padStart(2,'0')
@@ -171,102 +396,71 @@ el('chapter').onchange=()=>{
   const chapter=Number(el('chapter').value)
   Array.from(el('sessions').children).forEach((row,i)=>row.hidden=chapter>0 && chapters[i]!==chapter)
 }
-const synth = window.speechSynthesis
-const play = el('play'), seek = el('seek'), speed = el('speed')
-let sessionCode, chunks = [], active = false, generation = 0, request = 0
-function pause(){
-  generation++
-  active = false
-  synth?.cancel()
-  play.textContent = +seek.value ? 'Continuar' : 'Reproducir'
+const audio=el('narracion'), speed=el('speed')
+let actual='', solicitud=0
+function recall(key){try{return localStorage.getItem(key)}catch{return null}}
+function guardar(){
+  if(actual && audio.readyState && Number.isFinite(audio.currentTime)){
+    try{localStorage.setItem('norte:mp3:'+actual,String(audio.ended?0:audio.currentTime))}catch{}
+  }
 }
-function recall(key){
-  try{return localStorage.getItem(key)}catch{return null}
-}
-const last = recall('norte:lectura')
+const last=recall('norte:lectura')
 if(last && /^c[0-9]+-[^/]+$/.test(last)){
   const resume=el('resume')
   resume.href='/libro#'+encodeURIComponent(last)
   resume.textContent='Retomar lectura · Cap. '+last.slice(1,last.indexOf('-'))+' →'
   resume.hidden=false
 }
-function progress(){
-  try{localStorage.setItem('norte:voz:'+sessionCode,seek.value)}catch{}
-  el('status').textContent = 'Fragmento '+(+seek.value+1)+' de '+chunks.length
+speed.value=recall('norte:velocidad')||'1'
+speed.onchange=()=>{
+  audio.playbackRate=Number(speed.value)
+  try{localStorage.setItem('norte:velocidad',speed.value)}catch{}
 }
-function speak(){
-  const id = ++generation
-  active = true
-  play.textContent = 'Pausar'
-  progress()
-  const utterance = new SpeechSynthesisUtterance(chunks[+seek.value])
-  utterance.lang = 'es-AR'
-  utterance.rate = Number(speed.value)
-  utterance.onend = () => {
-    if(id !== generation) return
-    if(+seek.value < chunks.length-1){
-      seek.value = +seek.value+1
-      speak()
-    }else{
-      seek.value=0
-      pause()
-      progress()
-      el('status').textContent = 'Sesión terminada'
-    }
-  }
-  utterance.onerror = () => {
-    if(id!==generation) return
-    pause()
-    el('status').textContent='No se pudo iniciar la voz. Abrí el texto y usá la lectura del dispositivo.'
-  }
-  synth.speak(utterance)
+audio.onloadedmetadata=()=>{
+  const pos=Number(recall('norte:mp3:'+actual))
+  if(pos>0 && pos<audio.duration-1)audio.currentTime=pos
+  audio.playbackRate=Number(speed.value)
 }
-play.onclick = () => active ? pause() : speak()
-el('stop').onclick = () => {seek.value=0;pause();progress()}
-seek.oninput = () => {pause();progress()}
-speed.onchange = () => {if(active){pause();speak()}}
-window.addEventListener('pagehide',pause)
+audio.ontimeupdate=audio.onpause=guardar
+audio.onended=()=>{guardar();el('status').textContent='Sesión terminada.'}
+audio.onerror=()=>{if(actual)el('status').textContent='No se pudo cargar el audio. Probá descargar el MP3 o abrir el texto.'}
+el('stop').onclick=()=>{audio.pause();audio.currentTime=0;guardar()}
+window.addEventListener('pagehide',guardar)
 async function route(){
-  const seq = ++request
-  const code = location.hash.match(/^#sesion-([0-9]{2})$/)?.[1]
+  const seq=++solicitud
+  const code=location.hash.match(/^#sesion-([0-9]{2})$/)?.[1]
   document.querySelectorAll('nav a').forEach(link=>link.classList.toggle('active',link.hash===(code?'#escuchar':location.hash)))
-  pause()
+  audio.pause();guardar();actual=''
   if(!code || !names[Number(code)-1]){el('player').hidden=true;return}
-  sessionCode=code
+  const i=Number(code)-1
   el('player').hidden=false
   for(const [id,delta] of [['prev',-1],['next',1]]){
-    const index=Number(code)-1+delta
-    el(id).hidden=!names[index]
-    el(id).href='#sesion-'+number(index)
+    el(id).hidden=!names[i+delta]
+    el(id).href='#sesion-'+number(i+delta)
   }
-  el('title').textContent=code+' · '+names[Number(code)-1]
+  const titulo=code+' · '+names[i]
+  el('title').textContent=titulo
   el('player').scrollIntoView()
-  el('transcript').textContent=''
-  el('status').textContent='Cargando sesión…'
-  play.disabled=seek.disabled=el('stop').disabled=true
-  try{
-    const response = await fetch('/escucha/'+code+'.txt')
-    if(!response.ok) throw Error()
-    const text = await response.text()
-    if(seq!==request) return
-    el('transcript').textContent=text
-    chunks=text.match(/[^\n]{1,190}(?:\s|$)|\S+/g).map(t=>t.trim()).filter(Boolean)
-    seek.max=chunks.length-1
-    seek.value=Math.max(0,Math.min(chunks.length-1,Number(recall('norte:voz:'+code))||0))
-    play.textContent=+seek.value ? 'Continuar':'Reproducir'
-    if(!synth || !window.SpeechSynthesisUtterance){
-      el('status').textContent='Abrí el texto para usar la lectura en voz alta del dispositivo.'
-      return
-    }
-    play.disabled=seek.disabled=el('stop').disabled=false
-    progress()
-  }catch{
-    if(seq===request) el('status').textContent='No se pudo cargar la sesión. Volvé al listado y probá de nuevo.'
+  el('status').textContent=''
+  const url='/audio/'+code+'.mp3'
+  el('descarga').href=url
+  el('descarga').download='Norte-'+code+'.mp3'
+  audio.src=url
+  actual=code
+  audio.load()
+  if(window.navigator?.mediaSession && window.MediaMetadata){
+    try{window.navigator.mediaSession.metadata=new MediaMetadata({title:titulo,artist:'Norte Tecnológico',album:'Capítulo '+chapters[i]})}catch{}
   }
+  el('transcript').textContent=''
+  try{
+    const r=await fetch('/escucha/'+code+'.txt')
+    if(!r.ok)throw Error()
+    const t=await r.text()
+    if(seq===solicitud)el('transcript').textContent=t
+  }catch{if(seq===solicitud)el('transcript').textContent='Texto no disponible.'}
 }
 window.addEventListener('hashchange',route)
 route()
-
 // Cortes de un toro ondulado, proyectados en dos dimensiones.
 for(let i=0;i<86;i++){
   const a=i*Math.PI/43

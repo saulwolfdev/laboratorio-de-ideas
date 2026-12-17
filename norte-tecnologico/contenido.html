@@ -1,7 +1,37 @@
 <h1 id="norte-tecnológico">Norte Tecnológico</h1>
-<h2 id="frontend-product-engineer-con-ia">Frontend Product Engineer con IA</h2>
+<h2 id="frontend-product-engineer-con-ia">UX/UI con IA · Product Designer con IA · Frontend con IA</h2>
 <p>Diseño de producto, React y arquitectura de aplicaciones inteligentes. El objetivo es poder seguir una decisión desde la necesidad de la persona hasta el dato que la interfaz presenta, explicar cómo se obtuvo y demostrar qué ocurre cuando falla.</p>
 <p><img src="perfil.svg" alt="Evolución desde diseño gráfico hasta Frontend Product Engineer con IA" /></p>
+<h2 id="metodo">Un método que podés llevar a cualquier asistente</h2>
+<p>Un diseñador de producto recibe un pedido de búsqueda. El equipo ya tiene componentes en React y una biblioteca en Figma. Antes de pedirle una pantalla a la IA, reconstruí la decisión que tiene que tomar quien atiende el reclamo. Si hay dos personas con el mismo apellido, ¿qué dato permite elegir el pedido correcto sin exponer información innecesaria? Esa pregunta define qué información merece espacio en la pantalla, qué consulta debe soportar el servidor y qué va a medir el equipo.</p>
+<h3 id="separá-el-modelo-el-entorno-y-el-producto">Separá el modelo, el entorno y el producto</h3>
+<p>El <strong>modelo</strong> interpreta el material que recibe y genera una salida. El <strong>entorno</strong> organiza el intercambio, decide qué archivos están disponibles y puede ofrecer herramientas para leer, ejecutar o editar. El <strong>producto</strong> define qué acción hace falta, quién la autoriza y qué resultado es válido. Cuando una herramienta acierta en un repositorio y falla en una conversación nueva, revisá qué información recibió cada una. El comportamiento puede haber cambiado porque perdió acceso a la biblioteca de componentes.</p>
+<h3 id="prepará-el-encargo-antes-de-abrir-el-chat">Prepará el encargo antes de abrir el chat</h3>
+<ol type="1">
+<li><strong>Observá la tarea.</strong> Escribí quién usa la interfaz, en qué momento y qué error le costaría más. Establecé cómo se resuelve hoy para tener una referencia.</li>
+<li><strong>Definí la decisión.</strong> Separá lo que puede proponer el modelo de lo que exige evidencia del catálogo, una regla de negocio o la confirmación de alguien.</li>
+<li><strong>Reuní el contexto.</strong> Seleccioná el brief, los tokens semánticos, las propiedades y variantes reales, los estados, una historia de Storybook y un caso donde el patrón no aplica. Anotá versión y procedencia. Esa selección y su mantenimiento son parte de la ingeniería de contexto.</li>
+<li><strong>Dale herramientas con alcance concreto.</strong> Una consulta al catálogo puede bastar. Si un servidor MCP está disponible, verificá qué operación ofrece y qué devuelve. Sin esa conexión, probá con una ficha exportada. La aplicación controla la autorización y el acceso a datos.</li>
+<li><strong>Pedí una entrega comprobable.</strong> Elegí un formato, un ejemplo y una forma de expresar que falta información. Para proponer un componente exigí su nombre, variante y evidencia. Compará la referencia de Figma con las propiedades reales de React antes de aceptar una equivalencia.</li>
+<li><strong>Probá antes de aceptar.</strong> Ejecutá el validador, revisá teclado, foco, ampliación y errores. Observá si una persona resuelve la tarea. Registrá qué falló y qué cambiaste. Una prueba automática puede detectar un botón inexistente y pasar por alto una etiqueta confusa.</li>
+</ol>
+<h3 id="la-prueba-de-independencia">La prueba de independencia</h3>
+<p>Guardá el mismo encargo y probalo en una sesión limpia. Cambiá de asistente cuando tengas otro disponible. Si el resultado se deteriora, averiguá si faltó una fuente, una capacidad de ejecución o una regla de decisión. Conservá las instrucciones compartidas en el proyecto y documentá aparte cómo entregarlas en cada entorno. Para aprender con una sola herramienta, compará primero una consigna libre y otra con el contrato completo.</p>
+<p><a href="https://laboratorio-de-ideas.netlify.app/practica/?lumbre">Abrir Lumbre y copiar el contexto</a> · <a href="https://github.com/saulwolfdev/laboratorio-de-ideas/tree/main/02-conceptos-locales/src/lumbre">Guía, código y pruebas</a></p>
+<h3 id="tres-miradas-sobre-una-misma-entrega">Tres miradas sobre una misma entrega</h3>
+<ul>
+<li><strong>UX/UI con IA.</strong> Revisá jerarquía, comprensión, teclado, contraste, corrección y estados intermedios.</li>
+<li><strong>Product Design con IA.</strong> Explicá la necesidad observada, la alternativa manual, el resultado esperado y cómo decidirías retirar la función.</li>
+<li><strong>Frontend con IA.</strong> Mostrá qué datos cruzan cada frontera, cómo se valida el resultado, qué componente se renderiza y qué pasa cuando el servicio falla.</li>
+</ul>
+<h3 id="si-ya-avanzaste-en-el-volumen-i">Si ya avanzaste en el volumen I</h3>
+<p>Entrá por el problema que querés resolver. El orden del libro sigue disponible para una lectura continua.</p>
+<ul>
+<li>Para preparar una consigna con evidencia, pasá del <a href="https://laboratorio-de-ideas.netlify.app/libro#capitulo-11">capítulo 11</a> al <a href="https://laboratorio-de-ideas.netlify.app/libro#capitulo-16">16</a>. Después probá <a href="https://laboratorio-de-ideas.netlify.app/libro#capitulo-20">cambiar de asistente en el 20</a>.</li>
+<li>Para que el asistente encuentre componentes de tu equipo, retomá <a href="https://laboratorio-de-ideas.netlify.app/libro#capitulo-8">RAG en el 8</a>, modelá el catálogo en <a href="https://laboratorio-de-ideas.netlify.app/libro#capitulo-14">MongoDB en el 14</a> y revisá <a href="https://laboratorio-de-ideas.netlify.app/libro#capitulo-15">la evidencia en el 15</a>.</li>
+<li>Para conectar el diseño con React, partí del <a href="https://laboratorio-de-ideas.netlify.app/libro#capitulo-9">contrato de herramientas del 9</a>, construí <a href="https://laboratorio-de-ideas.netlify.app/libro#capitulo-18">la conexión MCP en el 18</a> y revisá <a href="https://laboratorio-de-ideas.netlify.app/libro#capitulo-25">Figma, componentes y Storybook en el 25</a>.</li>
+<li>Para preparar un caso de portfolio, usá <a href="https://laboratorio-de-ideas.netlify.app/libro#capitulo-23">la evaluación del 23</a> y el <a href="https://laboratorio-de-ideas.netlify.app/libro#capitulo-27">proyecto del 27</a>. Mostrá una propuesta rechazada y la evidencia que te hizo corregirla.</li>
+</ul>
 <h2 id="arquitectura-que-quiero-dominar">Arquitectura que quiero dominar</h2>
 <p><img src="arquitectura.svg" alt="De la interfaz al BFF y la orquestación de IA" /></p>
 <p>Si pregunto por el stock desde una tarjeta de GIRA, React ya conoce el producto y el BFF puede consultar el inventario directamente. Si describo una compra con varias restricciones, la capa de IA puede traducir mi pedido a filtros. El catálogo sigue determinando qué productos están disponibles.</p>
@@ -28,7 +58,7 @@
 </tr>
 <tr class="odd">
 <td>Integración</td>
-<td>Node.js, Express, REST, BFF, PostgreSQL, Supabase y Vercel AI SDK</td>
+<td>Node.js, Express, REST, BFF, MongoDB y Vector Search. PostgreSQL como alternativa. Automatización opcional con n8n.</td>
 <td>Diseñar contratos, permisos y recuperación de errores.</td>
 </tr>
 <tr class="even">

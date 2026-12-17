@@ -1,3 +1,4 @@
+import Lumbre from './lumbre/Lumbre';
 import {useState} from 'react';
 import {mockLLM} from './concepts/01-llm';
 import {getStock} from './concepts/02-tool';
@@ -19,6 +20,7 @@ export default function App(){
   const [facts,setFacts]=useState('Brahma: 24 unidades');
   const [method,setMethod]=useState('tools/call');
   const [result,setResult]=useState<unknown>(null);
+  if(new URLSearchParams(location.search).has("lumbre")) return <Lumbre/>;
   function run(){
     const operations=[()=>mockLLM(input),()=>getStock(input),()=>exchange(method,input),()=>applySkill(input),()=>buildContext(input,facts)];
     setResult(operations[tab]());

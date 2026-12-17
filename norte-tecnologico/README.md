@@ -1,10 +1,48 @@
 # Norte Tecnológico
 
-## Frontend Product Engineer con IA
+## UX/UI con IA · Product Designer con IA · Frontend con IA
 
 Diseño de producto, React y arquitectura de aplicaciones inteligentes. El objetivo es poder seguir una decisión desde la necesidad de la persona hasta el dato que la interfaz presenta, explicar cómo se obtuvo y demostrar qué ocurre cuando falla.
 
 ![Evolución desde diseño gráfico hasta Frontend Product Engineer con IA](perfil.svg)
+
+## Un método que podés llevar a cualquier asistente
+
+Un diseñador de producto recibe un pedido de búsqueda. El equipo ya tiene componentes en React y una biblioteca en Figma. Antes de pedirle una pantalla a la IA, reconstruí la decisión que tiene que tomar quien atiende el reclamo. Si hay dos personas con el mismo apellido, ¿qué dato permite elegir el pedido correcto sin exponer información innecesaria? Esa pregunta define qué información merece espacio en la pantalla, qué consulta debe soportar el servidor y qué va a medir el equipo.
+
+### Separá el modelo, el entorno y el producto
+
+El **modelo** interpreta el material que recibe y genera una salida. El **entorno** organiza el intercambio, decide qué archivos están disponibles y puede ofrecer herramientas para leer, ejecutar o editar. El **producto** define qué acción hace falta, quién la autoriza y qué resultado es válido. Cuando una herramienta acierta en un repositorio y falla en una conversación nueva, revisá qué información recibió cada una. El comportamiento puede haber cambiado porque perdió acceso a la biblioteca de componentes.
+
+### Prepará el encargo antes de abrir el chat
+
+1. **Observá la tarea.** Escribí quién usa la interfaz, en qué momento y qué error le costaría más. Establecé cómo se resuelve hoy para tener una referencia.
+2. **Definí la decisión.** Separá lo que puede proponer el modelo de lo que exige evidencia del catálogo, una regla de negocio o la confirmación de alguien.
+3. **Reuní el contexto.** Seleccioná el brief, los tokens semánticos, las propiedades y variantes reales, los estados, una historia de Storybook y un caso donde el patrón no aplica. Anotá versión y procedencia. Esa selección y su mantenimiento son parte de la ingeniería de contexto.
+4. **Dale herramientas con alcance concreto.** Una consulta al catálogo puede bastar. Si un servidor MCP está disponible, verificá qué operación ofrece y qué devuelve. Sin esa conexión, probá con una ficha exportada. La aplicación controla la autorización y el acceso a datos.
+5. **Pedí una entrega comprobable.** Elegí un formato, un ejemplo y una forma de expresar que falta información. Para proponer un componente exigí su nombre, variante y evidencia. Compará la referencia de Figma con las propiedades reales de React antes de aceptar una equivalencia.
+6. **Probá antes de aceptar.** Ejecutá el validador, revisá teclado, foco, ampliación y errores. Observá si una persona resuelve la tarea. Registrá qué falló y qué cambiaste. Una prueba automática puede detectar un botón inexistente y pasar por alto una etiqueta confusa.
+
+### La prueba de independencia
+
+Guardá el mismo encargo y probalo en una sesión limpia. Cambiá de asistente cuando tengas otro disponible. Si el resultado se deteriora, averiguá si faltó una fuente, una capacidad de ejecución o una regla de decisión. Conservá las instrucciones compartidas en el proyecto y documentá aparte cómo entregarlas en cada entorno. Para aprender con una sola herramienta, compará primero una consigna libre y otra con el contrato completo.
+
+[Abrir Lumbre y copiar el contexto](https://laboratorio-de-ideas.netlify.app/practica/?lumbre) · [Guía, código y pruebas](https://github.com/saulwolfdev/laboratorio-de-ideas/tree/main/02-conceptos-locales/src/lumbre)
+
+### Tres miradas sobre una misma entrega
+
+- **UX/UI con IA.** Revisá jerarquía, comprensión, teclado, contraste, corrección y estados intermedios.
+- **Product Design con IA.** Explicá la necesidad observada, la alternativa manual, el resultado esperado y cómo decidirías retirar la función.
+- **Frontend con IA.** Mostrá qué datos cruzan cada frontera, cómo se valida el resultado, qué componente se renderiza y qué pasa cuando el servicio falla.
+
+### Si ya avanzaste en el volumen I
+
+Entrá por el problema que querés resolver. El orden del libro sigue disponible para una lectura continua.
+
+- Para preparar una consigna con evidencia, pasá del [capítulo 11](https://laboratorio-de-ideas.netlify.app/libro#capitulo-11) al [16](https://laboratorio-de-ideas.netlify.app/libro#capitulo-16). Después probá [cambiar de asistente en el 20](https://laboratorio-de-ideas.netlify.app/libro#capitulo-20).
+- Para que el asistente encuentre componentes de tu equipo, retomá [RAG en el 8](https://laboratorio-de-ideas.netlify.app/libro#capitulo-8), modelá el catálogo en [MongoDB en el 14](https://laboratorio-de-ideas.netlify.app/libro#capitulo-14) y revisá [la evidencia en el 15](https://laboratorio-de-ideas.netlify.app/libro#capitulo-15).
+- Para conectar el diseño con React, partí del [contrato de herramientas del 9](https://laboratorio-de-ideas.netlify.app/libro#capitulo-9), construí [la conexión MCP en el 18](https://laboratorio-de-ideas.netlify.app/libro#capitulo-18) y revisá [Figma, componentes y Storybook en el 25](https://laboratorio-de-ideas.netlify.app/libro#capitulo-25).
+- Para preparar un caso de portfolio, usá [la evaluación del 23](https://laboratorio-de-ideas.netlify.app/libro#capitulo-23) y el [proyecto del 27](https://laboratorio-de-ideas.netlify.app/libro#capitulo-27). Mostrá una propuesta rechazada y la evidencia que te hizo corregirla.
 
 ## Arquitectura que quiero dominar
 
@@ -20,7 +58,7 @@ Si pregunto por el stock desde una tarjeta de GIRA, React ya conoce el producto 
 |---|---|---|
 | Frontend | JavaScript, React, TypeScript, Next.js, TanStack Query, Zustand | Separar estado de interfaz y datos remotos. |
 | Diseño | Figma, variables, Storybook, Tailwind, Radix y shadcn/ui | Pasar de un token semántico a un componente probado. |
-| Integración | Node.js, Express, REST, BFF, PostgreSQL, Supabase y Vercel AI SDK | Diseñar contratos, permisos y recuperación de errores. |
+| Integración | Node.js, Express, REST, BFF, MongoDB y Vector Search. PostgreSQL como alternativa. Automatización opcional con n8n. | Diseñar contratos, permisos y recuperación de errores. |
 | IA | LLM, embeddings, búsqueda vectorial, RAG, herramientas, MCP, agentes y skills | Justificar cada conexión con un caso de prueba. |
 | Desarrollo asistido | Codex, Claude Code y Antigravity | Comparar cambios contra una misma especificación. |
 | Calidad y entrega | Git, GitHub, Vitest, Playwright, CI/CD, Vercel y Netlify | Mostrar una entrega reproducible con evidencia. |
