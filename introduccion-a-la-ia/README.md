@@ -44,7 +44,7 @@ Norte Tecnológico · IA aplicada a React, diseño de interfaces y arquitectura 
 
 En Configuración → Accesibilidad → Lectura y voz activá **Leer pantalla**. Abrí una sesión en Safari y deslizá dos dedos desde el borde superior hacia abajo. También podés pedirle a Siri «Leé la pantalla en voz alta». [Guía de Apple](https://support.apple.com/es-lamr/guide/iphone/iph96b214f0/ios).
 
-La web reproduce MP3 con voz masculina sintética. Los enlaces de esta lista abren las transcripciones. Omiten código, tablas, mapas y bibliografía. Para los ejercicios visuales consultá los capítulos completos. Duraciones estimadas a 160 palabras por minuto.
+La web reproduce MP3 con voz masculina neuronal. Los enlaces de esta lista abren las transcripciones. Omiten código, tablas, mapas y bibliografía. Para los ejercicios visuales consultá los capítulos completos. Duraciones estimadas a 160 palabras por minuto.
 
 ### Capítulo 1
 

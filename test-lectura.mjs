@@ -22,7 +22,7 @@ for(let i=1;i<=count;i++){
  const code=String(i).padStart(2,'0')
  context.location.hash='#sesion-'+code
  await context.route()
- assert.equal(audio.src,'/audio/'+code+'.mp3')
+ assert.equal(audio.src,'/audio/'+code+'.mp3?voz=davefx1')
  assert.equal(nodes.descarga.href,audio.src)
  assert.equal(nodes.transcript.textContent,read('dist/escucha/'+code+'.txt'))
  assert.equal(nodes.prev.hidden,i===1)
@@ -44,7 +44,7 @@ assert.equal(reproducciones,0)
 nodes.continuar.checked=true
 for(let i=2;i<=count;i++){
  await audio.onended()
- assert.equal(audio.src,'/audio/'+String(i).padStart(2,'0')+'.mp3')
+ assert.equal(audio.src,'/audio/'+String(i).padStart(2,'0')+'.mp3?voz=davefx1')
  assert.equal(reproducciones,i-1)
 }
 await audio.onended()

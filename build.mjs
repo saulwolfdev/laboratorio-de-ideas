@@ -3,6 +3,7 @@ const root = 'introduccion-a-la-ia'
 mkdirSync('dist',{recursive:true})
 for (const f of ['index.html','site.css','portal.js']) copyFileSync(f,'dist/'+f)
 cpSync(root+'/escucha','dist/escucha',{recursive:true})
+cpSync('audio-neuronal','dist/audio',{recursive:true})
 copyFileSync(root+'/Norte-Tecnologico.epub','dist/libro.epub')
 for (const f of ['theme.js','theme.css']) copyFileSync('02-conceptos-locales/public/'+f,'dist/'+f)
 const book = readFileSync(root+'/Norte-Tecnologico.html','utf8')

@@ -387,9 +387,11 @@ const added = [
 const roman = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI", "XXVII"]
 const chapters = [1,1,1,1,1,1,2,2,2,2]
 for(const [n,name,time] of added){chapters.push(n);names.push(name);minutes.push(time)}
+const duraciones=[1339, 1142, 996, 1320, 1249, 1312, 1046, 1049, 995, 323, 999, 943, 1225, 890, 812, 1205, 961, 973, 1205, 1005, 956, 1245, 1010, 999, 1225, 939, 916, 1202, 891, 770, 1266, 1071, 961, 1171, 1008, 876, 1233, 988, 847, 1302, 1035, 985, 902, 936, 974, 1133, 917, 903, 1277, 913, 927, 1198, 906, 919, 1215, 914, 913, 1251, 1012, 929, 1098, 879, 944, 1195, 922, 896, 1158, 937, 950, 1164, 1080, 993, 1002, 1008, 951, 1097, 964, 914, 1172, 919, 946, 1238, 973, 906, 1208]
+const escalaAnterior=[0.91087, 0.91865, 0.91143, 0.91284, 0.90255, 0.89496, 0.90897, 0.91519, 0.90054, 0.925, 0.90717, 0.89733, 0.90398, 0.8968, 0.8964, 0.89656, 0.88867, 0.90646, 0.90099, 0.90933, 0.89926, 0.90915, 0.89124, 0.89316, 0.90314, 0.89973, 0.89748, 0.90109, 0.90496, 0.90915, 0.90018, 0.90381, 0.91069, 0.89163, 0.89475, 0.89301, 0.90368, 0.89566, 0.89998, 0.9064, 0.89799, 0.89038, 0.89954, 0.89757, 0.90299, 0.90188, 0.89741, 0.89574, 0.90686, 0.89101, 0.90989, 0.90271, 0.91435, 0.91019, 0.89675, 0.89903, 0.90974, 0.90507, 0.907, 0.90707, 0.90949, 0.89864, 0.89586, 0.91272, 0.90161, 0.91258, 0.90245, 0.89368, 0.8979, 0.90515, 0.90855, 0.91273, 0.91434, 0.89217, 0.89825, 0.89891, 0.9161, 0.90548, 0.90426, 0.90303, 0.90691, 0.91276, 0.8994, 0.90871, 0.90554]
 const number = i => String(i+1).padStart(2,'0')
 el('sessions').innerHTML = names.map((name,i) =>
-  '<a class="row" href="#sesion-'+number(i)+'"><b>'+number(i)+'</b><strong>'+name+'</strong><span>Cap. '+roman[chapters[i]]+' · '+minutes[i]+' min</span></a>'
+  '<a class="row" href="#sesion-'+number(i)+'"><b>'+number(i)+'</b><strong>'+name+'</strong><span>Cap. '+roman[chapters[i]]+' · '+Math.round(duraciones[i]/60)+' min</span></a>'
 ).join('')
 
 el('chapter').onchange=()=>{
@@ -401,7 +403,7 @@ let actual='', solicitud=0
 function recall(key){try{return localStorage.getItem(key)}catch{return null}}
 function guardar(){
   if(actual && audio.readyState && Number.isFinite(audio.currentTime)){
-    try{localStorage.setItem('norte:mp3:'+actual,String(audio.ended?0:audio.currentTime))}catch{}
+    try{localStorage.setItem('norte:davefx:'+actual,String(audio.ended?0:audio.currentTime))}catch{}
   }
 }
 const last=recall('norte:lectura')
@@ -417,7 +419,8 @@ speed.onchange=()=>{
   try{localStorage.setItem('norte:velocidad',speed.value)}catch{}
 }
 audio.onloadedmetadata=()=>{
-  const pos=Number(recall('norte:mp3:'+actual))
+  const segundo=recall('norte:davefx:'+actual)
+  const pos=segundo===null ? Number(recall('norte:mp3:'+actual))*escalaAnterior[Number(actual)-1] : Number(segundo)
   if(pos>0 && pos<audio.duration-1)audio.currentTime=pos
   audio.playbackRate=Number(speed.value)
 }
@@ -481,10 +484,10 @@ async function route(avanzar=false){
   el('title').textContent=titulo
   el('player').scrollIntoView()
   el('status').textContent=''
-  const url='/audio/'+code+'.mp3'
+  const url='/audio/'+code+'.mp3?voz=davefx1'
   el('descarga').href=url
   el('descarga').download='Norte-'+code+'.mp3'
-  if(avanzar===true){try{localStorage.removeItem('norte:mp3:'+code)}catch{}}
+  if(avanzar===true){try{localStorage.setItem('norte:davefx:'+code,'0')}catch{}}
   audio.src=url
   actual=code
   audio.load()
