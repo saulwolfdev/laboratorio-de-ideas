@@ -1,0 +1,110 @@
+<svg width="406pt" height="413pt"
+ viewBox="0.00 0.00 406.08 413.08" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(23.04 390.04)">
+<title>G</title>
+<polygon fill="#101827" stroke="transparent" points="-23.04,23.04 -23.04,-390.04 383.04,-390.04 383.04,23.04 -23.04,23.04"/>
+<!-- Prompt -->
+<g id="node1" class="node">
+<title>Prompt</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M237,-367C237,-367 180,-367 180,-367 174,-367 168,-361 168,-355 168,-355 168,-342 168,-342 168,-336 174,-330 180,-330 180,-330 237,-330 237,-330 243,-330 249,-336 249,-342 249,-342 249,-355 249,-355 249,-361 243,-367 237,-367"/>
+<text text-anchor="middle" x="208.5" y="-345" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Prompt</text>
+</g>
+<!-- Entorno de ejecución -->
+<g id="node2" class="node">
+<title>Entorno de ejecución</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M341.5,-301C341.5,-301 179.5,-301 179.5,-301 173.5,-301 167.5,-295 167.5,-289 167.5,-289 167.5,-276 167.5,-276 167.5,-270 173.5,-264 179.5,-264 179.5,-264 341.5,-264 341.5,-264 347.5,-264 353.5,-270 353.5,-276 353.5,-276 353.5,-289 353.5,-289 353.5,-295 347.5,-301 341.5,-301"/>
+<text text-anchor="middle" x="260.5" y="-279" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Entorno de ejecución</text>
+</g>
+<!-- Prompt&#45;&gt;Entorno de ejecución -->
+<g id="edge1" class="edge">
+<title>Prompt&#45;&gt;Entorno de ejecución</title>
+<path fill="none" stroke="#a4b6d4" d="M222.98,-329.67C228.62,-322.74 235.16,-314.69 241.18,-307.27"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="243.47,-308.51 246.09,-301.23 239.51,-305.29 243.47,-308.51"/>
+</g>
+<!-- Permisos -->
+<g id="node4" class="node">
+<title>Permisos</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M255,-235C255,-235 186,-235 186,-235 180,-235 174,-229 174,-223 174,-223 174,-210 174,-210 174,-204 180,-198 186,-198 186,-198 255,-198 255,-198 261,-198 267,-204 267,-210 267,-210 267,-223 267,-223 267,-229 261,-235 255,-235"/>
+<text text-anchor="middle" x="220.5" y="-213" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Permisos</text>
+</g>
+<!-- Entorno de ejecución&#45;&gt;Permisos -->
+<g id="edge3" class="edge">
+<title>Entorno de ejecución&#45;&gt;Permisos</title>
+<path fill="none" stroke="#a4b6d4" d="M249.36,-263.67C245.11,-256.88 240.19,-249.01 235.64,-241.72"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="237.62,-240.07 231.58,-235.23 233.28,-242.78 237.62,-240.07"/>
+</g>
+<!-- Contexto -->
+<g id="node3" class="node">
+<title>Contexto</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M348,-367C348,-367 277,-367 277,-367 271,-367 265,-361 265,-355 265,-355 265,-342 265,-342 265,-336 271,-330 277,-330 277,-330 348,-330 348,-330 354,-330 360,-336 360,-342 360,-342 360,-355 360,-355 360,-361 354,-367 348,-367"/>
+<text text-anchor="middle" x="312.5" y="-345" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Contexto</text>
+</g>
+<!-- Contexto&#45;&gt;Entorno de ejecución -->
+<g id="edge2" class="edge">
+<title>Contexto&#45;&gt;Entorno de ejecución</title>
+<path fill="none" stroke="#a4b6d4" d="M298.02,-329.67C292.38,-322.74 285.84,-314.69 279.82,-307.27"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="281.49,-305.29 274.91,-301.23 277.53,-308.51 281.49,-305.29"/>
+</g>
+<!-- Cambio -->
+<g id="node5" class="node">
+<title>Cambio</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M227.5,-169C227.5,-169 167.5,-169 167.5,-169 161.5,-169 155.5,-163 155.5,-157 155.5,-157 155.5,-144 155.5,-144 155.5,-138 161.5,-132 167.5,-132 167.5,-132 227.5,-132 227.5,-132 233.5,-132 239.5,-138 239.5,-144 239.5,-144 239.5,-157 239.5,-157 239.5,-163 233.5,-169 227.5,-169"/>
+<text text-anchor="middle" x="197.5" y="-147" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Cambio</text>
+</g>
+<!-- Permisos&#45;&gt;Cambio -->
+<g id="edge4" class="edge">
+<title>Permisos&#45;&gt;Cambio</title>
+<path fill="none" stroke="#a4b6d4" d="M214.09,-197.67C211.7,-191.01 208.94,-183.33 206.36,-176.17"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="208.75,-175.24 203.87,-169.23 203.94,-176.97 208.75,-175.24"/>
+</g>
+<!-- Storybook -->
+<g id="node6" class="node">
+<title>Storybook</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M91,-103C91,-103 12,-103 12,-103 6,-103 0,-97 0,-91 0,-91 0,-78 0,-78 0,-72 6,-66 12,-66 12,-66 91,-66 91,-66 97,-66 103,-72 103,-78 103,-78 103,-91 103,-91 103,-97 97,-103 91,-103"/>
+<text text-anchor="middle" x="51.5" y="-81" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Storybook</text>
+</g>
+<!-- Cambio&#45;&gt;Storybook -->
+<g id="edge5" class="edge">
+<title>Cambio&#45;&gt;Storybook</title>
+<path fill="none" stroke="#a4b6d4" d="M157.22,-131.84C139.03,-123.87 117.42,-114.4 98.49,-106.1"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="99.36,-103.69 91.65,-103.1 97.31,-108.37 99.36,-103.69"/>
+</g>
+<!-- Prueba de tokens -->
+<g id="node8" class="node">
+<title>Prueba de tokens</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M263.5,-103C263.5,-103 131.5,-103 131.5,-103 125.5,-103 119.5,-97 119.5,-91 119.5,-91 119.5,-78 119.5,-78 119.5,-72 125.5,-66 131.5,-66 131.5,-66 263.5,-66 263.5,-66 269.5,-66 275.5,-72 275.5,-78 275.5,-78 275.5,-91 275.5,-91 275.5,-97 269.5,-103 263.5,-103"/>
+<text text-anchor="middle" x="197.5" y="-81" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Prueba de tokens</text>
+</g>
+<!-- Cambio&#45;&gt;Prueba de tokens -->
+<g id="edge7" class="edge">
+<title>Cambio&#45;&gt;Prueba de tokens</title>
+<path fill="none" stroke="#a4b6d4" d="M197.5,-131.67C197.5,-125.15 197.5,-117.65 197.5,-110.62"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="200.06,-110.53 197.5,-103.23 194.95,-110.53 200.06,-110.53"/>
+</g>
+<!-- Evidencia -->
+<g id="node7" class="node">
+<title>Evidencia</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M235.5,-37C235.5,-37 159.5,-37 159.5,-37 153.5,-37 147.5,-31 147.5,-25 147.5,-25 147.5,-12 147.5,-12 147.5,-6 153.5,0 159.5,0 159.5,0 235.5,0 235.5,0 241.5,0 247.5,-6 247.5,-12 247.5,-12 247.5,-25 247.5,-25 247.5,-31 241.5,-37 235.5,-37"/>
+<text text-anchor="middle" x="197.5" y="-15" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Evidencia</text>
+</g>
+<!-- Storybook&#45;&gt;Evidencia -->
+<g id="edge6" class="edge">
+<title>Storybook&#45;&gt;Evidencia</title>
+<path fill="none" stroke="#a4b6d4" d="M91.78,-65.84C109.97,-57.87 131.58,-48.4 150.51,-40.1"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="151.69,-42.37 157.35,-37.1 149.64,-37.69 151.69,-42.37"/>
+</g>
+<!-- Evidencia&#45;&gt;Entorno de ejecución -->
+<g id="edge9" class="edge">
+<title>Evidencia&#45;&gt;Entorno de ejecución</title>
+<path fill="none" stroke="#a4b6d4" d="M247.79,-30.86C273.94,-40.06 300.5,-56.13 300.5,-83.5 300.5,-217.5 300.5,-217.5 300.5,-217.5 300.5,-232.56 292.43,-247 283.55,-258.34"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="281.56,-256.73 278.86,-263.98 285.49,-260 281.56,-256.73"/>
+<text text-anchor="middle" x="326" y="-147.4" font-family="DejaVu Sans" font-size="12.00" fill="#eef0ff"> corregir</text>
+</g>
+<!-- Prueba de tokens&#45;&gt;Evidencia -->
+<g id="edge8" class="edge">
+<title>Prueba de tokens&#45;&gt;Evidencia</title>
+<path fill="none" stroke="#a4b6d4" d="M197.5,-65.67C197.5,-59.15 197.5,-51.65 197.5,-44.62"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="200.06,-44.53 197.5,-37.23 194.95,-44.53 200.06,-44.53"/>
+</g>
+</g>
+</svg>

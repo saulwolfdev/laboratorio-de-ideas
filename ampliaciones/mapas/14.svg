@@ -1,0 +1,86 @@
+<svg width="310pt" height="359pt"
+ viewBox="0.00 0.00 309.58 359.08" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(23.04 336.04)">
+<title>G</title>
+<polygon fill="#101827" stroke="transparent" points="-23.04,23.04 -23.04,-336.04 286.54,-336.04 286.54,23.04 -23.04,23.04"/>
+<!-- Equipo + versión -->
+<g id="node1" class="node">
+<title>Equipo + versión</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M144,-313C144,-313 12,-313 12,-313 6,-313 0,-307 0,-301 0,-301 0,-288 0,-288 0,-282 6,-276 12,-276 12,-276 144,-276 144,-276 150,-276 156,-282 156,-288 156,-288 156,-301 156,-301 156,-307 150,-313 144,-313"/>
+<text text-anchor="middle" x="78" y="-291" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Equipo + versión</text>
+</g>
+<!-- Elegibilidad -->
+<g id="node2" class="node">
+<title>Elegibilidad</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M194,-247C194,-247 102,-247 102,-247 96,-247 90,-241 90,-235 90,-235 90,-222 90,-222 90,-216 96,-210 102,-210 102,-210 194,-210 194,-210 200,-210 206,-216 206,-222 206,-222 206,-235 206,-235 206,-241 200,-247 194,-247"/>
+<text text-anchor="middle" x="148" y="-225" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Elegibilidad</text>
+</g>
+<!-- Equipo + versión&#45;&gt;Elegibilidad -->
+<g id="edge1" class="edge">
+<title>Equipo + versión&#45;&gt;Elegibilidad</title>
+<path fill="none" stroke="#a4b6d4" d="M97.5,-275.67C105.39,-268.46 114.59,-260.04 122.97,-252.39"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="124.94,-254.04 128.61,-247.23 121.49,-250.27 124.94,-254.04"/>
+</g>
+<!-- A · B -->
+<g id="node4" class="node">
+<title>A · B</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M127.5,-169C127.5,-169 90.5,-169 90.5,-169 84.5,-169 78.5,-163 78.5,-157 78.5,-157 78.5,-144 78.5,-144 78.5,-138 84.5,-132 90.5,-132 90.5,-132 127.5,-132 127.5,-132 133.5,-132 139.5,-138 139.5,-144 139.5,-144 139.5,-157 139.5,-157 139.5,-163 133.5,-169 127.5,-169"/>
+<text text-anchor="middle" x="109" y="-147" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">A · B</text>
+</g>
+<!-- Elegibilidad&#45;&gt;A · B -->
+<g id="edge3" class="edge">
+<title>Elegibilidad&#45;&gt;A · B</title>
+<path fill="none" stroke="#a4b6d4" d="M138.95,-209.87C133.74,-199.71 127.1,-186.77 121.4,-175.67"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="123.6,-174.36 118,-169.03 119.06,-176.69 123.6,-174.36"/>
+</g>
+<!-- C · D -->
+<g id="node5" class="node">
+<title>C · D</title>
+<path fill="#1a2940" stroke="#f88d7e" stroke-width="1.4" d="M206,-169C206,-169 168,-169 168,-169 162,-169 156,-163 156,-157 156,-157 156,-144 156,-144 156,-138 162,-132 168,-132 168,-132 206,-132 206,-132 212,-132 218,-138 218,-144 218,-144 218,-157 218,-157 218,-163 212,-169 206,-169"/>
+<text text-anchor="middle" x="187" y="-147" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">C · D</text>
+</g>
+<!-- Elegibilidad&#45;&gt;C · D -->
+<g id="edge4" class="edge">
+<title>Elegibilidad&#45;&gt;C · D</title>
+<path fill="none" stroke="#a4b6d4" d="M157.05,-209.87C162.26,-199.71 168.9,-186.77 174.6,-175.67"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="176.94,-176.69 178,-169.03 172.4,-174.36 176.94,-176.69"/>
+<text text-anchor="middle" x="192" y="-186.4" font-family="DejaVu Sans" font-size="12.00" fill="#eef0ff"> excluir</text>
+</g>
+<!-- Vigencia -->
+<g id="node3" class="node">
+<title>Vigencia</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M251.5,-313C251.5,-313 184.5,-313 184.5,-313 178.5,-313 172.5,-307 172.5,-301 172.5,-301 172.5,-288 172.5,-288 172.5,-282 178.5,-276 184.5,-276 184.5,-276 251.5,-276 251.5,-276 257.5,-276 263.5,-282 263.5,-288 263.5,-288 263.5,-301 263.5,-301 263.5,-307 257.5,-313 251.5,-313"/>
+<text text-anchor="middle" x="218" y="-291" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Vigencia</text>
+</g>
+<!-- Vigencia&#45;&gt;Elegibilidad -->
+<g id="edge2" class="edge">
+<title>Vigencia&#45;&gt;Elegibilidad</title>
+<path fill="none" stroke="#a4b6d4" d="M198.5,-275.67C190.61,-268.46 181.41,-260.04 173.03,-252.39"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="174.51,-250.27 167.39,-247.23 171.06,-254.04 174.51,-250.27"/>
+</g>
+<!-- A · 0,0 -->
+<g id="node6" class="node">
+<title>A · 0,0</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M134.5,-103C134.5,-103 83.5,-103 83.5,-103 77.5,-103 71.5,-97 71.5,-91 71.5,-91 71.5,-78 71.5,-78 71.5,-72 77.5,-66 83.5,-66 83.5,-66 134.5,-66 134.5,-66 140.5,-66 146.5,-72 146.5,-78 146.5,-78 146.5,-91 146.5,-91 146.5,-97 140.5,-103 134.5,-103"/>
+<text text-anchor="middle" x="109" y="-81" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">A · 0,0</text>
+</g>
+<!-- A · B&#45;&gt;A · 0,0 -->
+<g id="edge5" class="edge">
+<title>A · B&#45;&gt;A · 0,0</title>
+<path fill="none" stroke="#a4b6d4" d="M109,-131.67C109,-125.15 109,-117.65 109,-110.62"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="111.56,-110.53 109,-103.23 106.45,-110.53 111.56,-110.53"/>
+</g>
+<!-- B · 0,4 -->
+<g id="node7" class="node">
+<title>B · 0,4</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M134.5,-37C134.5,-37 83.5,-37 83.5,-37 77.5,-37 71.5,-31 71.5,-25 71.5,-25 71.5,-12 71.5,-12 71.5,-6 77.5,0 83.5,0 83.5,0 134.5,0 134.5,0 140.5,0 146.5,-6 146.5,-12 146.5,-12 146.5,-25 146.5,-25 146.5,-31 140.5,-37 134.5,-37"/>
+<text text-anchor="middle" x="109" y="-15" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">B · 0,4</text>
+</g>
+<!-- A · 0,0&#45;&gt;B · 0,4 -->
+<g id="edge6" class="edge">
+<title>A · 0,0&#45;&gt;B · 0,4</title>
+<path fill="none" stroke="#a4b6d4" d="M109,-65.67C109,-59.15 109,-51.65 109,-44.62"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="111.56,-44.53 109,-37.23 106.45,-44.53 111.56,-44.53"/>
+</g>
+</g>
+</svg>

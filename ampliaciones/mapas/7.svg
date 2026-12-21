@@ -1,0 +1,121 @@
+<svg width="397pt" height="339pt"
+ viewBox="0.00 0.00 396.58 339.08" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(23.04 316.04)">
+<title>G</title>
+<polygon fill="#101827" stroke="transparent" points="-23.04,23.04 -23.04,-316.04 373.54,-316.04 373.54,23.04 -23.04,23.04"/>
+<!-- Falla recurrente -->
+<g id="node1" class="node">
+<title>Falla recurrente</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M233.5,-293C233.5,-293 113.5,-293 113.5,-293 107.5,-293 101.5,-287 101.5,-281 101.5,-281 101.5,-268 101.5,-268 101.5,-262 107.5,-256 113.5,-256 113.5,-256 233.5,-256 233.5,-256 239.5,-256 245.5,-262 245.5,-268 245.5,-268 245.5,-281 245.5,-281 245.5,-287 239.5,-293 233.5,-293"/>
+<text text-anchor="middle" x="173.5" y="-271" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Falla recurrente</text>
+</g>
+<!-- ¿Qué falta? -->
+<g id="node2" class="node">
+<title>¿Qué falta?</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M217.5,-229C217.5,-229 129.5,-229 129.5,-229 123.5,-229 117.5,-223 117.5,-217 117.5,-217 117.5,-204 117.5,-204 117.5,-198 123.5,-192 129.5,-192 129.5,-192 217.5,-192 217.5,-192 223.5,-192 229.5,-198 229.5,-204 229.5,-204 229.5,-217 229.5,-217 229.5,-223 223.5,-229 217.5,-229"/>
+<text text-anchor="middle" x="173.5" y="-207" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">¿Qué falta?</text>
+</g>
+<!-- Falla recurrente&#45;&gt;¿Qué falta? -->
+<g id="edge1" class="edge">
+<title>Falla recurrente&#45;&gt;¿Qué falta?</title>
+<path fill="none" stroke="#a4b6d4" d="M173.5,-255.9C173.5,-249.93 173.5,-243.14 173.5,-236.7"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="176.06,-236.66 173.5,-229.36 170.95,-236.66 176.06,-236.66"/>
+</g>
+<!-- Datos vivos -->
+<g id="node3" class="node">
+<title>Datos vivos</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M101,-165C101,-165 12,-165 12,-165 6,-165 0,-159 0,-153 0,-153 0,-140 0,-140 0,-134 6,-128 12,-128 12,-128 101,-128 101,-128 107,-128 113,-134 113,-140 113,-140 113,-153 113,-153 113,-159 107,-165 101,-165"/>
+<text text-anchor="middle" x="56.5" y="-143" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Datos vivos</text>
+</g>
+<!-- ¿Qué falta?&#45;&gt;Datos vivos -->
+<g id="edge2" class="edge">
+<title>¿Qué falta?&#45;&gt;Datos vivos</title>
+<path fill="none" stroke="#a4b6d4" d="M140.29,-191.9C126.7,-184.7 110.86,-176.31 96.63,-168.77"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="97.44,-166.31 89.8,-165.14 95.05,-170.82 97.44,-166.31"/>
+</g>
+<!-- Formato -->
+<g id="node5" class="node">
+<title>Formato</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M205.5,-165C205.5,-165 141.5,-165 141.5,-165 135.5,-165 129.5,-159 129.5,-153 129.5,-153 129.5,-140 129.5,-140 129.5,-134 135.5,-128 141.5,-128 141.5,-128 205.5,-128 205.5,-128 211.5,-128 217.5,-134 217.5,-140 217.5,-140 217.5,-153 217.5,-153 217.5,-159 211.5,-165 205.5,-165"/>
+<text text-anchor="middle" x="173.5" y="-143" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Formato</text>
+</g>
+<!-- ¿Qué falta?&#45;&gt;Formato -->
+<g id="edge4" class="edge">
+<title>¿Qué falta?&#45;&gt;Formato</title>
+<path fill="none" stroke="#a4b6d4" d="M173.5,-191.9C173.5,-185.93 173.5,-179.14 173.5,-172.7"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="176.06,-172.66 173.5,-165.36 170.95,-172.66 176.06,-172.66"/>
+</g>
+<!-- Conducta -->
+<g id="node7" class="node">
+<title>Conducta</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M321,-165C321,-165 246,-165 246,-165 240,-165 234,-159 234,-153 234,-153 234,-140 234,-140 234,-134 240,-128 246,-128 246,-128 321,-128 321,-128 327,-128 333,-134 333,-140 333,-140 333,-153 333,-153 333,-159 327,-165 321,-165"/>
+<text text-anchor="middle" x="283.5" y="-143" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Conducta</text>
+</g>
+<!-- ¿Qué falta?&#45;&gt;Conducta -->
+<g id="edge6" class="edge">
+<title>¿Qué falta?&#45;&gt;Conducta</title>
+<path fill="none" stroke="#a4b6d4" d="M204.73,-191.9C217.5,-184.7 232.39,-176.31 245.77,-168.77"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="247.09,-170.96 252.19,-165.14 244.58,-166.5 247.09,-170.96"/>
+</g>
+<!-- Consultar -->
+<g id="node4" class="node">
+<title>Consultar</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M94,-101C94,-101 19,-101 19,-101 13,-101 7,-95 7,-89 7,-89 7,-76 7,-76 7,-70 13,-64 19,-64 19,-64 94,-64 94,-64 100,-64 106,-70 106,-76 106,-76 106,-89 106,-89 106,-95 100,-101 94,-101"/>
+<text text-anchor="middle" x="56.5" y="-79" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Consultar</text>
+</g>
+<!-- Datos vivos&#45;&gt;Consultar -->
+<g id="edge3" class="edge">
+<title>Datos vivos&#45;&gt;Consultar</title>
+<path fill="none" stroke="#a4b6d4" d="M56.5,-127.9C56.5,-121.93 56.5,-115.14 56.5,-108.7"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="59.06,-108.66 56.5,-101.36 53.95,-108.66 59.06,-108.66"/>
+</g>
+<!-- Prueba reservada -->
+<g id="node9" class="node">
+<title>Prueba reservada</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M228.5,-37C228.5,-37 94.5,-37 94.5,-37 88.5,-37 82.5,-31 82.5,-25 82.5,-25 82.5,-12 82.5,-12 82.5,-6 88.5,0 94.5,0 94.5,0 228.5,0 228.5,0 234.5,0 240.5,-6 240.5,-12 240.5,-12 240.5,-25 240.5,-25 240.5,-31 234.5,-37 228.5,-37"/>
+<text text-anchor="middle" x="161.5" y="-15" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Prueba reservada</text>
+</g>
+<!-- Consultar&#45;&gt;Prueba reservada -->
+<g id="edge8" class="edge">
+<title>Consultar&#45;&gt;Prueba reservada</title>
+<path fill="none" stroke="#a4b6d4" d="M86.31,-63.9C98.39,-56.77 112.46,-48.46 125.13,-40.97"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="126.63,-43.06 131.62,-37.14 124.03,-38.66 126.63,-43.06"/>
+</g>
+<!-- Validar -->
+<g id="node6" class="node">
+<title>Validar</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M188.5,-101C188.5,-101 134.5,-101 134.5,-101 128.5,-101 122.5,-95 122.5,-89 122.5,-89 122.5,-76 122.5,-76 122.5,-70 128.5,-64 134.5,-64 134.5,-64 188.5,-64 188.5,-64 194.5,-64 200.5,-70 200.5,-76 200.5,-76 200.5,-89 200.5,-89 200.5,-95 194.5,-101 188.5,-101"/>
+<text text-anchor="middle" x="161.5" y="-79" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Validar</text>
+</g>
+<!-- Formato&#45;&gt;Validar -->
+<g id="edge5" class="edge">
+<title>Formato&#45;&gt;Validar</title>
+<path fill="none" stroke="#a4b6d4" d="M170.09,-127.9C168.94,-121.93 167.62,-115.14 166.38,-108.7"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="168.85,-108.04 164.96,-101.36 163.84,-109.01 168.85,-108.04"/>
+</g>
+<!-- Validar&#45;&gt;Prueba reservada -->
+<g id="edge9" class="edge">
+<title>Validar&#45;&gt;Prueba reservada</title>
+<path fill="none" stroke="#a4b6d4" d="M161.5,-63.9C161.5,-57.93 161.5,-51.14 161.5,-44.7"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="164.06,-44.66 161.5,-37.36 158.95,-44.66 164.06,-44.66"/>
+</g>
+<!-- Evaluar ajuste -->
+<g id="node8" class="node">
+<title>Evaluar ajuste</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M338.5,-101C338.5,-101 228.5,-101 228.5,-101 222.5,-101 216.5,-95 216.5,-89 216.5,-89 216.5,-76 216.5,-76 216.5,-70 222.5,-64 228.5,-64 228.5,-64 338.5,-64 338.5,-64 344.5,-64 350.5,-70 350.5,-76 350.5,-76 350.5,-89 350.5,-89 350.5,-95 344.5,-101 338.5,-101"/>
+<text text-anchor="middle" x="283.5" y="-79" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Evaluar ajuste</text>
+</g>
+<!-- Conducta&#45;&gt;Evaluar ajuste -->
+<g id="edge7" class="edge">
+<title>Conducta&#45;&gt;Evaluar ajuste</title>
+<path fill="none" stroke="#a4b6d4" d="M283.5,-127.9C283.5,-121.93 283.5,-115.14 283.5,-108.7"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="286.06,-108.66 283.5,-101.36 280.95,-108.66 286.06,-108.66"/>
+</g>
+<!-- Evaluar ajuste&#45;&gt;Prueba reservada -->
+<g id="edge10" class="edge">
+<title>Evaluar ajuste&#45;&gt;Prueba reservada</title>
+<path fill="none" stroke="#a4b6d4" d="M248.87,-63.9C234.57,-56.63 217.88,-48.15 202.95,-40.56"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="203.89,-38.17 196.22,-37.14 201.57,-42.73 203.89,-38.17"/>
+</g>
+</g>
+</svg>

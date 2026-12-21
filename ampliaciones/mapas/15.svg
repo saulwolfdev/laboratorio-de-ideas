@@ -1,0 +1,95 @@
+<svg width="404pt" height="371pt"
+ viewBox="0.00 0.00 403.58 371.08" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(23.04 348.04)">
+<title>G</title>
+<polygon fill="#101827" stroke="transparent" points="-23.04,23.04 -23.04,-348.04 380.54,-348.04 380.54,23.04 -23.04,23.04"/>
+<!-- Consulta -->
+<g id="node1" class="node">
+<title>Consulta</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M236,-325C236,-325 167,-325 167,-325 161,-325 155,-319 155,-313 155,-313 155,-300 155,-300 155,-294 161,-288 167,-288 167,-288 236,-288 236,-288 242,-288 248,-294 248,-300 248,-300 248,-313 248,-313 248,-319 242,-325 236,-325"/>
+<text text-anchor="middle" x="201.5" y="-303" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Consulta</text>
+</g>
+<!-- Evidencia -->
+<g id="node2" class="node">
+<title>Evidencia</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M239.5,-259C239.5,-259 163.5,-259 163.5,-259 157.5,-259 151.5,-253 151.5,-247 151.5,-247 151.5,-234 151.5,-234 151.5,-228 157.5,-222 163.5,-222 163.5,-222 239.5,-222 239.5,-222 245.5,-222 251.5,-228 251.5,-234 251.5,-234 251.5,-247 251.5,-247 251.5,-253 245.5,-259 239.5,-259"/>
+<text text-anchor="middle" x="201.5" y="-237" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Evidencia</text>
+</g>
+<!-- Consulta&#45;&gt;Evidencia -->
+<g id="edge1" class="edge">
+<title>Consulta&#45;&gt;Evidencia</title>
+<path fill="none" stroke="#a4b6d4" d="M201.5,-287.67C201.5,-281.15 201.5,-273.65 201.5,-266.62"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="204.06,-266.53 201.5,-259.23 198.95,-266.53 204.06,-266.53"/>
+</g>
+<!-- ¿Respalda la afirmación? -->
+<g id="node3" class="node">
+<title>¿Respalda la afirmación?</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M226,-193C226,-193 37,-193 37,-193 31,-193 25,-187 25,-181 25,-181 25,-168 25,-168 25,-162 31,-156 37,-156 37,-156 226,-156 226,-156 232,-156 238,-162 238,-168 238,-168 238,-181 238,-181 238,-187 232,-193 226,-193"/>
+<text text-anchor="middle" x="131.5" y="-171" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">¿Respalda la afirmación?</text>
+</g>
+<!-- Evidencia&#45;&gt;¿Respalda la afirmación? -->
+<g id="edge2" class="edge">
+<title>Evidencia&#45;&gt;¿Respalda la afirmación?</title>
+<path fill="none" stroke="#a4b6d4" d="M182,-221.67C174.11,-214.46 164.91,-206.04 156.53,-198.39"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="158.01,-196.27 150.89,-193.23 154.56,-200.04 158.01,-196.27"/>
+</g>
+<!-- Citar -->
+<g id="node4" class="node">
+<title>Citar</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M51,-115C51,-115 12,-115 12,-115 6,-115 0,-109 0,-103 0,-103 0,-90 0,-90 0,-84 6,-78 12,-78 12,-78 51,-78 51,-78 57,-78 63,-84 63,-90 63,-90 63,-103 63,-103 63,-109 57,-115 51,-115"/>
+<text text-anchor="middle" x="31.5" y="-93" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Citar</text>
+</g>
+<!-- ¿Respalda la afirmación?&#45;&gt;Citar -->
+<g id="edge3" class="edge">
+<title>¿Respalda la afirmación?&#45;&gt;Citar</title>
+<path fill="none" stroke="#a4b6d4" d="M108.31,-155.87C94.04,-145.03 75.65,-131.05 60.44,-119.49"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="61.93,-117.41 54.57,-115.03 58.83,-121.48 61.93,-117.41"/>
+<text text-anchor="middle" x="94" y="-132.4" font-family="DejaVu Sans" font-size="12.00" fill="#eef0ff"> sí</text>
+</g>
+<!-- Revisión -->
+<g id="node5" class="node">
+<title>Revisión</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M157.5,-115C157.5,-115 91.5,-115 91.5,-115 85.5,-115 79.5,-109 79.5,-103 79.5,-103 79.5,-90 79.5,-90 79.5,-84 85.5,-78 91.5,-78 91.5,-78 157.5,-78 157.5,-78 163.5,-78 169.5,-84 169.5,-90 169.5,-90 169.5,-103 169.5,-103 169.5,-109 163.5,-115 157.5,-115"/>
+<text text-anchor="middle" x="124.5" y="-93" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Revisión</text>
+</g>
+<!-- ¿Respalda la afirmación?&#45;&gt;Revisión -->
+<g id="edge4" class="edge">
+<title>¿Respalda la afirmación?&#45;&gt;Revisión</title>
+<path fill="none" stroke="#a4b6d4" d="M129.88,-155.87C128.97,-145.99 127.82,-133.5 126.81,-122.62"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="129.33,-122.07 126.11,-115.03 124.24,-122.53 129.33,-122.07"/>
+<text text-anchor="middle" x="156" y="-132.4" font-family="DejaVu Sans" font-size="12.00" fill="#eef0ff"> conflicto</text>
+</g>
+<!-- Reformular una vez -->
+<g id="node6" class="node">
+<title>Reformular una vez</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M345.5,-115C345.5,-115 197.5,-115 197.5,-115 191.5,-115 185.5,-109 185.5,-103 185.5,-103 185.5,-90 185.5,-90 185.5,-84 191.5,-78 197.5,-78 197.5,-78 345.5,-78 345.5,-78 351.5,-78 357.5,-84 357.5,-90 357.5,-90 357.5,-103 357.5,-103 357.5,-109 351.5,-115 345.5,-115"/>
+<text text-anchor="middle" x="271.5" y="-93" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Reformular una vez</text>
+</g>
+<!-- ¿Respalda la afirmación?&#45;&gt;Reformular una vez -->
+<g id="edge5" class="edge">
+<title>¿Respalda la afirmación?&#45;&gt;Reformular una vez</title>
+<path fill="none" stroke="#a4b6d4" d="M163.97,-155.87C184.47,-144.75 211.06,-130.31 232.67,-118.58"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="234.01,-120.76 239.21,-115.03 231.57,-116.27 234.01,-120.76"/>
+<text text-anchor="middle" x="226" y="-132.4" font-family="DejaVu Sans" font-size="12.00" fill="#eef0ff"> falta</text>
+</g>
+<!-- Reformular una vez&#45;&gt;Evidencia -->
+<g id="edge6" class="edge">
+<title>Reformular una vez&#45;&gt;Evidencia</title>
+<path fill="none" stroke="#a4b6d4" d="M269.35,-115.03C266.34,-134.96 259.55,-167.98 245.5,-193 240.82,-201.33 234.33,-209.3 227.76,-216.23"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="225.59,-214.79 222.27,-221.78 229.22,-218.39 225.59,-214.79"/>
+</g>
+<!-- Informar faltante -->
+<g id="node7" class="node">
+<title>Informar faltante</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M336,-37C336,-37 207,-37 207,-37 201,-37 195,-31 195,-25 195,-25 195,-12 195,-12 195,-6 201,0 207,0 207,0 336,0 336,0 342,0 348,-6 348,-12 348,-12 348,-25 348,-25 348,-31 342,-37 336,-37"/>
+<text text-anchor="middle" x="271.5" y="-15" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Informar faltante</text>
+</g>
+<!-- Reformular una vez&#45;&gt;Informar faltante -->
+<g id="edge7" class="edge">
+<title>Reformular una vez&#45;&gt;Informar faltante</title>
+<path fill="none" stroke="#a4b6d4" d="M271.5,-77.87C271.5,-67.99 271.5,-55.5 271.5,-44.62"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="274.06,-44.33 271.5,-37.03 268.95,-44.33 274.06,-44.33"/>
+<text text-anchor="middle" x="305" y="-54.4" font-family="DejaVu Sans" font-size="12.00" fill="#eef0ff"> sin mejora</text>
+</g>
+</g>
+</svg>

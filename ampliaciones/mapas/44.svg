@@ -1,0 +1,80 @@
+<svg width="424pt" height="359pt"
+ viewBox="0.00 0.00 423.58 359.08" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(23.04 336.04)">
+<title>G</title>
+<polygon fill="#101827" stroke="transparent" points="-23.04,23.04 -23.04,-336.04 400.54,-336.04 400.54,23.04 -23.04,23.04"/>
+<!-- Desarrollo -->
+<g id="node1" class="node">
+<title>Desarrollo</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M119.5,-313C119.5,-313 41.5,-313 41.5,-313 35.5,-313 29.5,-307 29.5,-301 29.5,-301 29.5,-288 29.5,-288 29.5,-282 35.5,-276 41.5,-276 41.5,-276 119.5,-276 119.5,-276 125.5,-276 131.5,-282 131.5,-288 131.5,-288 131.5,-301 131.5,-301 131.5,-307 125.5,-313 119.5,-313"/>
+<text text-anchor="middle" x="80.5" y="-291" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Desarrollo</text>
+</g>
+<!-- Candidatos -->
+<g id="node2" class="node">
+<title>Candidatos</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M124,-247C124,-247 37,-247 37,-247 31,-247 25,-241 25,-235 25,-235 25,-222 25,-222 25,-216 31,-210 37,-210 37,-210 124,-210 124,-210 130,-210 136,-216 136,-222 136,-222 136,-235 136,-235 136,-241 130,-247 124,-247"/>
+<text text-anchor="middle" x="80.5" y="-225" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Candidatos</text>
+</g>
+<!-- Desarrollo&#45;&gt;Candidatos -->
+<g id="edge1" class="edge">
+<title>Desarrollo&#45;&gt;Candidatos</title>
+<path fill="none" stroke="#a4b6d4" d="M80.5,-275.67C80.5,-269.15 80.5,-261.65 80.5,-254.62"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="83.06,-254.53 80.5,-247.23 77.95,-254.53 83.06,-254.53"/>
+</g>
+<!-- Medir -->
+<g id="node3" class="node">
+<title>Medir</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M103,-169C103,-169 58,-169 58,-169 52,-169 46,-163 46,-157 46,-157 46,-144 46,-144 46,-138 52,-132 58,-132 58,-132 103,-132 103,-132 109,-132 115,-138 115,-144 115,-144 115,-157 115,-157 115,-163 109,-169 103,-169"/>
+<text text-anchor="middle" x="80.5" y="-147" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Medir</text>
+</g>
+<!-- Candidatos&#45;&gt;Medir -->
+<g id="edge2" class="edge">
+<title>Candidatos&#45;&gt;Medir</title>
+<path fill="none" stroke="#a4b6d4" d="M79.08,-209.75C78.59,-201.6 78.22,-191.81 78.5,-183 78.57,-180.89 78.66,-178.71 78.77,-176.52"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="81.32,-176.58 79.18,-169.15 76.22,-176.3 81.32,-176.58"/>
+</g>
+<!-- Medir&#45;&gt;Candidatos -->
+<g id="edge3" class="edge">
+<title>Medir&#45;&gt;Candidatos</title>
+<path fill="none" stroke="#a4b6d4" d="M80.5,-169.03C80.5,-178.89 80.5,-191.38 80.5,-202.28"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="77.95,-202.57 80.5,-209.87 83.06,-202.57 77.95,-202.57"/>
+<text text-anchor="middle" x="103.5" y="-186.4" font-family="DejaVu Sans" font-size="12.00" fill="#eef0ff"> ajustar</text>
+</g>
+<!-- Congelar variante -->
+<g id="node4" class="node">
+<title>Congelar variante</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M149,-103C149,-103 12,-103 12,-103 6,-103 0,-97 0,-91 0,-91 0,-78 0,-78 0,-72 6,-66 12,-66 12,-66 149,-66 149,-66 155,-66 161,-72 161,-78 161,-78 161,-91 161,-91 161,-97 155,-103 149,-103"/>
+<text text-anchor="middle" x="80.5" y="-81" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Congelar variante</text>
+</g>
+<!-- Medir&#45;&gt;Congelar variante -->
+<g id="edge4" class="edge">
+<title>Medir&#45;&gt;Congelar variante</title>
+<path fill="none" stroke="#a4b6d4" d="M80.5,-131.67C80.5,-125.15 80.5,-117.65 80.5,-110.62"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="83.06,-110.53 80.5,-103.23 77.95,-110.53 83.06,-110.53"/>
+</g>
+<!-- Prueba final -->
+<g id="node5" class="node">
+<title>Prueba final</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M225,-37C225,-37 132,-37 132,-37 126,-37 120,-31 120,-25 120,-25 120,-12 120,-12 120,-6 126,0 132,0 132,0 225,0 225,0 231,0 237,-6 237,-12 237,-12 237,-25 237,-25 237,-31 231,-37 225,-37"/>
+<text text-anchor="middle" x="178.5" y="-15" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Prueba final</text>
+</g>
+<!-- Congelar variante&#45;&gt;Prueba final -->
+<g id="edge5" class="edge">
+<title>Congelar variante&#45;&gt;Prueba final</title>
+<path fill="none" stroke="#a4b6d4" d="M107.54,-65.84C119.21,-58.22 132.99,-49.22 145.28,-41.2"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="146.83,-43.23 151.55,-37.1 144.04,-38.95 146.83,-43.23"/>
+</g>
+<!-- Reserva independiente -->
+<g id="node6" class="node">
+<title>Reserva independiente</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M365.5,-103C365.5,-103 189.5,-103 189.5,-103 183.5,-103 177.5,-97 177.5,-91 177.5,-91 177.5,-78 177.5,-78 177.5,-72 183.5,-66 189.5,-66 189.5,-66 365.5,-66 365.5,-66 371.5,-66 377.5,-72 377.5,-78 377.5,-78 377.5,-91 377.5,-91 377.5,-97 371.5,-103 365.5,-103"/>
+<text text-anchor="middle" x="277.5" y="-81" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Reserva independiente</text>
+</g>
+<!-- Reserva independiente&#45;&gt;Prueba final -->
+<g id="edge6" class="edge">
+<title>Reserva independiente&#45;&gt;Prueba final</title>
+<path fill="none" stroke="#a4b6d4" d="M250.19,-65.84C238.39,-58.22 224.48,-49.22 212.06,-41.2"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="213.24,-38.92 205.73,-37.1 210.47,-43.21 213.24,-38.92"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,86 @@
+<svg width="339pt" height="425pt"
+ viewBox="0.00 0.00 339.08 425.08" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(23.04 402.04)">
+<title>G</title>
+<polygon fill="#101827" stroke="transparent" points="-23.04,23.04 -23.04,-402.04 316.04,-402.04 316.04,23.04 -23.04,23.04"/>
+<!-- Evento -->
+<g id="node1" class="node">
+<title>Evento</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M131.5,-379C131.5,-379 76.5,-379 76.5,-379 70.5,-379 64.5,-373 64.5,-367 64.5,-367 64.5,-354 64.5,-354 64.5,-348 70.5,-342 76.5,-342 76.5,-342 131.5,-342 131.5,-342 137.5,-342 143.5,-348 143.5,-354 143.5,-354 143.5,-367 143.5,-367 143.5,-373 137.5,-379 131.5,-379"/>
+<text text-anchor="middle" x="104" y="-357" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Evento</text>
+</g>
+<!-- Identificar revisión -->
+<g id="node2" class="node">
+<title>Identificar revisión</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M175.5,-313C175.5,-313 32.5,-313 32.5,-313 26.5,-313 20.5,-307 20.5,-301 20.5,-301 20.5,-288 20.5,-288 20.5,-282 26.5,-276 32.5,-276 32.5,-276 175.5,-276 175.5,-276 181.5,-276 187.5,-282 187.5,-288 187.5,-288 187.5,-301 187.5,-301 187.5,-307 181.5,-313 175.5,-313"/>
+<text text-anchor="middle" x="104" y="-291" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Identificar revisión</text>
+</g>
+<!-- Evento&#45;&gt;Identificar revisión -->
+<g id="edge1" class="edge">
+<title>Evento&#45;&gt;Identificar revisión</title>
+<path fill="none" stroke="#a4b6d4" d="M104,-341.67C104,-335.15 104,-327.65 104,-320.62"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="106.56,-320.53 104,-313.23 101.45,-320.53 106.56,-320.53"/>
+</g>
+<!-- Reusar informe -->
+<g id="node3" class="node">
+<title>Reusar informe</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M128,-235C128,-235 12,-235 12,-235 6,-235 0,-229 0,-223 0,-223 0,-210 0,-210 0,-204 6,-198 12,-198 12,-198 128,-198 128,-198 134,-198 140,-204 140,-210 140,-210 140,-223 140,-223 140,-229 134,-235 128,-235"/>
+<text text-anchor="middle" x="70" y="-213" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Reusar informe</text>
+</g>
+<!-- Identificar revisión&#45;&gt;Reusar informe -->
+<g id="edge2" class="edge">
+<title>Identificar revisión&#45;&gt;Reusar informe</title>
+<path fill="none" stroke="#a4b6d4" d="M96.11,-275.87C91.61,-265.8 85.89,-253.02 80.95,-241.98"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="83.16,-240.65 77.84,-235.03 78.49,-242.74 83.16,-240.65"/>
+<text text-anchor="middle" x="117" y="-252.4" font-family="DejaVu Sans" font-size="12.00" fill="#eef0ff"> repetido</text>
+</g>
+<!-- Hook previo -->
+<g id="node4" class="node">
+<title>Hook previo</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M261.5,-235C261.5,-235 168.5,-235 168.5,-235 162.5,-235 156.5,-229 156.5,-223 156.5,-223 156.5,-210 156.5,-210 156.5,-204 162.5,-198 168.5,-198 168.5,-198 261.5,-198 261.5,-198 267.5,-198 273.5,-204 273.5,-210 273.5,-210 273.5,-223 273.5,-223 273.5,-229 267.5,-235 261.5,-235"/>
+<text text-anchor="middle" x="215" y="-213" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Hook previo</text>
+</g>
+<!-- Identificar revisión&#45;&gt;Hook previo -->
+<g id="edge3" class="edge">
+<title>Identificar revisión&#45;&gt;Hook previo</title>
+<path fill="none" stroke="#a4b6d4" d="M129.74,-275.87C145.72,-264.94 166.35,-250.81 183.32,-239.19"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="184.82,-241.26 189.39,-235.03 181.93,-237.05 184.82,-241.26"/>
+</g>
+<!-- Trabajo headless -->
+<g id="node5" class="node">
+<title>Trabajo headless</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M278.5,-169C278.5,-169 151.5,-169 151.5,-169 145.5,-169 139.5,-163 139.5,-157 139.5,-157 139.5,-144 139.5,-144 139.5,-138 145.5,-132 151.5,-132 151.5,-132 278.5,-132 278.5,-132 284.5,-132 290.5,-138 290.5,-144 290.5,-144 290.5,-157 290.5,-157 290.5,-163 284.5,-169 278.5,-169"/>
+<text text-anchor="middle" x="215" y="-147" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Trabajo headless</text>
+</g>
+<!-- Hook previo&#45;&gt;Trabajo headless -->
+<g id="edge4" class="edge">
+<title>Hook previo&#45;&gt;Trabajo headless</title>
+<path fill="none" stroke="#a4b6d4" d="M215,-197.67C215,-191.15 215,-183.65 215,-176.62"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="217.56,-176.53 215,-169.23 212.45,-176.53 217.56,-176.53"/>
+</g>
+<!-- Hook posterior -->
+<g id="node6" class="node">
+<title>Hook posterior</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M271,-103C271,-103 159,-103 159,-103 153,-103 147,-97 147,-91 147,-91 147,-78 147,-78 147,-72 153,-66 159,-66 159,-66 271,-66 271,-66 277,-66 283,-72 283,-78 283,-78 283,-91 283,-91 283,-97 277,-103 271,-103"/>
+<text text-anchor="middle" x="215" y="-81" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Hook posterior</text>
+</g>
+<!-- Trabajo headless&#45;&gt;Hook posterior -->
+<g id="edge5" class="edge">
+<title>Trabajo headless&#45;&gt;Hook posterior</title>
+<path fill="none" stroke="#a4b6d4" d="M215,-131.67C215,-125.15 215,-117.65 215,-110.62"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="217.56,-110.53 215,-103.23 212.45,-110.53 217.56,-110.53"/>
+</g>
+<!-- Revisión humana -->
+<g id="node7" class="node">
+<title>Revisión humana</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M281,-37C281,-37 149,-37 149,-37 143,-37 137,-31 137,-25 137,-25 137,-12 137,-12 137,-6 143,0 149,0 149,0 281,0 281,0 287,0 293,-6 293,-12 293,-12 293,-25 293,-25 293,-31 287,-37 281,-37"/>
+<text text-anchor="middle" x="215" y="-15" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Revisión humana</text>
+</g>
+<!-- Hook posterior&#45;&gt;Revisión humana -->
+<g id="edge6" class="edge">
+<title>Hook posterior&#45;&gt;Revisión humana</title>
+<path fill="none" stroke="#a4b6d4" d="M215,-65.67C215,-59.15 215,-51.65 215,-44.62"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="217.56,-44.53 215,-37.23 212.45,-44.53 217.56,-44.53"/>
+</g>
+</g>
+</svg>

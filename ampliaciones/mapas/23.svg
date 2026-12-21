@@ -1,0 +1,79 @@
+<svg width="346pt" height="275pt"
+ viewBox="0.00 0.00 346.08 275.08" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(23.04 252.04)">
+<title>G</title>
+<polygon fill="#101827" stroke="transparent" points="-23.04,23.04 -23.04,-252.04 323.04,-252.04 323.04,23.04 -23.04,23.04"/>
+<!-- Caso de prueba -->
+<g id="node1" class="node">
+<title>Caso de prueba</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M230.5,-229C230.5,-229 110.5,-229 110.5,-229 104.5,-229 98.5,-223 98.5,-217 98.5,-217 98.5,-204 98.5,-204 98.5,-198 104.5,-192 110.5,-192 110.5,-192 230.5,-192 230.5,-192 236.5,-192 242.5,-198 242.5,-204 242.5,-204 242.5,-217 242.5,-217 242.5,-223 236.5,-229 230.5,-229"/>
+<text text-anchor="middle" x="170.5" y="-207" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Caso de prueba</text>
+</g>
+<!-- Acciones observadas -->
+<g id="node2" class="node">
+<title>Acciones observadas</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M171,-165C171,-165 12,-165 12,-165 6,-165 0,-159 0,-153 0,-153 0,-140 0,-140 0,-134 6,-128 12,-128 12,-128 171,-128 171,-128 177,-128 183,-134 183,-140 183,-140 183,-153 183,-153 183,-159 177,-165 171,-165"/>
+<text text-anchor="middle" x="91.5" y="-143" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Acciones observadas</text>
+</g>
+<!-- Caso de prueba&#45;&gt;Acciones observadas -->
+<g id="edge1" class="edge">
+<title>Caso de prueba&#45;&gt;Acciones observadas</title>
+<path fill="none" stroke="#a4b6d4" d="M148.07,-191.9C139.32,-185.03 129.17,-177.07 119.92,-169.8"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="121.3,-167.64 113.98,-165.14 118.15,-171.66 121.3,-167.64"/>
+</g>
+<!-- Resultado -->
+<g id="node3" class="node">
+<title>Resultado</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M288,-165C288,-165 211,-165 211,-165 205,-165 199,-159 199,-153 199,-153 199,-140 199,-140 199,-134 205,-128 211,-128 211,-128 288,-128 288,-128 294,-128 300,-134 300,-140 300,-140 300,-153 300,-153 300,-159 294,-165 288,-165"/>
+<text text-anchor="middle" x="249.5" y="-143" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Resultado</text>
+</g>
+<!-- Caso de prueba&#45;&gt;Resultado -->
+<g id="edge2" class="edge">
+<title>Caso de prueba&#45;&gt;Resultado</title>
+<path fill="none" stroke="#a4b6d4" d="M192.93,-191.9C201.68,-185.03 211.83,-177.07 221.08,-169.8"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="222.85,-171.66 227.02,-165.14 219.7,-167.64 222.85,-171.66"/>
+</g>
+<!-- Política de permisos -->
+<g id="node4" class="node">
+<title>Política de permisos</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M172.5,-101C172.5,-101 20.5,-101 20.5,-101 14.5,-101 8.5,-95 8.5,-89 8.5,-89 8.5,-76 8.5,-76 8.5,-70 14.5,-64 20.5,-64 20.5,-64 172.5,-64 172.5,-64 178.5,-64 184.5,-70 184.5,-76 184.5,-76 184.5,-89 184.5,-89 184.5,-95 178.5,-101 172.5,-101"/>
+<text text-anchor="middle" x="96.5" y="-79" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Política de permisos</text>
+</g>
+<!-- Acciones observadas&#45;&gt;Política de permisos -->
+<g id="edge3" class="edge">
+<title>Acciones observadas&#45;&gt;Política de permisos</title>
+<path fill="none" stroke="#a4b6d4" d="M92.92,-127.9C93.4,-121.93 93.95,-115.14 94.47,-108.7"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="97.02,-108.84 95.06,-101.36 91.93,-108.43 97.02,-108.84"/>
+</g>
+<!-- Oráculo -->
+<g id="node5" class="node">
+<title>Oráculo</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M277,-101C277,-101 216,-101 216,-101 210,-101 204,-95 204,-89 204,-89 204,-76 204,-76 204,-70 210,-64 216,-64 216,-64 277,-64 277,-64 283,-64 289,-70 289,-76 289,-76 289,-89 289,-89 289,-95 283,-101 277,-101"/>
+<text text-anchor="middle" x="246.5" y="-79" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Oráculo</text>
+</g>
+<!-- Resultado&#45;&gt;Oráculo -->
+<g id="edge4" class="edge">
+<title>Resultado&#45;&gt;Oráculo</title>
+<path fill="none" stroke="#a4b6d4" d="M248.65,-127.9C248.36,-121.93 248.03,-115.14 247.72,-108.7"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="250.27,-108.53 247.36,-101.36 245.17,-108.78 250.27,-108.53"/>
+</g>
+<!-- Veredicto -->
+<g id="node6" class="node">
+<title>Veredicto</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M206,-37C206,-37 133,-37 133,-37 127,-37 121,-31 121,-25 121,-25 121,-12 121,-12 121,-6 127,0 133,0 133,0 206,0 206,0 212,0 218,-6 218,-12 218,-12 218,-25 218,-25 218,-31 212,-37 206,-37"/>
+<text text-anchor="middle" x="169.5" y="-15" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Veredicto</text>
+</g>
+<!-- Política de permisos&#45;&gt;Veredicto -->
+<g id="edge5" class="edge">
+<title>Política de permisos&#45;&gt;Veredicto</title>
+<path fill="none" stroke="#a4b6d4" d="M117.22,-63.9C125.24,-57.09 134.51,-49.22 143,-42.01"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="144.81,-43.82 148.72,-37.14 141.51,-39.92 144.81,-43.82"/>
+</g>
+<!-- Oráculo&#45;&gt;Veredicto -->
+<g id="edge6" class="edge">
+<title>Oráculo&#45;&gt;Veredicto</title>
+<path fill="none" stroke="#a4b6d4" d="M224.64,-63.9C216.11,-57.03 206.22,-49.07 197.2,-41.8"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="198.7,-39.73 191.41,-37.14 195.5,-43.71 198.7,-39.73"/>
+</g>
+</g>
+</svg>

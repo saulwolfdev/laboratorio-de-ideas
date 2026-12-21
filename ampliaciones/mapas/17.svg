@@ -1,0 +1,93 @@
+<svg width="339pt" height="425pt"
+ viewBox="0.00 0.00 338.58 425.08" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(23.04 402.04)">
+<title>G</title>
+<polygon fill="#101827" stroke="transparent" points="-23.04,23.04 -23.04,-402.04 315.54,-402.04 315.54,23.04 -23.04,23.04"/>
+<!-- Objetivo -->
+<g id="node1" class="node">
+<title>Objetivo</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M215.5,-379C215.5,-379 149.5,-379 149.5,-379 143.5,-379 137.5,-373 137.5,-367 137.5,-367 137.5,-354 137.5,-354 137.5,-348 143.5,-342 149.5,-342 149.5,-342 215.5,-342 215.5,-342 221.5,-342 227.5,-348 227.5,-354 227.5,-354 227.5,-367 227.5,-367 227.5,-373 221.5,-379 215.5,-379"/>
+<text text-anchor="middle" x="182.5" y="-357" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Objetivo</text>
+</g>
+<!-- Propuesta -->
+<g id="node2" class="node">
+<title>Propuesta</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M221.5,-313C221.5,-313 143.5,-313 143.5,-313 137.5,-313 131.5,-307 131.5,-301 131.5,-301 131.5,-288 131.5,-288 131.5,-282 137.5,-276 143.5,-276 143.5,-276 221.5,-276 221.5,-276 227.5,-276 233.5,-282 233.5,-288 233.5,-288 233.5,-301 233.5,-301 233.5,-307 227.5,-313 221.5,-313"/>
+<text text-anchor="middle" x="182.5" y="-291" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Propuesta</text>
+</g>
+<!-- Objetivo&#45;&gt;Propuesta -->
+<g id="edge1" class="edge">
+<title>Objetivo&#45;&gt;Propuesta</title>
+<path fill="none" stroke="#a4b6d4" d="M182.5,-341.67C182.5,-335.15 182.5,-327.65 182.5,-320.62"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="185.06,-320.53 182.5,-313.23 179.95,-320.53 185.06,-320.53"/>
+</g>
+<!-- Control -->
+<g id="node3" class="node">
+<title>Control</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M176,-247C176,-247 119,-247 119,-247 113,-247 107,-241 107,-235 107,-235 107,-222 107,-222 107,-216 113,-210 119,-210 119,-210 176,-210 176,-210 182,-210 188,-216 188,-222 188,-222 188,-235 188,-235 188,-241 182,-247 176,-247"/>
+<text text-anchor="middle" x="147.5" y="-225" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Control</text>
+</g>
+<!-- Propuesta&#45;&gt;Control -->
+<g id="edge2" class="edge">
+<title>Propuesta&#45;&gt;Control</title>
+<path fill="none" stroke="#a4b6d4" d="M172.75,-275.67C169.03,-268.88 164.73,-261.01 160.75,-253.72"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="162.94,-252.41 157.2,-247.23 158.46,-254.86 162.94,-252.41"/>
+</g>
+<!-- Detener -->
+<g id="node4" class="node">
+<title>Detener</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M75,-169C75,-169 12,-169 12,-169 6,-169 0,-163 0,-157 0,-157 0,-144 0,-144 0,-138 6,-132 12,-132 12,-132 75,-132 75,-132 81,-132 87,-138 87,-144 87,-144 87,-157 87,-157 87,-163 81,-169 75,-169"/>
+<text text-anchor="middle" x="43.5" y="-147" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Detener</text>
+</g>
+<!-- Control&#45;&gt;Detener -->
+<g id="edge3" class="edge">
+<title>Control&#45;&gt;Detener</title>
+<path fill="none" stroke="#a4b6d4" d="M106.82,-216.37C94.23,-211.55 80.93,-204.91 70.5,-196 64.08,-190.52 58.75,-183.11 54.57,-175.92"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="56.78,-174.63 51.06,-169.43 52.29,-177.06 56.78,-174.63"/>
+<text text-anchor="middle" x="107" y="-186.4" font-family="DejaVu Sans" font-size="12.00" fill="#eef0ff"> sin permiso</text>
+</g>
+<!-- Ejecutar -->
+<g id="node5" class="node">
+<title>Ejecutar</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M180,-169C180,-169 115,-169 115,-169 109,-169 103,-163 103,-157 103,-157 103,-144 103,-144 103,-138 109,-132 115,-132 115,-132 180,-132 180,-132 186,-132 192,-138 192,-144 192,-144 192,-157 192,-157 192,-163 186,-169 180,-169"/>
+<text text-anchor="middle" x="147.5" y="-147" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Ejecutar</text>
+</g>
+<!-- Control&#45;&gt;Ejecutar -->
+<g id="edge4" class="edge">
+<title>Control&#45;&gt;Ejecutar</title>
+<path fill="none" stroke="#a4b6d4" d="M147.5,-209.87C147.5,-199.99 147.5,-187.5 147.5,-176.62"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="150.06,-176.33 147.5,-169.03 144.95,-176.33 150.06,-176.33"/>
+</g>
+<!-- Observar -->
+<g id="node6" class="node">
+<title>Observar</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M218,-103C218,-103 147,-103 147,-103 141,-103 135,-97 135,-91 135,-91 135,-78 135,-78 135,-72 141,-66 147,-66 147,-66 218,-66 218,-66 224,-66 230,-72 230,-78 230,-78 230,-91 230,-91 230,-97 224,-103 218,-103"/>
+<text text-anchor="middle" x="182.5" y="-81" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Observar</text>
+</g>
+<!-- Ejecutar&#45;&gt;Observar -->
+<g id="edge5" class="edge">
+<title>Ejecutar&#45;&gt;Observar</title>
+<path fill="none" stroke="#a4b6d4" d="M157.25,-131.67C160.97,-124.88 165.27,-117.01 169.25,-109.72"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="171.54,-110.86 172.8,-103.23 167.06,-108.41 171.54,-110.86"/>
+</g>
+<!-- Observar&#45;&gt;Propuesta -->
+<g id="edge6" class="edge">
+<title>Observar&#45;&gt;Propuesta</title>
+<path fill="none" stroke="#a4b6d4" d="M190.63,-103.2C194.11,-111.71 197.76,-122.18 199.5,-132 208.42,-182.36 203.74,-196.53 195.5,-247 194.35,-254.05 192.52,-261.55 190.6,-268.43"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="188.1,-267.88 188.5,-275.6 193.01,-269.31 188.1,-267.88"/>
+<text text-anchor="middle" x="248.5" y="-186.4" font-family="DejaVu Sans" font-size="12.00" fill="#eef0ff"> quedan pasos</text>
+</g>
+<!-- Cerrar con evidencia -->
+<g id="node7" class="node">
+<title>Cerrar con evidencia</title>
+<path fill="#1a2940" stroke="#7992db" stroke-width="1.4" d="M261.5,-37C261.5,-37 103.5,-37 103.5,-37 97.5,-37 91.5,-31 91.5,-25 91.5,-25 91.5,-12 91.5,-12 91.5,-6 97.5,0 103.5,0 103.5,0 261.5,0 261.5,0 267.5,0 273.5,-6 273.5,-12 273.5,-12 273.5,-25 273.5,-25 273.5,-31 267.5,-37 261.5,-37"/>
+<text text-anchor="middle" x="182.5" y="-15" font-family="DejaVu Sans" font-size="15.00" fill="#f2f5ff">Cerrar con evidencia</text>
+</g>
+<!-- Observar&#45;&gt;Cerrar con evidencia -->
+<g id="edge7" class="edge">
+<title>Observar&#45;&gt;Cerrar con evidencia</title>
+<path fill="none" stroke="#a4b6d4" d="M182.5,-65.67C182.5,-59.15 182.5,-51.65 182.5,-44.62"/>
+<polygon fill="#a4b6d4" stroke="#a4b6d4" points="185.06,-44.53 182.5,-37.23 179.95,-44.53 185.06,-44.53"/>
+</g>
+</g>
+</svg>

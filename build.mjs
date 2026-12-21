@@ -105,3 +105,5 @@ writeFileSync('dist/volumen-3.html',page.replace(/<title>.*?<\/title>/,'<title>V
   .replace(/<main[\s\S]*?<\/main>/,()=>'<main class="wrap north workshop">'+workshop+'</main>'))
 
 await import('./volumen-3/web/armar.mjs')
+
+await import('./ampliaciones/integrar.mjs')

@@ -1,5 +1,7 @@
 # Laboratorio de ideas
 
+[Auditoría de los 70 capítulos](ampliaciones/) · [Nueve ampliaciones con audio](https://laboratorio-de-ideas.netlify.app/ampliaciones)
+
 [Volumen III · 43 capítulos, audio y práctica](volumen-3/)
 
 
