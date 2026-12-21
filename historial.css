@@ -1,0 +1,10 @@
+.reglas{margin-block:1.5rem}.reglas summary{cursor:pointer;text-decoration:underline}
+.grupo{margin:2rem 0 .4rem;font-size:1.14rem;color:var(--blue)}
+.historia,.resumen-vol{display:block;font:500 14px/1.55 system-ui,sans-serif;letter-spacing:0;margin:.45rem 0;color:inherit}
+.historia[data-activo]{color:var(--blue,#2544b0);font-weight:650}
+.dark .historia[data-activo]{color:#a8bcff}
+.resumen-vol{margin-bottom:1rem;font-weight:600}
+.resumen-vol progress{width:min(100%,22rem);display:block;accent-color:var(--blue);height:.65rem;margin-top:.4rem}
+#sessions .historia{font-size:13px}
+.v3index .historia{font-size:13px}
+#player .historia,.v3ctrl .historia{font-size:1rem}

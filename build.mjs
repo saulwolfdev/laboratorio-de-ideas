@@ -107,3 +107,5 @@ writeFileSync('dist/volumen-3.html',page.replace(/<title>.*?<\/title>/,'<title>V
 await import('./volumen-3/web/armar.mjs')
 
 await import('./ampliaciones/integrar.mjs')
+
+await import('./historial.mjs')
