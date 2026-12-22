@@ -1,3 +1,4 @@
+import {MapaGira} from './MapaGira'
 import {useState} from 'react'
 
 const figma = 'https://www.figma.com/design/daJSsBW6eUTIgjVC4CQw89/GIRA-APP-DESIGN?node-id='
@@ -34,7 +35,8 @@ export function Gira(){
   <small>GIRA / DISEÑO Y CÓDIGO</small><h2>De un pedido hablado a una pantalla de alta fidelidad</h2>
   <p>El pedido parece simple hasta que baja el stock. Si la interfaz cambia seis por tres silenciosamente, el precio sigue siendo correcto para el catálogo y el pedido deja de representar la intención de la persona. Esa decisión de UX es la primera regla que vamos a darle al agente.</p>
   <p><a href={figma+'16-41'}>Biblioteca en Figma ↗</a> · <a href={figma+'16-241'}>Pantallas ↗</a> · <a href={github+'/blob/main/docs/pack-quote.md'}>Guía y contrato ↗</a> · <a href="https://gira-app.netlify.app/dev-hub/">Dev Hub ↗</a></p>
-  <h3>1. Definí qué puede cambiar</h3>
+  <MapaGira/>
+  <h3 id="pedido-gira">1. Definí qué puede cambiar</h3>
   <p>Esta simulación local usa los valores de ejemplo de Brahma. Probá bajar el stock a cinco. Después elegí tres. El prompt se actualiza con cada decisión.</p>
   <div className="panel">
   <label>Unidades disponibles<select value={stock} onChange={e=>{change(Number(e.target.value));say('')}}>{[24,5,0].map(n=><option key={n}>{n}</option>)}</select></label>
