@@ -1,6 +1,6 @@
 [build]
   base = "."
-  command = "node build.mjs && npm --prefix 02-conceptos-locales install --no-audit --no-fund && npm --prefix 02-conceptos-locales run build -- --base=/practica/ --outDir=../dist/practica"
+  command = "node build.mjs && npm --prefix 02-conceptos-locales install --no-audit --no-fund && npm --prefix 02-conceptos-locales run build -- --base=/practica/ --outDir=../dist/practica && npm --prefix labs ci --no-audit --no-fund && npm --prefix labs test && npm --prefix labs run build -- --outDir ../dist/labs && python3 kit.py"
   publish = "dist"
 
 [build.environment]
