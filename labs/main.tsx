@@ -1,3 +1,4 @@
+import {Trabajo} from "./Trabajo"
 import {Gira} from "./Gira"
 import {Sistema} from "./Sistema"
 import {flushSync} from 'react-dom'
@@ -80,8 +81,8 @@ function Lab(){
 function App(){return <><header><a href="/">← Laboratorio de Ideas</a><a href="/norte-tecnologico">Norte Tecnológico</a><button data-theme-toggle="">◐ Tema</button></header>
  <main><small>LABS / FRONTEND PRODUCT ENGINEER CON IA</small><h1>Del pedido<br/>al componente<span>.</span></h1>
  <p className="lead">Describí una pieza, revisá su ficha o generá directamente el código para tu biblioteca.</p>
- <nav><a href="#gira">GIRA · Atomic Design</a><a href="#sistema">Generador</a><a href="#ruta">Ruta 7 · 30 · 90</a><a href="#prompts">10 prompts</a><a href="#demo">Probar componente ↓</a></nav>
- <Sistema/><Gira/><Ruta/><Taller/><Lab/><footer><a href="/#practica">Más laboratorios</a> · <a href="/volumen-3">Volumen III</a> · <a href="/ampliaciones">Ampliaciones y audio</a></footer></main></>}
+ <nav><a href="#trabajo">Primer ticket</a><a href="#empleo">Ruta laboral</a><a href="#gira">GIRA · Atomic Design</a><a href="#sistema">Generador</a><a href="#ruta">Ruta 7 · 30 · 90</a><a href="#prompts">10 prompts</a><a href="#demo">Probar componente ↓</a></nav>
+ <Trabajo/><Sistema/><Gira/><Ruta/><Taller/><Lab/><footer><a href="/#practica">Más laboratorios</a> · <a href="/volumen-3">Volumen III</a> · <a href="/ampliaciones">Ampliaciones y audio</a></footer></main></>}
 flushSync(()=>createRoot(document.getElementById('root')!).render(<App/>))
 if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView())
 
