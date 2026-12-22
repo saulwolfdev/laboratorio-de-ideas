@@ -1,3 +1,4 @@
+import {Sistema} from "./Sistema"
 import {flushSync} from 'react-dom'
 import React,{useEffect,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
@@ -76,9 +77,9 @@ function Lab(){
  <p>Usá Node 22.18 o superior de la rama 22, o Node 24. Ejecutá los comandos dentro de la carpeta descomprimida. El kit funciona sin claves de IA.</p></section>
 }
 function App(){return <><header><a href="/">← Laboratorio de Ideas</a><a href="/norte-tecnologico">Norte Tecnológico</a><button data-theme-toggle="">◐ Tema</button></header>
- <main><small>LABS / FRONTEND PRODUCT ENGINEER CON IA</small><h1>Del pedido<br/>al producto<span>.</span></h1>
- <p className="lead">Diseñá, conectá y probá un flujo de pagos. Llevate el método para repetirlo con otro producto y otro asistente.</p>
- <nav><a href="#ruta">Ruta 7 · 30 · 90</a><a href="#prompts">10 prompts</a><a href="#demo">Probar componente ↓</a></nav>
- <Ruta/><Taller/><Lab/><footer><a href="/#practica">Más laboratorios</a> · <a href="/volumen-3">Volumen III</a> · <a href="/ampliaciones">Ampliaciones y audio</a></footer></main></>}
+ <main><small>LABS / FRONTEND PRODUCT ENGINEER CON IA</small><h1>Del pedido<br/>al componente<span>.</span></h1>
+ <p className="lead">Describí una pieza, revisá su ficha o generá directamente el código para tu biblioteca.</p>
+ <nav><a href="#sistema">Generador</a><a href="#ruta">Ruta 7 · 30 · 90</a><a href="#prompts">10 prompts</a><a href="#demo">Probar componente ↓</a></nav>
+ <Sistema/><Ruta/><Taller/><Lab/><footer><a href="/#practica">Más laboratorios</a> · <a href="/volumen-3">Volumen III</a> · <a href="/ampliaciones">Ampliaciones y audio</a></footer></main></>}
 flushSync(()=>createRoot(document.getElementById('root')!).render(<App/>))
 if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView())

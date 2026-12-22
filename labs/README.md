@@ -15,3 +15,14 @@ Kit de práctica para Frontend Product Engineering. Node 22.18+ de la rama 22 o 
 Con el servidor local activo, ejecutá en otra terminal `curl -i http://localhost:5173/api/recibo` ajustando el puerto. Esperá HTTP 200 y el registro F-042. Repetí con `curl -i -X POST http://localhost:5173/api/recibo` y verificá 405. Cambiá el estado del JSON a pendiente y recargá. El botón debe desaparecer. Restaurá el archivo antes de probar los demás escenarios.
 
 Para ensayar IA, definí una función explicar(estado) que solo devuelva texto. Probá un adaptador simulado que devuelva “Pago confirmado” para pendiente. Descartá el texto contradictorio y mostrá el mensaje de dominio. La autorización de un documento real requiere control del servidor. Una interfaz oculta no basta.
+
+## Generar sin chat
+
+Desde labs, con Node 22.18+ o 24, probá cualquiera de los recorridos. Cada ejecución deja una carpeta nueva en salida con ficha, componente e historias. El kit aloja el generador. Los TSX generados se integran en el proyecto de destino con shadcn/ui y alias @/components/ui.
+
+```sh
+node --experimental-strip-types generar.mjs --pedido 'Acceso ancho 420 radio 8 alto 48 acción "Entrar"'
+node --experimental-strip-types generar.mjs Acceso.json
+```
+
+El segundo comando toma la ficha que exportaste desde la web o copiaste desde salida. Para usar un agente, adjuntá la ficha y el prompt descargados, junto a las fuentes del proyecto. Exigí que compruebe el mapeo a tokens antes de integrar. La ruta directa usa las mismas reglas que el editor de ficha.
