@@ -1,0 +1,117 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APRENDIZAJE · Cómo pasar de la teoría a un trabajo real · Laboratorio de Ideas</title>
+<style>
+:root{color-scheme:light dark;--link:light-dark(#2948ad,#a1b6ff);--line:light-dark(#d8deed,#404960)}
+body{font:1.05rem/1.6 system-ui;margin:auto;max-width:62rem;padding:1.25rem;overflow-wrap:anywhere}
+nav{display:flex;gap:1rem;flex-wrap:wrap;padding-block:1rem;border-bottom:1px solid var(--line)}
+a{color:var(--link);text-underline-offset:.2em}h1,h2,h3{line-height:1.2;text-wrap:balance}h1{font-size:clamp(2rem,5vw,3.2rem)}h2{margin-top:2em}
+.scroll{overflow:auto}table{border-collapse:collapse;min-width:36rem}th,td{text-align:left;vertical-align:top;padding:.75rem;border-bottom:1px solid var(--line)}
+blockquote{border-left:4px solid var(--link);padding:0 1rem;margin:1.5rem 0}li{margin:.6rem 0}
+</style>
+<nav><a href="/">← Laboratorio</a><a href="./">20 días</a><a href="./aprendizaje.html">IA aplicada</a><a href="./prompts.html">8 prompts</a><a href="/labs/#trabajo">Simulador</a></nav>
+<main><h1 id="aprendizaje-como-pasar-de-la-teoria-a-un-trabajo-real">APRENDIZAJE · Cómo pasar de la teoría a un trabajo real</h1>
+<p><strong>Empezá por <a href="https://laboratorio-de-ideas.netlify.app/labs/#trabajo">Del botón a la tarjeta</a></strong>. Después abrí el <a href="./">roadmap</a> y los <a href="./prompts.html">prompts</a>. El caso conductor viene de la conversación Introducción a la inteligencia artificial del proyecto APRENDIZAJE. Usá tu propio chat de aprendizaje para registrar los resultados.</p>
+<p>Los destinos externos se recuperaron de la conversación. Verificá su versión al abrirlos. tsx. Diferenciá el ejemplo didáctico de la implementación comercial de GIRA.</p>
+<h2 id="recorrido-visual">Recorrido visual</h2>
+<pre class="mermaid">flowchart TD
+ A[Problema de producto] --> B[Contexto y reglas]
+ B --> C[Prompt con alcance y evidencia]
+ C --> D[Inspección del sistema y código]
+ D --> E[Atomic Design y Figma editable]
+ E --> F[Prototipo y revisión humana]
+ F --> G[React y Storybook]
+ G --> H[Next.js y carrito]
+ H --> I[Prueba de uso y comparación]
+ I --> B
+</pre>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Momento</th>
+<th>Abrí</th>
+<th>Hacé y explicá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Día 1</td>
+<td><a href="https://laboratorio-de-ideas.netlify.app/norte-tecnologico">Norte tecnológico</a> y <a href="https://laboratorio-de-ideas.netlify.app/labs/#mapa-gira">mapa del Laboratorio</a></td>
+<td>Ubicá qué decide una persona y qué puede proponer el modelo. Recorré el <a href="https://www.figma.com/design/daJSsBW6eUTIgjVC4CQw89/GIRA-APP-DESIGN?node-id=20-206">mapa editable</a></td>
+</tr>
+<tr>
+<td>Días 2 y 3</td>
+<td><a href="https://laboratorio-de-ideas.netlify.app/labs/#gira">Atomic Design</a> y <a href="https://gira-app.netlify.app/design-system/">sistema de GIRA</a></td>
+<td>Marcá botón, contador, tarjeta, grilla y pantalla. Identificá propiedades, tokens y reglas antes de pedir cambios</td>
+</tr>
+<tr>
+<td>Días 4 y 5</td>
+<td><a href="https://www.figma.com/design/daJSsBW6eUTIgjVC4CQw89/GIRA-APP-DESIGN?node-id=25-206">Ejercicio en Figma</a> y <a href="https://www.figma.com/proto/daJSsBW6eUTIgjVC4CQw89/GIRA-APP-DESIGN?node-id=27-227&amp;starting-point-node-id=27%3A227">prototipo</a></td>
+<td>Probá dos sumas y una resta. Revisá qué capas son editables y qué sucede al llegar al límite. Confirmá el nodo antes de editar</td>
+</tr>
+<tr>
+<td>Semana 2</td>
+<td><a href="https://github.com/saulwolfdev/laboratorio-de-ideas/blob/main/labs/PackLab.tsx">PackLab.tsx en GitHub</a> y ProductCard de GIRA (Gira-App/src/components/composite/product-card.tsx)</td>
+<td>Buscá dónde se guarda la cantidad en cada caso. Si la tarjeta solo navega, seguí el flujo hasta el carrito. Compará props, manejo de eventos y persistencia</td>
+</tr>
+<tr>
+<td>Semana 3</td>
+<td><a href="https://gira-app.netlify.app/dev-hub/">Dev Hub de GIRA</a> y carrito (Gira-App/src/features/commerce/cart-state.ts)</td>
+<td>Demostrá cómo se valida stock compartido y qué cambia si el cliente declara menos envases</td>
+</tr>
+<tr>
+<td>Semana 4</td>
+<td><a href="./prompts.html#ficha-de-continuidad">Ficha de continuidad</a></td>
+<td>Documentá una respuesta incorrecta de la IA, la fuente que la contradice, tu corrección y la prueba que evita repetirla</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="taller-de-ia-aplicada-al-diseno">Taller de IA aplicada al diseño</h2>
+<p>Abrí <a href="/practica/">Conceptos locales</a>. Usá las cinco pestañas como simulaciones. Después contrastá el resultado con una herramienta real disponible en Codex.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Ejercicio sobre el mismo pedido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLM y prompt</td>
+<td>Pedí una tarjeta con contador. Repetí con fuentes, restricciones y formato de salida. Contá cuántas suposiciones comerciales agregó en cada intento</td>
+</tr>
+<tr>
+<td>Contexto</td>
+<td>Incluí producto activo, tamaño, cantidad, envases, stock y estado del local. Retirá un dato y comprobá si el modelo pregunta o lo inventa</td>
+</tr>
+<tr>
+<td>Embeddings y recuperación</td>
+<td>Compará “me faltan botellas para devolver” con “envases retornables”. Buscá qué documento responde y por qué. Un embedding representa similitud semántica. Si solo buscaste texto, registrá búsqueda literal. Para practicar recuperación sin infraestructura, elegí manualmente el fragmento pertinente y exigí que la respuesta lo cite</td>
+</tr>
+<tr>
+<td>Tool y MCP</td>
+<td>Diferenciá la acción de inspeccionar un nodo del protocolo que permite acceder a esa herramienta. Verificá permisos, identificador y respuesta antes de confiar en ella</td>
+</tr>
+<tr>
+<td>Skill y arquitectura agéntica</td>
+<td>Escribí una secuencia de inspección, propuesta, aprobación, ejecución y revisión. Simulá acceso denegado y definí cómo retomar sin duplicar la tarjeta</td>
+</tr>
+<tr>
+<td>Ética conversacional</td>
+<td>Si falla el guardado, redactá un mensaje que indique qué se conservó y cómo reintentar. Probá que la interfaz no anuncie una compra inexistente</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="usa-tambien-los-otros-chats-de-aprendizaje">Usá también los otros chats de APRENDIZAJE</h3>
+<p>Esta selección se organiza por los títulos del proyecto. Son ejercicios propuestos para conectar cada tema con la práctica.</p>
+<ul>
+<li>IA para UX y Cursos de IA · elegí una técnica y compará dos respuestas al mismo brief.</li>
+<li>Norte tecnológico y Arquitectura agéntica · dibujá dónde viven el estado, las herramientas y la aprobación.</li>
+<li>Ética de la IA conversacional · revisá mensajes de error y cargos inesperados.</li>
+<li>Perfil de ingeniería IA y Programa AI Engineering Henry · vinculá cada competencia que estudies con una evidencia técnica y una pregunta de entrevista.</li>
+</ul>
+<h2 id="prompt-para-retomar-sin-perder-el-hilo">Prompt para retomar sin perder el hilo</h2>
+<blockquote>
+<p>Estoy en el día [n] del Laboratorio de Ideas. Leé laboratorio-de-ideas/03-product-design-frontend/./aprendizaje.html y el roadmap. Consultá los mensajes pertinentes de APRENDIZAJE → INTRODUCCIÓN A LA INTELIGENCIA ARTIFICIAL si tenés acceso. Contrastá las novedades con mi última ficha [pegar]. Explicame el concepto con un diagrama, un ejemplo de GIRA, su nodo de Figma y el archivo React correspondiente. Pedime una predicción antes de mostrar el resultado. Señalá qué está simulado y qué verificaste. Cerrá con un ejercicio de entrevista y una ficha para el próximo día. Solo lectura.</p>
+</blockquote>
+<p>Las conversaciones nuevas requieren una revisión posterior. Estos enlaces no mantienen una sincronización automática. Si el chat no es accesible, usá la última ficha y pedí solo el fragmento faltante.</p>
+</main></html>

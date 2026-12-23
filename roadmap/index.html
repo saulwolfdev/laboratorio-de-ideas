@@ -1,0 +1,246 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 · Product Design y Frontend Senior en un mismo flujo · Laboratorio de Ideas</title>
+<style>
+:root{color-scheme:light dark;--link:light-dark(#2948ad,#a1b6ff);--line:light-dark(#d8deed,#404960)}
+body{font:1.05rem/1.6 system-ui;margin:auto;max-width:62rem;padding:1.25rem;overflow-wrap:anywhere}
+nav{display:flex;gap:1rem;flex-wrap:wrap;padding-block:1rem;border-bottom:1px solid var(--line)}
+a{color:var(--link);text-underline-offset:.2em}h1,h2,h3{line-height:1.2;text-wrap:balance}h1{font-size:clamp(2rem,5vw,3.2rem)}h2{margin-top:2em}
+.scroll{overflow:auto}table{border-collapse:collapse;min-width:36rem}th,td{text-align:left;vertical-align:top;padding:.75rem;border-bottom:1px solid var(--line)}
+blockquote{border-left:4px solid var(--link);padding:0 1rem;margin:1.5rem 0}li{margin:.6rem 0}
+</style>
+<nav><a href="/">← Laboratorio</a><a href="./">20 días</a><a href="./aprendizaje.html">IA aplicada</a><a href="./prompts.html">8 prompts</a><a href="/labs/#trabajo">Simulador</a></nav>
+<main><h1 id="product-design-y-frontend-senior-en-un-mismo-flujo">03 · Product Design y Frontend Senior en un mismo flujo</h1>
+<p><a href="./aprendizaje.html">Empezá en APRENDIZAJE · Chat, mapa, Figma y ejercicio guiado</a></p>
+<p>Si el lunes te sumás a un equipo, tu primera tarea es entender qué decisión necesita el equipo y qué evidencia tenés. Usá GIRA como práctica local. En otro trabajo reemplazá sus reglas, rutas y referencias por las del producto real.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tiempo disponible</th>
+<th>Qué hacer</th>
+<th>Qué mostrar al cierre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 semana</td>
+<td>Días 1 a 5</td>
+<td>Una interacción de alta fidelidad comparada con la interfaz actual</td>
+</tr>
+<tr>
+<td>3 semanas</td>
+<td>Días 1 a 15</td>
+<td>Un cambio aprobado en React y Next.js, con historias y pruebas</td>
+</tr>
+<tr>
+<td>1 mes</td>
+<td>Días 1 a 20, cuatro semanas laborales</td>
+<td>Flujo completo revisado, evidencia de uso y entrega al equipo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Son recorridos acumulativos. Si ya dominás una tarea, demostrá su criterio de salida y avanzá. Reservá cada día un bloque para practicar sin asistencia, otro para revisar con Codex y un cierre para registrar evidencia. Las etapas de escritura requieren el alcance aprobado. Sin autorización, trabajá con las historias existentes y prepará la especificación pendiente.</p>
+<p><strong>Accesos</strong> · <a href="./prompts.html">Ocho prompts para Codex</a> · <a href="/practica/">Práctica de React y TypeScript</a> · Entorno local de GIRA (Gira-App/docs/vscode.md)</p>
+<h2 id="lunes-por-la-manana">Lunes por la mañana</h2>
+<ol>
+<li><strong>Primeros 30 minutos.</strong> Pedí el objetivo del sprint, el problema reportado, el archivo Figma vigente, la biblioteca, el ticket y quién aprueba. Preguntá qué errores cuestan dinero y qué comportamiento debe conservarse.</li>
+<li><strong>Siguientes 45 minutos.</strong> Recorré la compra como cliente. Registrá dónde elegís tamaño, dónde sumás cantidad y cuándo cambia el importe. Guardá una captura del punto de partida con ancho y estado.</li>
+<li><strong>Antes del mediodía.</strong> Escribí una hipótesis comprobable. En GIRA, probá si alguien puede pedir dos packs x3 y explicar qué paga por envases antes de confirmar. Anotá qué observaste y qué todavía suponés.</li>
+<li><strong>Cierre del día.</strong> Compartí con el equipo el problema, dos alternativas, su costo, una recomendación y la decisión que necesitás. Elegí una señal de éxito y una de riesgo. Por ejemplo, completar la selección sin ayuda y detectar errores al interpretar el total. No inventes una línea base.</li>
+</ol>
+<h2 id="semana-1-de-la-necesidad-al-prototipo-de-alta-fidelidad">Semana 1 · De la necesidad al prototipo de alta fidelidad</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Día</th>
+<th>Cómo practicar</th>
+<th>Evidencia de salida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · Producto</td>
+<td>Seguí la agenda del lunes y ejecutá el prompt 01 o retomá GIRA en 02</td>
+<td>Brief de una página y preguntas abiertas</td>
+</tr>
+<tr>
+<td>2 · UX</td>
+<td>Dibujá el recorrido normal y el de stock insuficiente. Compará agregar directo con abrir detalle. Resolvé D01–D09 con quien decide</td>
+<td>Diagrama y decisiones con motivos</td>
+</tr>
+<tr>
+<td>3 · Sistema</td>
+<td>Ejecutá 03. Compará una instancia de Figma con la historia Disponible. Rastreá precio, foto, color y espaciado hasta su fuente</td>
+<td>Mapa de propiedades y faltantes</td>
+</tr>
+<tr>
+<td>4 · Figma</td>
+<td>Con aprobación, aplicá 04 y 05 siguiendo la práctica de abajo. Probá la tarjeta dentro de la grilla real</td>
+<td>Nodo editable y prototipo navegable</td>
+</tr>
+<tr>
+<td>5 · Revisión</td>
+<td>Ejecutá 06. Pedí a alguien que agregue, corrija y explique el total sin darle pistas</td>
+<td>Demo de cinco minutos, hallazgos y próximos cambios</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="como-construir-alta-fidelidad-en-figma">Cómo construir alta fidelidad en Figma</h3>
+<ol>
+<li>Abrí el enlace al nodo de referencia. En el panel de capas distinguí instancia, componente principal y frame. Revisá la biblioteca habilitada y las variables vinculadas. Trabajá en el espacio acordado, conservando el original.</li>
+<li>Insertá una instancia desde Assets si existe. Si falta y se autorizó crearla, armá un frame con foto, información y acciones. Usá Auto Layout con Shift+A en cada grupo que deba redistribuirse. Tomá separación, padding, radios y estilos de las referencias verificadas.</li>
+<li>Probá Fill container para el bloque que ocupa el espacio restante y Hug contents para contenido que crece con el texto. Redimensioná el contenedor padre. Si el precio empuja el contador fuera del frame, revisá el ancho del grupo de texto y el ajuste de línea antes de reducir la tipografía.</li>
+<li>Vinculá variables semánticas y estilos. Conservá el precio y el nombre como texto editable y la foto como recurso reemplazable. Verificá recorte, sombra y superposición sobre el fondo real. Si un valor no tiene fuente, registralo como pendiente.</li>
+<li>Exponé propiedades de texto y de intercambio de instancia cuando correspondan. Reservá variantes para diferencias de estado. En Prototype conectá las transiciones aprobadas con Change to cuando sean variantes del mismo conjunto. Usá ejemplos representativos para cantidades y errores.</li>
+<li>En Present probá primera suma, segunda suma, resta y recuperación. Cambiá el producto y estirá el frame. Revisá que se mantengan vínculos y jerarquía. El prototipo simula el flujo. El cálculo del stock y la persistencia se prueban en la app.</li>
+</ol>
+<h2 id="semana-2-del-nodo-a-react-y-storybook">Semana 2 · Del nodo a React y Storybook</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Día</th>
+<th>Cómo practicar</th>
+<th>Evidencia de salida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 · Entorno</td>
+<td>En Gira-App revisá Node y dependencias según la guía local. Iniciá npm run dev y npm run storybook en terminales separadas</td>
+<td>App en localhost:3000 e historias en localhost:6006</td>
+</tr>
+<tr>
+<td>7 · React</td>
+<td>Abrí GIRA/Producto/Pack. Compará Disponible y SinStock. Seguí los argumentos hasta ProductCard. Explicá qué recibe, qué deriva y qué acción delega</td>
+<td>Tabla de propiedades, eventos y responsable del estado</td>
+</tr>
+<tr>
+<td>8 · TypeScript</td>
+<td>Separá tamaño permitido, cantidad y disponibilidad. Recorré addPack y updateCartLine. Identificá qué combinaciones serían inválidas</td>
+<td>Contrato de componente y casos límite</td>
+</tr>
+<tr>
+<td>9 · Implementación</td>
+<td>Con aprobación ejecutá 07 para el alcance acordado. Reutilizá Stepper y separá navegación de botones. Modelá estados con historias aisladas</td>
+<td>Cambio local revisable e historias reproducibles</td>
+</tr>
+<tr>
+<td>10 · Accesibilidad</td>
+<td>Usá Tab, Enter y Espacio. Comprobá el nombre de cada acción, foco tras eliminar, lectura del error y zoom</td>
+<td>Registro de pruebas y defectos corregidos o pendientes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="semana-3-next.js-e-integracion-real">Semana 3 · Next.js e integración real</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Día</th>
+<th>Cómo practicar</th>
+<th>Evidencia de salida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11 · App Router</td>
+<td>Seguí /combos/ desde src/app hasta la UI comercial. Marcá dónde se necesita navegador, eventos o almacenamiento y qué puede renderizar el servidor</td>
+<td>Mapa de responsabilidades y límite cliente/servidor</td>
+</tr>
+<tr>
+<td>12 · Estado</td>
+<td>Compará carga inicial, hidratación, recarga y navegación al carrito. Revisá que no se muestre un cero engañoso antes de leer la sesión</td>
+<td>Recorrido con el mismo carrito y sin duplicar estado</td>
+</tr>
+<tr>
+<td>13 · Negocio</td>
+<td>Probá dos x3 frente a un x6, envases parciales, último pack, stock compartido y local cerrado</td>
+<td>Matriz con importes esperados y observados</td>
+</tr>
+<tr>
+<td>14 · Calidad</td>
+<td>En el proyecto autorizado ejecutá npm run lint, npm run typecheck, npm test, npm run build-storybook y npm run build. Separá fallos preexistentes</td>
+<td>Resultado de cada comando y reproducción de fallos</td>
+</tr>
+<tr>
+<td>15 · Entrega</td>
+<td>Ejecutá 08 con el mismo ancho y datos en Figma, Storybook y Next.js. Mostrá el recorrido en móvil y escritorio</td>
+<td>Comparación, diferencias justificadas y borrador de revisión técnica</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="semana-4-criterio-senior-y-seguimiento">Semana 4 · Criterio senior y seguimiento</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Día</th>
+<th>Cómo practicar</th>
+<th>Evidencia de salida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16 · Investigación</td>
+<td>Observá a usuarios disponibles con la misma tarea. Separá cita, conducta e interpretación. Sin participantes, registrá una revisión experta como tal</td>
+<td>Hallazgos priorizados por impacto y evidencia</td>
+</tr>
+<tr>
+<td>17 · Iteración</td>
+<td>Elegí el problema de mayor impacto. Compará dos soluciones por comprensión, accesibilidad, esfuerzo y riesgo comercial</td>
+<td>Decisión argumentada y alcance de revisión</td>
+</tr>
+<tr>
+<td>18 · Rendimiento</td>
+<td>Medí carga de imágenes, saltos de diseño y respuesta del contador con las mismas condiciones antes y después</td>
+<td>Mediciones reproducibles y límites del entorno</td>
+</tr>
+<tr>
+<td>19 · Sistema</td>
+<td>Revisá si el cambio sirve en Home y combos. Documentá variantes, usos incorrectos y divergencias entre diseño y código</td>
+<td>Ficha de componente y responsable de mantenimiento</td>
+</tr>
+<tr>
+<td>20 · Presentación</td>
+<td>Mostrá problema, alternativa descartada, prototipo, interfaz, pruebas y pendientes. Explicá cómo revertir el cambio y qué medir después</td>
+<td>Caso de estudio y plan de seguimiento sin atribuir impacto no medido</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="como-mantener-figma-y-codigo-conectados">Cómo mantener Figma y código conectados</h2>
+<p>Para cada cambio conservá una fila como esta. Las rutas de Gira-App identifican archivos en el proyecto de práctica.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Nodo Figma y versión</th>
+<th>React</th>
+<th>Historia</th>
+<th>Ruta</th>
+<th>Fuente de verdad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pendiente de enlace</td>
+<td>ProductCard (Gira-App/src/components/composite/product-card.tsx)</td>
+<td>GIRA/Producto/Pack → Disponible (Gira-App/stories/product-card.stories.tsx)</td>
+<td>/</td>
+<td>Tokens (Gira-App/design-system/tokens/) y diseño aprobado</td>
+</tr>
+<tr>
+<td>Pendiente de enlace</td>
+<td>Stepper y Cart (Gira-App/src/features/commerce/commerce-ui.tsx)</td>
+<td>Revisar cobertura comercial (Gira-App/stories/commerce.stories.tsx)</td>
+<td>/carrito/</td>
+<td>Reglas del carrito (Gira-App/src/features/commerce/cart-state.ts)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Figma → código.</strong> Copiá el enlace a la selección, anotá versión y estado, consultá Code Connect si hay mapeo y contrastá la captura con la historia. Confirmá que las propiedades tienen el mismo significado. Un nombre parecido no prueba equivalencia.</li>
+<li><strong>Código → Figma.</strong> Identificá el cambio aprobado, vinculá la historia y actualizá solo el nodo autorizado. Compará propiedades, variables y captura. Si las dos fuentes cambiaron, presentá ambas diferencias antes de sobrescribir.</li>
+<li><strong>Sin Code Connect.</strong> Conservá esta tabla con URL del nodo, ruta del archivo, historia, commit, responsable y fecha de revisión. No presupongas sincronización automática. Publicar mapeos o bibliotecas requiere autorización.</li>
+</ul>
+<h2 id="prompt-de-acompanamiento-diario">Prompt de acompañamiento diario</h2>
+<blockquote>
+<p>Actuá como mi mentor Senior Product Designer y Frontend React/Next. Leé laboratorio-de-ideas/03-product-design-frontend/./. Hoy hago el día [número] del recorrido [1 semana, 3 semanas o 1 mes]. Tengo [tiempo]. Empezá con una pregunta de diagnóstico y una tarea basada en [ticket o GIRA]. Esperá mi intento antes de dar la solución. Revisá mi evidencia como en una crítica de diseño y una revisión técnica. Pedime que explique una decisión, un riesgo y cómo lo probaría. Cerrá con lo demostrado, lo pendiente y el próximo ejercicio. Solo lectura hasta que autorice cambios.</p>
+</blockquote>
+<p><strong>Ficha de cierre diario</strong> · Día y objetivo [ ] · Evidencia o enlace [ ] · Decisión y alternativa descartada [ ] · Prueba y resultado [ ] · Bloqueo [ ] · Qué retomar mañana [ ].</p>
+</main></html>

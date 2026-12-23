@@ -1,0 +1,200 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GIRA · De la idea a Figma y React · Laboratorio de Ideas</title>
+<style>
+:root{color-scheme:light dark;--link:light-dark(#2948ad,#a1b6ff);--line:light-dark(#d8deed,#404960)}
+body{font:1.05rem/1.6 system-ui;margin:auto;max-width:62rem;padding:1.25rem;overflow-wrap:anywhere}
+nav{display:flex;gap:1rem;flex-wrap:wrap;padding-block:1rem;border-bottom:1px solid var(--line)}
+a{color:var(--link);text-underline-offset:.2em}h1,h2,h3{line-height:1.2;text-wrap:balance}h1{font-size:clamp(2rem,5vw,3.2rem)}h2{margin-top:2em}
+.scroll{overflow:auto}table{border-collapse:collapse;min-width:36rem}th,td{text-align:left;vertical-align:top;padding:.75rem;border-bottom:1px solid var(--line)}
+blockquote{border-left:4px solid var(--link);padding:0 1rem;margin:1.5rem 0}li{margin:.6rem 0}
+</style>
+<nav><a href="/">← Laboratorio</a><a href="./">20 días</a><a href="./aprendizaje.html">IA aplicada</a><a href="./prompts.html">8 prompts</a><a href="/labs/#trabajo">Simulador</a></nav>
+<main><h1 id="gira-de-la-idea-a-figma-y-react">GIRA · De la idea a Figma y React</h1>
+<p><a href="./aprendizaje.html">Empezá en APRENDIZAJE · Chat, mapa, Figma y ejercicio guiado</a></p>
+<p>Pegá los prompts en el chat de Codex con Gira-App abierto. Usá uno por vez y reemplazá los campos entre corchetes. Para obtener el enlace de destino, seleccioná el frame o componente en Figma y copiá el enlace a la selección. Una URL de archivo sin nodo requiere indicar también la página y el destino exacto.</p>
+<p><strong>Para la tarjeta de packs, empezá en 02.</strong> Ya hay análisis inicial. Las recomendaciones siguen pendientes de aprobación. Podés resolver 02 sin tener abierto Figma. A partir de 03 necesitás identificar el destino.</p>
+<h2 id="como-controlar-el-alcance">Cómo controlar el alcance</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Etapas</th>
+<th>Resultado</th>
+<th>Permiso que concede el prompt al enviarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01–03</td>
+<td>Inventario, decisiones y especificación</td>
+<td>Solo lectura</td>
+</tr>
+<tr>
+<td>04–05</td>
+<td>Diseño editable y estados</td>
+<td>Edición en el destino indicado de Figma</td>
+</tr>
+<tr>
+<td>06</td>
+<td>Revisión del diseño</td>
+<td>Solo lectura</td>
+</tr>
+<tr>
+<td>07</td>
+<td>Implementación y pruebas</td>
+<td>Edición local del proyecto</td>
+</tr>
+<tr>
+<td>08</td>
+<td>Comparación final</td>
+<td>Solo lectura</td>
+</tr>
+</tbody>
+</table></div>
+<p>Leer esta guía no autoriza ejecutar sus etapas. Si cambiás de chat, pegá también la ficha de continuidad del último paso. Si cambia el producto, reemplazá el caso de packs por el objetivo y las reglas del nuevo flujo.</p>
+<h2 id="investigar-un-componente">01 · Investigar un componente</h2>
+<blockquote>
+<p>Leé laboratorio-de-ideas/03-product-design-frontend/figma-prompts.md y ejecutá únicamente 01 para [componente y pantalla]. El usuario necesita [acción y resultado]. Revisá el repositorio actual, las rutas, Storybook, tokens, componentes, estado y persistencia. Identificá qué se reutiliza, qué se duplica y qué falta. Citá archivos y símbolos. Separá reglas verificadas, recomendaciones y preguntas. Entregá criterios de aceptación comprobables y la ficha de continuidad. Solo análisis, sin generar código ni modificar archivos o Figma.</p>
+</blockquote>
+<h2 id="decidir-la-interaccion-de-la-tarjeta-de-packs">02 · Decidir la interacción de la tarjeta de packs</h2>
+<blockquote>
+<p>Ejecutá únicamente 02 de laboratorio-de-ideas/03-product-design-frontend/figma-prompts.md para GIRA. Quiero sumar y restar packs. Contrastá las decisiones D01–D09 de esta guía con el carrito actual. Explicá el recorrido del primer agregado, el segundo, la resta y la eliminación. Mostrá qué pasa con los envases y el importe en cada paso. Agrupá las dudas que requieren mi decisión y ofrecé una respuesta breve que pueda completar. No des por aprobadas tus recomendaciones. Detenete antes de diseñar o generar código. Solo lectura.</p>
+</blockquote>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decisión pendiente</th>
+<th>Alternativas para discutir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D01</td>
+<td>Ubicación</td>
+<td>Home, catálogo, combos o varias vistas</td>
+</tr>
+<tr>
+<td>D02</td>
+<td>Unidad de la tarjeta</td>
+<td>Presentación fija o cerveza con selector de tamaño</td>
+</tr>
+<tr>
+<td>D03</td>
+<td>Estado inicial</td>
+<td>Agregar, contador en cero o botón de suma</td>
+</tr>
+<tr>
+<td>D04</td>
+<td>Después de agregar</td>
+<td>Permanecer, confirmar en pantalla o ir al carrito</td>
+</tr>
+<tr>
+<td>D05</td>
+<td>Envases</td>
+<td>Declarar por pack, en la tarjeta, en un panel o en el carrito. Definir también qué ocurre al restar</td>
+</tr>
+<tr>
+<td>D06</td>
+<td>Importe visible</td>
+<td>Precio por pack, subtotal o ambos. Aclarar dónde se informa el cargo por faltantes</td>
+</tr>
+<tr>
+<td>D07</td>
+<td>Última resta</td>
+<td>Eliminar, pedir confirmación o permitir deshacer</td>
+</tr>
+<tr>
+<td>D08</td>
+<td>Acceso al detalle</td>
+<td>Foto y nombre, acción explícita o superficie separada del contador</td>
+</tr>
+<tr>
+<td>D09</td>
+<td>Stock insuficiente</td>
+<td>Definir disponibilidad del botón, mensaje y recuperación</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prueba para decidir D05.</strong> Con un pack x3 y tres envases declarados, sumar otro x3 desde el carrito actual mantiene tres envases. Faltan tres y el cargo equivale a tres veces el depósito configurado. Acordá cuándo comunicarlo y cómo corregir la declaración. No supongas que el cliente trae más envases.</p>
+<blockquote>
+<p>Apruebo estas decisiones para la especificación [D01…D09 con sus respuestas]. Quedan pendientes [lista]. Actualizá la ficha en el chat. Todavía no edites Figma ni el proyecto.</p>
+</blockquote>
+<h2 id="preparar-la-especificacion-y-comprobar-el-destino">03 · Preparar la especificación y comprobar el destino</h2>
+<blockquote>
+<p>Ejecutá únicamente 03 de laboratorio-de-ideas/03-product-design-frontend/figma-prompts.md. Destino [URL de selección]. Decisiones [ficha]. En modo lectura, verificá acceso, archivo, página y nodo. Inspeccioná estructura, captura, variables, estilos, componentes de biblioteca y mapeos de Code Connect disponibles. Compará con las fuentes de GIRA indicadas abajo. Entregá una tabla de capa, componente React, componente Figma, propiedad, token de origen y variable vinculable. Indicá qué vínculo está comprobado y cuál falta. Describí jerarquía, Auto Layout, comportamiento al cambiar el ancho, estados y transiciones. Marcá diferencias y valores sin fuente. No inventes sustitutos ni crees archivos. Pedime aprobación sobre la especificación resultante.</p>
+</blockquote>
+<p>Si falta acceso, conservá la especificación local en el chat e indicá qué dato falta verificar. Si no hay archivo, acordá primero el equipo, proyecto y nombre antes de autorizar la creación.</p>
+<h2 id="construir-la-base-editable-en-figma">04 · Construir la base editable en Figma</h2>
+<blockquote>
+<p>Apruebo [versión de la especificación]. Ejecutá solo 04 de laboratorio-de-ideas/03-product-design-frontend/figma-prompts.md. Autorizo editar únicamente [URL y alcance exacto] en Figma. Revisá el destino antes de escribir. Reutilizá las instancias, variables, estilos y fotografías aprobadas. Si ya existe la tarjeta, actualizala dentro del alcance sin duplicarla. Si el destino es una instancia, no modifiques su componente principal sin autorización. Usá Auto Layout según la especificación, texto editable, fotografía reemplazable y controles separados del enlace al detalle. No uses una captura como tarjeta. Si falta una definición, dejala pendiente. Verificá la estructura y la captura resultante. Devolvé enlace al nodo, cambios y pendientes. Sin publicar bibliotecas ni tocar el repositorio.</p>
+</blockquote>
+<h2 id="completar-variantes-e-interaccion">05 · Completar variantes e interacción</h2>
+<blockquote>
+<p>Ejecutá solo 05 de laboratorio-de-ideas/03-product-design-frontend/figma-prompts.md. Autorizo editar [URL del componente o conjunto] según [ficha aprobada]. Reutilizá el contador y las propiedades disponibles. Representá los estados aprobados, diferenciando tamaño del pack, cantidad y disponibilidad. Usá propiedades editables para contenido variable y evitá crear una variante por cada número. Configurá las transiciones aprobadas del prototipo. Verificá qué se puede probar en Figma y qué depende del carrito real. Devolvé enlaces a estados, recorrido de prueba y limitaciones. No publiques ni edites código.</p>
+</blockquote>
+<h2 id="auditar-antes-de-implementar">06 · Auditar antes de implementar</h2>
+<blockquote>
+<p>Ejecutá solo 06 de laboratorio-de-ideas/03-product-design-frontend/figma-prompts.md sobre [URL] con [ficha]. En lectura, compará capturas con las referencias aprobadas e inspeccioná capas, instancias, variables vinculadas, estilos, propiedades y Auto Layout. Verificá que nombre, precio, imagen y cantidad sean editables de forma independiente. Revisá nombres largos, anchos previstos, stock agotado, cierre del local, foco y mensajes de error. Indicá qué verificaste visualmente, qué inspeccionaste en la estructura y qué queda sin probar. Entregá hallazgos por gravedad, enlace al nodo, evidencia y corrección sugerida. No modifiques nada.</p>
+</blockquote>
+<h2 id="implementar-en-react-y-storybook">07 · Implementar en React y Storybook</h2>
+<blockquote>
+<p>Apruebo el diseño [URL y versión] y las decisiones [ficha]. Autorizo solo la implementación local de 07 de laboratorio-de-ideas/03-product-design-frontend/figma-prompts.md en [pantallas]. Revisá el contexto y la captura del nodo aprobado. Reutilizá los componentes y el estado comercial de GIRA. Conservá las rutas V7. No anides botones dentro de enlaces. Si se aprobó un token nuevo, editá el JSON de origen y regenerá el CSS. Agregá historias y pruebas de los estados aprobados. Verificá teclado, foco, responsive, persistencia y errores. Revisá los scripts vigentes y ejecutá las comprobaciones pertinentes, incluidas typecheck y build-storybook. Informá archivos, resultados y límites. Sin cambios en Figma, commit, push ni despliegue.</p>
+</blockquote>
+<h2 id="comparar-figma-con-la-aplicacion">08 · Comparar Figma con la aplicación</h2>
+<blockquote>
+<p>Ejecutá únicamente 08 de laboratorio-de-ideas/03-product-design-frontend/figma-prompts.md en lectura. Compará [URL de Figma] con [ruta local e historia de Storybook] usando el mismo ancho, producto, precio, cantidad y estado. Revisá fotografía, recorte, jerarquía, espaciado, tipografía, controles y desbordes. Probá en datos simulados el recorrido aprobado y la matriz de esta guía. Separá diferencias visuales de fallos funcionales. Para cada prueba indicá PASS, FAIL, BLOCKED o NOT RUN con evidencia. No corrijas automáticamente ni publiques.</p>
+</blockquote>
+<h2 id="fuentes-y-controles-para-gira">Fuentes y controles para GIRA</h2>
+<ul>
+<li>Arquitectura (Gira-App/docs/arquitectura.md), dirección visual (Gira-App/docs/design/visual-direction.md) y sistema de imágenes (Gira-App/docs/design/image-system.md). Contrastá la identidad principal (Gira-App/docs/design/references/gira-primary-visual-reference.png) y la composición (Gira-App/docs/design/references/gira-composition-reference.jpg) con la Home aprobada.</li>
+<li>Tokens JSON (Gira-App/design-system/tokens/), ProductCard (Gira-App/src/components/composite/product-card.tsx) y UI comercial (Gira-App/src/features/commerce/commerce-ui.tsx). Revisá las diferencias entre Home, catálogo y combos. El Stepper está dentro del módulo comercial.</li>
+<li>Catálogo y precios (Gira-App/src/features/commerce/catalog.ts) y estado del carrito (Gira-App/src/features/commerce/cart-state.ts). Verificá addPack y updateCartLine antes de decidir cómo representar envases y cantidades.</li>
+</ul>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Caso de prueba</th>
+<th>Resultado a comprobar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dos Brahma x3 frente a una x6</td>
+<td>Mantener las presentaciones y aplicar el precio propio de cada una</td>
+</tr>
+<tr>
+<td>Sumar distintos tamaños de la misma cerveza</td>
+<td>Validar el stock conjunto en botellas</td>
+</tr>
+<tr>
+<td>Sumar y restar con envases declarados</td>
+<td>Respetar D05, limitar envases al total de botellas y recalcular faltantes</td>
+</tr>
+<tr>
+<td>Restar desde uno</td>
+<td>Aplicar D07 sin cantidades negativas ni afectar otras líneas</td>
+</tr>
+<tr>
+<td>Pulsaciones rápidas y navegación de ida y vuelta</td>
+<td>Tarjeta y carrito coinciden con las acciones guardadas</td>
+</tr>
+<tr>
+<td>Stock cambiado, local cerrado o fallo al guardar</td>
+<td>Evitar confirmaciones falsas y ofrecer recuperación acorde al error</td>
+</tr>
+<tr>
+<td>Usar teclado y activar el contador</td>
+<td>Mantener foco visible y evitar navegación accidental al detalle</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ficha-de-continuidad">Ficha de continuidad</h2>
+<p>Copiá esta ficha al cambiar de chat. Pedí que se complete con evidencia al terminar cada etapa.</p>
+<blockquote>
+<p>Proyecto y pantalla [ ]. Objetivo [ ]. Última etapa completada [ ]. Decisiones aprobadas [ ]. Pendientes [ ]. Referencia del repositorio [ ]. Archivo, página, URL de nodo y versión de Figma [ ]. Componentes y variables verificados [ ]. Diferencias conocidas [ ]. Pruebas y resultados [ ]. Próxima etapa solicitada [ ]. Alcance autorizado [ ].</p>
+</blockquote>
+<p>Si solo querés retomar el análisis, pegá este mensaje junto con la ficha.</p>
+<blockquote>
+<p>Leé laboratorio-de-ideas/03-product-design-frontend/figma-prompts.md y esta ficha. Comprobá qué cambió desde la última revisión. Resumí dónde estamos y cuál es la próxima decisión. Solo lectura, sin escribir en Figma ni generar código.</p>
+</blockquote>
+</main></html>

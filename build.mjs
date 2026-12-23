@@ -109,3 +109,4 @@ await import('./volumen-3/web/armar.mjs')
 await import('./ampliaciones/integrar.mjs')
 
 await import('./historial.mjs')
+cpSync('roadmap','dist/roadmap',{recursive:true})
