@@ -129,7 +129,13 @@ function speak(){
  if(v)u.voice=v
  u.lang=v?.lang||'es-419'
  u.rate=Number($('speed').value)||1
+ const start=performance.now()
  u.onend=()=>{if(token!==own)return
+  if(parts[pos].text.length>=10 && performance.now()-start<Math.min(700,parts[pos].text.length*9)/u.rate){
+   playing=false;utterance=null;render()
+   $('status').textContent='Esta voz terminó demasiado rápido. Conservamos tu lugar. Elegí otra voz del dispositivo y tocá '+$('play').textContent+'.'
+   return
+  }
   utterance=null
   if(pos+1<parts.length){pos++;speak()}
   else{playing=false;complete=true;save(key,0);render()}
