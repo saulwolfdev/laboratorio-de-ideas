@@ -110,3 +110,12 @@ await import('./ampliaciones/integrar.mjs')
 
 await import('./historial.mjs')
 cpSync('roadmap','dist/roadmap',{recursive:true})
+
+// El lector usa el texto que ya se publica. Conserva los reproductores de MP3.
+for (const name of ['index','libro','norte-tecnologico','volumen-3','ampliaciones','graficos','roadmap/index','roadmap/aprendizaje','roadmap/prompts']) {
+  const path='dist/'+name+'.html'
+  const source=readFileSync(path,'utf8')
+  if (!source.includes('/roadmap/lectura-comun.js')) {
+    writeFileSync(path,source.replace(/<title\b/i,'<script defer src="/roadmap/lectura-comun.js"></script><title'))
+  }
+}
