@@ -5,19 +5,20 @@ const host=document.createElement('div')
 host.id='lectura-comun'
 const ui=host.attachShadow({mode:'open'})
 ui.innerHTML=`<style>
-:host{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483000;font:16px/1.4 system-ui;max-width:calc(100vw - 24px);color:#f3f8ff;text-align:left}
+:host{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483000;font:16px/1.4 system-ui;max-width:calc(100vw - 24px);color:#f3f8ff;text-align:left}
 *{box-sizing:border-box}
 button,select{font:inherit;border:1px solid #53718f;border-radius:12px;background:#203850;color:inherit;padding:9px 11px;min-height:44px;cursor:pointer}
 button:focus-visible,select:focus-visible{outline:3px solid #ffcf69;outline-offset:2px}
 button:disabled{opacity:.55}
 #toggle,#play{background:#91f0d2;color:#102537;font-weight:700}
-#toggle{float:right;box-shadow:0 3px 14px #0003;border-radius:24px}
+#toggle{float:left;box-shadow:0 3px 14px #0003;border-radius:24px}
 section{width:min(395px,calc(100vw - 24px));background:#101f32;box-shadow:0 8px 30px #0004;border-radius:18px;padding:16px;max-height:75dvh;overflow:auto}
 header,.actions{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 label,small{display:block;font-size:14px;margin:9px 0 4px}
 select{width:100%;text-overflow:ellipsis}
 small{color:#cedaeb}p{font-size:15px;margin:10px 0;overflow-wrap:anywhere}
 a{color:#91f0d2}progress{width:100%;accent-color:#91f0d2}
+@media(max-width:410px){:host{bottom:calc(64px + env(safe-area-inset-bottom))}section{max-height:70dvh}}
 @media print{:host{display:none}}
 </style>
 <button id="toggle" aria-expanded="false" aria-controls="panel">▶ Escuchar texto</button>
