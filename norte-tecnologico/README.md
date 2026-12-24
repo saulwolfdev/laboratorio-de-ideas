@@ -1,11 +1,59 @@
-# Norte Tecnológico
+# Norte Tecnológico 2027
 
 [Volumen III · 43 capítulos, audio y práctica](../volumen-3/)
 
 
-## Frontend Product Engineer · IA y sistemas de diseño
+## Senior Frontend Product Engineer con IA
 
-Diseño de producto, React y arquitectura de aplicaciones inteligentes. El objetivo es poder seguir una decisión desde la necesidad de la persona hasta el dato que la interfaz presenta, explicar cómo se obtuvo y demostrar qué ocurre cuando falla.
+Quiero detectar dónde se traba una persona, diseñar la interacción y construirla en React y TypeScript hasta poder medir si resolvió el problema. Mi especialidad combina UX/UI, sistemas de diseño e IA aplicada al producto.
+
+La referencia es Product Design Engineer en Tellos. Para practicar ese recorrido, tomá una sola decisión de compra y seguí sus consecuencias desde el primer boceto en Figma hasta el comportamiento en producción.
+
+[Primer ticket de GIRA](https://laboratorio-de-ideas.netlify.app/labs/#trabajo) · [Roadmap de 20 días](../03-product-design-frontend/) · [Plan de 30 días](#plan-de-30-días) · [Grupo A](#roles-para-orientar-la-búsqueda)
+
+![GIRA en cinco pasos, desde observar la compra hasta medir los errores de cantidad](../roadmap/norte-2027.svg)
+
+### GIRA · ¿Dos packs o doce unidades?
+
+Imaginá que alguien escribe «quiero doce» y el catálogo ofrece packs de seis. Es un ejemplo de práctica con datos ficticios. Si el pedido se interpreta como doce packs, el carrito termina con 72 unidades. Antes de diseñar los botones, preguntá qué cantidad espera recibir la persona.
+
+### Del boceto a la prueba
+
+**Producto y UX/UI.** Compará dos prototipos con el mismo precio y el mismo producto. En uno mostrá «2 packs» y en el otro «2 packs × 6 = 12 unidades». Pedí que armen una compra de doce unidades y que expliquen qué recibirán. Registrá la primera respuesta antes de dar pistas.
+
+**Design Engineering.** Buscá el botón, el selector y los estilos en Figma y Storybook. Vinculá cada estado con sus componentes de React y sus tokens de diseño. Documentá qué falta. Confirmá con producto qué ocurre al restar el último pack y si se permite una compra parcial.
+
+**Frontend.** Separá la cantidad solicitada de la confirmada por el servidor. Si la persona cambia de producto mientras espera, descartá la respuesta anterior. Probá el selector con teclado y verificá que el lector de pantalla anuncie tanto packs como unidades.
+
+**IA aplicada.** Usá el modelo para interpretar el pedido escrito. El código calcula las equivalencias con datos del catálogo. Si el pedido llega por botones, alcanza con el cálculo. Conservá ese camino manual cuando falle el modelo.
+
+### Tres pruebas antes de publicar
+
+**«Quiero doce unidades».** Con seis unidades por pack, proponé dos packs. Antes de modificar el carrito, mostrá el total, pedí confirmación y revalidá precio y stock en el servidor.
+
+**«Quiero doce».** Preguntá si se refiere a packs o unidades. El carrito debe quedar igual. Una prueba automática debe verificar que todavía no se llamó a la operación de compra.
+
+**«Quiero trece unidades».** Si solo se venden packs cerrados de seis, explicá por qué la cantidad exacta es imposible. Ofrecé doce o dieciocho si hay disponibilidad y dejá que la persona elija.
+
+### Cómo demostrar que mejoró
+
+Medí cuántas personas llegan a la cantidad correcta al primer intento sobre el total que inició la tarea en cada variante. Informá los conteos y las condiciones de la prueba. Si mejora la comprensión con la etiqueta, probá después si interpretar texto aporta algo más. Medí por separado los pedidos ambiguos que la IA convirtió en una propuesta sin consultar.
+
+### GIRA AI · Asistente para el equipo de diseño
+
+Probá también la IA del lado de quien construye el producto. Dale al asistente la tarea «agregá un selector de packs». Pedile que cite la ruta del componente, el token, la historia y la regla comercial que respaldan su propuesta. Si falta la regla del último pack, debe dejarla pendiente y pedir una decisión.
+
+Empezá con archivos seleccionados a mano. Si el sistema crece, compará esa base con recuperación de documentos por nombre y por significado (RAG). Usá MCP para conectar herramientas de consulta cuando necesites reutilizarlas. Evaluá ambas versiones con los mismos pedidos y contá referencias inventadas, componentes duplicados y pruebas fallidas. Revisá la propuesta antes de generar el cambio en React.
+
+### Ruta 2027 · Qué mostrar en cada etapa
+
+**Primer trimestre · Interacción.** Entregá el selector accesible, un prototipo comparativo y las historias de estados. Empezá por el primer ticket de GIRA y usá el plan de 30 días para repasar lo que te falte.
+
+**Segundo trimestre · Producto.** Conectá el carrito al servicio, reproducí un cambio de stock y grabá cómo se recupera la interfaz. Identificá qué datos siguen simulados.
+
+**Tercer trimestre · IA aplicada.** Compará el flujo manual con la entrada por texto. Publicá los casos de prueba, los errores y una decisión razonada sobre mantener o retirar la función.
+
+**Cuarto trimestre · Producción y portfolio.** Mostrá una versión desplegada con pruebas automáticas, seguimiento de errores y una forma de volver a la versión anterior. Contá qué cambiaste después de observar el uso. Si solo hiciste pruebas de prototipo, indicá ese alcance.
 
 ![Evolución desde diseño gráfico hasta Frontend Product Engineer con IA](perfil.svg)
 
@@ -127,6 +175,18 @@ Resolver la misma consulta con una API, una herramienta y MCP. Mostrar los contr
 
 ## Roles para orientar la búsqueda
 
-Senior Frontend Engineer · Frontend Product Engineer · AI Product Engineer · Design Engineer · Frontend Engineer, AI Applications.
+### Grupo A · Qué mostrar en cada entrevista
+
+Estos puestos provienen del análisis laboral de diciembre de 2026. Las demostraciones son propuestas de práctica para el portfolio. La vigencia de las vacantes puede cambiar.
+
+| Puesto de referencia | Evidencia sugerida |
+|---|---|
+| Tellos · Product Design Engineer | Explicá cómo una confusión al comprar cambió el prototipo, el código y la medición. |
+| FX Replay · Product Engineer Frontend & Design | Mostrá el flujo completo y una decisión de producto que modificaste después de probarlo. |
+| Profound · Design Engineer / Frontend Engineer | Compará Figma y React en móvil, escritorio y navegación por teclado. |
+| Pairs · Senior Design Engineer | Mostrá cómo reutilizaste el selector en dos contextos y qué quedó fuera de su API. |
+| FinStrat · Senior Software Engineer UI/UX | Reproducí una respuesta tardía y explicá cómo protegiste el estado de la interfaz. |
+| JBK · AI-Driven Frontend Engineer | Enseñá el contexto que recibió el asistente y una sugerencia que descartaste con una prueba. |
+| Mercado Libre · Technical Leader Frontend | Defendé una decisión de arquitectura, su costo y el plan de adopción para el equipo. |
 
 Para cada postulación, elegí la demo que mejor muestre el requisito central del puesto. Distinguí una simulación de una integración real y registrá únicamente resultados medidos.
