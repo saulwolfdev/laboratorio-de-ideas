@@ -119,3 +119,31 @@ for (const name of ['index','libro','norte-tecnologico','volumen-3','ampliacione
     writeFileSync(path,source.replace(/<title\b/i,'<script defer src="/roadmap/lectura-comun.js"></script><title'))
   }
 }
+
+// Los enlaces se añaden a las páginas generadas sin cambiar los capítulos fuente.
+{
+  const ruta='/roadmap/fazt.html'
+  const guia=readFileSync('dist'+ruta,'utf8')
+  const editar=(archivo,fn)=>{
+    const path='dist/'+archivo+'.html'
+    writeFileSync(path,fn(readFileSync(path,'utf8')))
+  }
+  editar('index',html=>html.replace('<section id="teoria">',m=>m+
+    '<a class="row" href="'+ruta+'"><b>+</b><div><strong>De la interfaz al agente · Fazt</strong><p>Cinco videos, ejercicios y una simulación de pagos. Lectura en voz alta disponible.</p></div><span>Explorar →</span></a>'))
+  editar('norte-tecnologico',html=>html.replace('<p><a href="#auditoria-2027">',m=>
+    '<p><a href="'+ruta+'">De la interfaz al agente · Cinco videos de Fazt y prácticas de producto →</a></p>\n'+m))
+  const destinos=new Map()
+  for(const [,id,contenido] of guia.matchAll(/<section id="([^"]+)">([\s\S]*?)<\/section>/g)){
+    const titulo=contenido.match(/<h2>([^<]+)<\/h2>/)?.[1]
+    for(const [,num] of contenido.matchAll(/href="\/(?:libro\.html|volumen-3)#capitulo-(\d+)"/g)){
+      if(!destinos.has(num))destinos.set(num,[])
+      destinos.get(num).push('<a href="'+ruta+'#'+id+'">'+titulo+' →</a>')
+    }
+  }
+  function agregar(encabezado,num){
+    const links=destinos.get(num)
+    return links?encabezado+'<p class="materials">Práctica con Fazt · '+links.join(' · ')+'</p>':encabezado
+  }
+  editar('libro',html=>html.replace(/<h1 id="c(\d+)-[^"]+">.*?<\/h1>/g,agregar))
+  editar('volumen-3',html=>html.replace(/<article class="v3chapter" id="c(\d+)" hidden><h2>.*?<\/h2>/g,agregar))
+}
