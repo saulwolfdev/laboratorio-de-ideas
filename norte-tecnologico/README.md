@@ -9,7 +9,57 @@ Quiero detectar dónde se traba una persona, diseñar la interacción y construi
 
 La referencia es Product Design Engineer en Tellos. Para practicar ese recorrido, tomá una sola decisión de compra y seguí sus consecuencias desde el primer boceto en Figma hasta el comportamiento en producción.
 
-[Primer ticket de GIRA](https://laboratorio-de-ideas.netlify.app/labs/#trabajo) · [Roadmap de 20 días](../03-product-design-frontend/) · [Plan de 30 días](#plan-de-30-días) · [Grupo A](#roles-para-orientar-la-búsqueda)
+[Primer ticket de GIRA](https://laboratorio-de-ideas.netlify.app/labs/#trabajo) · [Roadmap de 20 días](../03-product-design-frontend/) · [Plan de 30 días](#plan-de-30-días) · [Grupos A, B, C y D](#roles-para-orientar-la-búsqueda) · [Qué es fundamental](#qué-es-fundamental-en-2027)
+
+## Qué es fundamental en 2027
+
+El objetivo es poder tomar una funcionalidad completa, desde entender el problema hasta medir el uso. El grupo A orienta las postulaciones de hoy. El B indica cómo ampliar tu autonomía técnica. El C aporta criterios de UX para trabajar con IA desde el primer prototipo. El D marca especializaciones que podés postergar.
+
+### Fundamentos de frontend
+
+**JavaScript moderno, TypeScript avanzado, React avanzado y Next.js.** En GIRA, modelá por separado el pedido en borrador y el carrito confirmado. Si el usuario cambia de producto, una respuesta tardía debe conservar la selección más reciente. Explicá qué se ejecuta en el cliente y qué valida el servidor.
+
+**HTML semántico, CSS moderno, Tailwind CSS y arquitectura de componentes.** Armá el selector con botones accesibles. Separá el componente visual de la regla que calcula packs. Reutilizalo en la tarjeta y el carrito sin duplicar el cálculo.
+
+**Rendimiento, accesibilidad, Vitest y Playwright.** Medí la respuesta del selector, probá el cálculo en aislamiento y completá una compra con teclado. Verificá qué escucha quien usa un lector de pantalla al cambiar la cantidad.
+
+### Fundamentos de IA aplicada
+
+**LLM, tokens y ventanas de contexto.** Un modelo de lenguaje procesa fragmentos de texto llamados tokens. Su ventana limita la información que puede considerar en una interacción. Probá qué ocurre si omitís el tamaño del pack. El sistema debe consultar el catálogo o pedir información antes de proponer una cantidad.
+
+**Prompt Engineering y Context Engineering.** El pedido al modelo define la tarea. El contexto aporta datos, reglas y ejemplos. Mantené fija la instrucción «interpretá la cantidad» y cambiá el catálogo de seis a cuatro unidades por pack. Para doce unidades, la propuesta debe pasar de dos a tres packs.
+
+**Structured Outputs, Function Calling y Streaming.** Pedí una salida estructurada con cantidad y unidad, validala en TypeScript y permití que el modelo solicite una consulta al catálogo. Mientras llega la respuesta por partes, mostrale el progreso al usuario. Una respuesta incompleta nunca debe habilitar la confirmación.
+
+### Producto, diseño e integración
+
+**Product Discovery y Product Analytics.** Observá primero cómo interpreta la gente la palabra «pack». Después medí cuántas compras se completan con la cantidad correcta. Registrá también correcciones y abandonos para detectar una mejora aparente en la conversión que oculte errores.
+
+**Design Engineering.** Seguí una variable semántica desde Figma hasta un token en código y una historia en Storybook. Usá Atomic Design para razonar sobre composición. Revisá si Radix o shadcn/ui ya resuelven la interacción, el foco y el movimiento. Explorá Figma API o MCP cuando necesites automatizar esa comparación.
+
+**Backend y producción.** Empezá por HTTP, Fetch, REST, Node.js, Express, autenticación, errores y reintentos. Practicá SQL con PostgreSQL y compará el mismo pedido con MongoDB. Probá un webhook duplicado sin duplicar la compra. Incorporá colas o Redis cuando puedas explicar el problema que resuelven.
+
+### Seis prioridades de UX para IA
+
+**AI UX.** Mostrá qué entendió la IA. Si leyó «doce unidades», dejá esa interpretación visible y editable.
+
+**Agentic UX.** Diferenciá las acciones del asistente. Consultar stock, proponer una cantidad y modificar el carrito requieren mensajes y permisos distintos.
+
+**Generative UI.** Hacé que una respuesta validada seleccione entre componentes conocidos. Ante una unidad ambigua, presentá un selector en lugar de una tarjeta de confirmación.
+
+**Human-in-the-loop.** La persona puede revisar, corregir o cancelar antes de que el sistema ejecute la acción. Probá que cancelar deje el carrito intacto.
+
+**AI Design Systems.** Documentá estados reutilizables para interpretar, pedir aclaraciones, esperar aprobación, ejecutar y recuperar errores. Probá cada estado en Storybook.
+
+**Design to Code.** Compará el prototipo y el componente en React. Verificá tokens, tamaños, foco y comportamiento cuando el texto ocupa dos líneas.
+
+### Cómo pasar de una demo a producción
+
+En el desarrollo asistido por IA (AI-Augmented Engineering), escribí primero una especificación comprobable (Spec-Driven Development). Prepará las herramientas, permisos y pruebas que guían al agente (Harness Engineering). Usá como criterio que «quiero doce» deje el carrito sin cambios hasta aclarar la unidad.
+
+En el producto con IA (AI Product Engineering), repetí los casos de prueba con cada cambio de modelo o contexto (AI Evals). Registrá errores, latencia y costo por operación (AI Observability). Para practicar Production Engineering, automatizá las pruebas en CI/CD, separá los secretos del código y ensayá cómo volver a la versión anterior.
+
+Tu aporte desde AI Design Engineering es convertir esos resultados en decisiones de interfaz. Si el modelo confunde unidades y packs, probá mostrar ambas cantidades y medí si bajan las correcciones.
 
 ![GIRA en cinco pasos, desde observar la compra hasta medir los errores de cantidad](../roadmap/norte-2027.svg)
 
@@ -188,5 +238,45 @@ Estos puestos provienen del análisis laboral de diciembre de 2026. Las demostra
 | FinStrat · Senior Software Engineer UI/UX | Reproducí una respuesta tardía y explicá cómo protegiste el estado de la interfaz. |
 | JBK · AI-Driven Frontend Engineer | Enseñá el contexto que recibió el asistente y una sugerencia que descartaste con una prueba. |
 | Mercado Libre · Technical Leader Frontend | Defendé una decisión de arquitectura, su costo y el plan de adopción para el equipo. |
+
+### Grupo B · Nuestra evolución profesional
+
+Estos roles orientan la segunda etapa de aprendizaje. Usá cada referencia para sumar una capacidad a GIRA y conservar el foco en frontend.
+
+**Techunting · AI Product Engineer.** Conectá una API REST a PostgreSQL, desplegala en la nube y medí el resultado. Explicá qué delegaste en un agente de programación y cómo lo verificaste.
+
+**Zubale · Product Engineer.** Elegí una métrica de negocio y hacete cargo de la funcionalidad completa, desde la hipótesis hasta el seguimiento del uso.
+
+**3Y Health · AI Product Engineer.** Integrá React, Next.js y TypeScript con una herramienta MCP. Compará un agente con instrucciones sueltas y otro con pruebas y permisos definidos. Explorá Python para un servicio separado.
+
+**Pomelo · Ssr IA Engineer.** Automatizá una tarea acotada con un modelo de lenguaje. Definí cuándo el agente debe detenerse, escalar a una persona o recuperarse de un error.
+
+**Selenios · AI Product Engineer.** Diseñá una variante por voz usando Node.js, TypeScript y MongoDB. Antes de desplegar en AWS, probá qué ocurre si se transcribe mal la cantidad.
+
+**Nubank · AI Engineer, Design.** Prototipá un asistente para diseño e investigación que vincule cada recomendación con un componente o una evidencia de usuario.
+
+**Laburen · Full Stack Engineer.** La búsqueda figuraba cerrada en el análisis. Usala como práctica de Next.js, Node, PostgreSQL, Redis, MCP, RAG y streaming. Justificá qué piezas necesita realmente el caso.
+
+### Grupo C · Diseño de producto con ingeniería e IA
+
+**LA NACION · Lead UX Product Designer AI-first.** Convertí un flujo de Figma en un prototipo HTML funcional con IA y verificá que respete el sistema de diseño.
+
+**Xometry · Senior Product Designer.** Pasá del diseño a un componente ejecutable. Mostrá qué corregiste del código generado al probarlo con datos reales o simulados.
+
+**Darwoft · Lead Product Designer AI/UX/UI/Agentic.** Dibujá qué puede hacer el agente por su cuenta y dónde necesita intervención. Mostrá cómo se interrumpe una operación.
+
+**Chelsea Labs · Product Designer.** Diseñá la revisión de una sugerencia incorrecta. Permití corregir la unidad sin perder el producto elegido y explicá cómo se gestionan excepciones.
+
+### Grupo D · Especializaciones para más adelante
+
+Durante los primeros meses de 2027, priorizá entregar una experiencia completa en React. De estas referencias conviene tomar prácticas concretas y reservar la especialización para cuando el producto la justifique.
+
+**Azumo.** Practicá recuperación de documentos (RAG) y evaluación de respuestas con fuentes. Postergá la orquestación de varios agentes hasta medir dónde falla el flujo simple.
+
+**Banco Macro.** Aplicá permisos, trazabilidad y controles desde el inicio. Dejá la arquitectura multiagente en Google Cloud para una etapa posterior.
+
+**BookXchange.** Aprendé SQL para consultar pedidos y medir resultados. Profundizá Python y automatización de datos cuando una tarea del producto lo requiera.
+
+**CRAFTLabs.** Usá integración y despliegue continuos para probar y publicar la aplicación. La infraestructura empresarial de datos y nube puede esperar.
 
 Para cada postulación, elegí la demo que mejor muestre el requisito central del puesto. Distinguí una simulación de una integración real y registrá únicamente resultados medidos.
