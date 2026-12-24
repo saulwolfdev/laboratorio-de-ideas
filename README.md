@@ -5,7 +5,7 @@
 [Volumen III · 43 capítulos, audio y práctica](volumen-3/)
 
 
-[Inicio](https://laboratorio-de-ideas.netlify.app/) · [Norte Tecnológico](norte-tecnologico/) · [Libro](introduccion-a-la-ia/) · [105 gráficos](introduccion-a-la-ia/Graficos.md) · [85 sesiones de los volúmenes I y II](https://laboratorio-de-ideas.netlify.app/#escuchar)
+[Inicio](https://laboratorio-de-ideas.netlify.app/) · [Norte 2027 · Frontend Product Engineer con IA](norte-tecnologico/) · [Libro](introduccion-a-la-ia/) · [105 gráficos](introduccion-a-la-ia/Graficos.md) · [85 sesiones de los volúmenes I y II](https://laboratorio-de-ideas.netlify.app/#escuchar)
 
 ## Ruta de lectura y práctica
 
