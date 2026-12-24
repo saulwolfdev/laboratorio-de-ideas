@@ -1,5 +1,7 @@
 # Norte Tecnológico 2027
 
+[Escuchar los tres volúmenes y las ampliaciones](https://laboratorio-de-ideas.netlify.app/norte-tecnologico#escuchar-norte)
+
 **Nuestro Norte Tecnológico 2027 queda definido como Frontend Product Engineer especializado en inteligencia artificial aplicada y Design Engineering.**
 
 El objetivo final es que puedas entender un problema, diseñar la solución, construir el producto, integrar inteligencia artificial y demostrar su impacto real.
@@ -20,6 +22,10 @@ La referencia es Product Design Engineer en Tellos. Para practicar ese recorrido
 [Primer ticket de GIRA](https://laboratorio-de-ideas.netlify.app/labs/#trabajo) · [Roadmap de 20 días](../03-product-design-frontend/) · [Plan de 30 días](#plan-de-30-días) · [Grupos A, B, C y D](#roles-para-orientar-la-búsqueda) · [Qué es fundamental](#qué-es-fundamental-en-2027)
 
 [Prioridades de IA aplicada](#c-inteligencia-artificial-aplicada) · [Backend](#d-backend-para-product-engineers) · [Cloud](#e-cloud-y-producción) · [Producto](#f-producto-y-negocio) · [Ejercicios fundamentales](#qué-es-fundamental-en-2027)
+
+### Frontend Product Engineer · IA y sistemas de diseño
+
+Diseño de producto, React y arquitectura de aplicaciones inteligentes. El objetivo es poder seguir una decisión desde la necesidad de la persona hasta el dato que la interfaz presenta, explicar cómo se obtuvo y demostrar qué ocurre cuando falla.
 
 ## Mapa de conocimientos por puesto
 
@@ -378,6 +384,8 @@ Convertir una consulta de compra en restricciones editables y sugerencias de pro
 Resolver la misma consulta con una API, una herramienta y MCP. Mostrar los contratos y explicar cuándo la integración adicional facilita reutilizar una capacidad.
 
 ## Roles para orientar la búsqueda
+
+Senior Frontend Engineer · Frontend Product Engineer · AI Product Engineer · Design Engineer · Frontend Engineer, AI Applications.
 
 ### Grupo A · Qué mostrar en cada entrevista
 
