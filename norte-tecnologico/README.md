@@ -11,6 +11,87 @@ La referencia es Product Design Engineer en Tellos. Para practicar ese recorrido
 
 [Primer ticket de GIRA](https://laboratorio-de-ideas.netlify.app/labs/#trabajo) · [Roadmap de 20 días](../03-product-design-frontend/) · [Plan de 30 días](#plan-de-30-días) · [Grupos A, B, C y D](#roles-para-orientar-la-búsqueda) · [Qué es fundamental](#qué-es-fundamental-en-2027)
 
+[Prioridades de IA aplicada](#c-inteligencia-artificial-aplicada) · [Backend](#d-backend-para-product-engineers) · [Cloud](#e-cloud-y-producción) · [Producto](#f-producto-y-negocio) · [Ejercicios fundamentales](#qué-es-fundamental-en-2027)
+
+## Mapa de conocimientos por puesto
+
+Las letras de este mapa distinguen áreas de estudio. Los grupos laborales A, B, C y D clasifican oportunidades. Por ejemplo, el puesto de Tellos pertenece al grupo A y sirve para practicar las áreas de frontend, diseño, IA y producto.
+
+Las prioridades orientan el estudio para el perfil de Frontend Product Engineer con IA. Los ejercicios son propuestas de portfolio basadas en las búsquedas analizadas en diciembre de 2026. Cada empresa puede pedir una combinación distinta.
+
+### A. Frontend Engineering
+
+| Conocimiento | Prioridad |
+|---|---|
+| JavaScript moderno | 🔴 Fundamental |
+| TypeScript avanzado | 🔴 Fundamental |
+| React avanzado | 🔴 Fundamental |
+| Next.js | 🔴 Fundamental |
+| HTML semántico y CSS moderno | 🔴 Fundamental |
+| Tailwind CSS | 🔴 Fundamental |
+| Arquitectura de componentes | 🔴 Fundamental |
+| Rendimiento y accesibilidad | 🔴 Fundamental |
+| Vitest y Playwright | 🔴 Fundamental |
+| TanStack Query | 🟠 Alta |
+| Zustand | 🟠 Alta |
+| React Hook Form + Zod | 🟠 Alta |
+
+Tellos, Profound y FinStrat · Construí el selector de GIRA en React y TypeScript. Simulá dos cambios de cantidad en rápida sucesión. Si la respuesta más vieja llega última, el total debe seguir mostrando la selección más reciente. Guardá una prueba que reproduzca el error y otra que valide la corrección.
+
+### B. UX/UI y Design Engineering
+
+Pairs, LA NACION y Xometry · Armá una ficha que conecte cada variable de Figma con su token semántico, la propiedad de React y una historia de Storybook. Usá Atomic Design para identificar qué pieza se comparte entre la tarjeta y el carrito. Compará el comportamiento con teclado, con zoom y con movimiento reducido.
+
+Darwoft y Chelsea Labs · Agregá una historia para una interpretación dudosa y otra para una sugerencia rechazada. Al corregir la unidad, conservá el producto seleccionado y devolvé el foco al control adecuado. Documentá qué interacción resolviste con Radix o shadcn/ui y qué regla pertenece al producto.
+
+### C. Inteligencia artificial aplicada
+
+| Conocimiento | Prioridad |
+|---|---|
+| Fundamentos de IA y LLM | 🔴 Fundamental |
+| Tokens y ventanas de contexto | 🔴 Fundamental |
+| Prompt Engineering | 🔴 Fundamental |
+| Context Engineering | 🔴 Fundamental |
+| Structured Outputs | 🔴 Fundamental |
+| Function Calling / Tool Calling | 🔴 Fundamental |
+| Streaming | 🔴 Fundamental |
+| Vercel AI SDK | 🟠 Alta |
+| Embeddings | 🟠 Alta |
+| RAG | 🟠 Alta |
+| MCP | 🟠 Alta |
+| Arquitectura de agentes | 🟠 Alta |
+| Evaluación automatizada | 🟠 Alta |
+| Harness Engineering | 🟠 Alta |
+| Sistemas multiagente | 🟡 Posterior |
+| Fine-tuning | 🟡 Posterior |
+| Entrenamiento de modelos | ⚪ Opcional |
+
+🔴 Fundamental · Para una demo orientada a Tellos o JBK, probá tres entradas en GIRA. «Doce unidades» permite calcular una propuesta, «doce» exige una aclaración y «cancelar» debe detener la operación. Mostrá la salida estructurada, la herramienta invocada y el estado final del carrito. Interrumpí también la respuesta mientras llega por streaming.
+
+🟠 Alta · Para acercarte a 3Y Health y Nubank, construí un asistente que encuentre componentes del sistema de diseño. Compará búsqueda por nombre con embeddings y RAG. Exponé una consulta de solo lectura mediante MCP. Delimitá las herramientas del agente y automatizá la evaluación con preguntas cuya respuesta ya conozcas. Podés usar Vercel AI SDK para la integración y mantener las pruebas independientes del proveedor.
+
+🟡 Posterior · Antes de dividir el trabajo entre agentes, registrá dónde falla uno solo. Antes de probar fine-tuning, compará instrucciones y contexto con los mismos casos. Documentá si el problema persiste y cuánto costaría resolverlo.
+
+⚪ Opcional · Para este perfil alcanza con integrar y evaluar un modelo existente. Reservá el entrenamiento de modelos para una especialización que lo requiera.
+
+### D. Backend para Product Engineers
+
+Techunting y Selenios · Implementá una consulta de stock con Node.js, Express y una API REST. Desde React usá Fetch para distinguir un error HTTP de una interrupción de red. Verificá la identidad del usuario y su permiso sobre el carrito antes de escribir.
+
+Persistí el pedido en PostgreSQL con SQL y, si aporta claridad, Prisma o Drizzle. Compará cómo representarías ese pedido en MongoDB. Simulá un webhook repetido y demostrá que se registra una sola operación. Si la integración requiere trabajo asíncrono, ensayá una cola con Redis y un límite de reintentos.
+
+### E. Cloud y producción
+
+Pomelo y CRAFTLabs · Prepará un flujo de CI/CD en GitHub Actions que ejecute pruebas antes de publicar. Elegí un destino de despliegue, como Vercel, AWS o GCP. Documentá cuándo te serviría Docker. Simulá una falla del proveedor de IA y comprobá que el selector manual siga funcionando.
+
+Mostrá cómo detectarías el incidente con registros y monitoreo, qué secretos protegés, cuánto cuesta cada propuesta aceptada y cómo volverías a la versión anterior. Para el ejercicio de costos, dividí el gasto total de las consultas por las propuestas aceptadas. Si nadie aceptó, informá el gasto y cero aceptaciones.
+
+### F. Producto y negocio
+
+FX Replay, Zubale y Mercado Libre · Partí de una hipótesis comprobable. Si mostramos las unidades junto a los packs, más personas elegirán la cantidad correcta al primer intento. Compará primero las dos etiquetas y recién después agregá la sugerencia de IA. Así podés separar el efecto del diseño del efecto de la automatización.
+
+Prepará una ficha para entrevista con la hipótesis, el prototipo, el cambio de código, las pruebas y la decisión que tomarías según los resultados. Diferenciá una simulación de una medición con usuarios. Si todavía no tenés resultados, explicitá qué medirías.
+
 ## Qué es fundamental en 2027
 
 El objetivo es poder tomar una funcionalidad completa, desde entender el problema hasta medir el uso. El grupo A orienta las postulaciones de hoy. El B indica cómo ampliar tu autonomía técnica. El C aporta criterios de UX para trabajar con IA desde el primer prototipo. El D marca especializaciones que podés postergar.
