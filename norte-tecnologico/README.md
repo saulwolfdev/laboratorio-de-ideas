@@ -1,5 +1,13 @@
 # Norte Tecnológico 2027
 
+**Nuestro Norte Tecnológico 2027 queda definido como Frontend Product Engineer especializado en inteligencia artificial aplicada y Design Engineering.**
+
+El objetivo final es que puedas entender un problema, diseñar la solución, construir el producto, integrar inteligencia artificial y demostrar su impacto real.
+
+[Auditoría de los 70 capítulos](#auditoria-2027) · [C. Inteligencia artificial aplicada](#c-inteligencia-artificial-aplicada) · [Puestos de trabajo](#roles-para-orientar-la-búsqueda)
+
+
+
 [Volumen III · 43 capítulos, audio y práctica](../volumen-3/)
 
 
@@ -233,6 +241,71 @@ Entrá por el problema que querés resolver. El orden del libro sigue disponible
 Si pregunto por el stock desde una tarjeta de GIRA, React ya conoce el producto y el BFF puede consultar el inventario directamente. Si describo una compra con varias restricciones, la capa de IA puede traducir mi pedido a filtros. El catálogo sigue determinando qué productos están disponibles.
 
 [Explorar el mapa completo](../introduccion-a-la-ia/Graficos.md#figura-14) · [Ir al plan de estudio](https://laboratorio-de-ideas.netlify.app/norte-tecnologico#plan-de-30-días)
+
+<a id="auditoria-2027"></a>
+
+## Auditoría 2027 · Tres volúmenes y 70 capítulos
+
+Revisión de contenidos por títulos, apartados y términos técnicos en los 70 capítulos y las [nueve ampliaciones](../ampliaciones/). Los enlaces llevan a las lecturas existentes. Las consignas proponen cómo aplicar lo aprendido a los puestos analizados. La revisión no incluye ejecutar los proyectos ni evaluar los audios.
+
+### Volumen I · Fundamentos
+
+**Computación, reglas y aprendizaje** · [1](../introduccion-a-la-ia/Norte-01.md) · [2](../introduccion-a-la-ia/Norte-02.md) · [3](../introduccion-a-la-ia/Norte-03.md)  
+Separá las reglas de compra del problema de interpretar lenguaje. Entrenar un modelo queda como práctica opcional.
+
+**Tokens, embeddings, atención y LLM** · [4](../introduccion-a-la-ia/Norte-04.md) · [5](../introduccion-a-la-ia/Norte-05.md) · [6](../introduccion-a-la-ia/Norte-06.md) · [7](../introduccion-a-la-ia/Norte-07.md)  
+Compará el contexto de dos catálogos. Reservá la ampliación 7 sobre fine-tuning para después de evaluar la solución base.
+
+**RAG, herramientas, agentes y diseño** · [8](../introduccion-a-la-ia/Norte-08.md) · [9](../introduccion-a-la-ia/Norte-09.md) · [10](../introduccion-a-la-ia/Norte-10.md) · [11](../introduccion-a-la-ia/Norte-11.md) · [12](../introduccion-a-la-ia/Norte-12.md)  
+Mostrá de qué documento salió una recomendación y qué consulta ejecutó el sistema.
+
+### Volumen II · Ingeniería de aplicaciones con IA
+
+**Arquitectura, recuperación y contexto** · [13](../introduccion-a-la-ia/Norte-13.md) · [14](../introduccion-a-la-ia/Norte-14.md) · [15](../introduccion-a-la-ia/Norte-15.md) · [16](../introduccion-a-la-ia/Norte-16.md)  
+Comprobá con las ampliaciones 14 y 15 si el asistente encuentra el componente correcto y detecta evidencia insuficiente.
+
+**Agentes, MCP, coordinación y memoria** · [17](../introduccion-a-la-ia/Norte-17.md) · [18](../introduccion-a-la-ia/Norte-18.md) · [19](../introduccion-a-la-ia/Norte-19.md) · [20](../introduccion-a-la-ia/Norte-20.md)  
+Probá un agente con límite de intentos usando la ampliación 17. La coordinación del 19 queda para después.
+
+**Automatización, permisos, evaluación y observabilidad** · [21](../introduccion-a-la-ia/Norte-21.md) · [22](../introduccion-a-la-ia/Norte-22.md) · [23](../introduccion-a-la-ia/Norte-23.md) · [24](../introduccion-a-la-ia/Norte-24.md)  
+Usá las ampliaciones 21 y 23 para detectar una respuesta correcta que se obtuvo con una acción indebida.
+
+**Diseño, publicación y proyecto Lumbre** · [25](../introduccion-a-la-ia/Norte-25.md) · [26](../introduccion-a-la-ia/Norte-26.md) · [27](../introduccion-a-la-ia/Norte-27.md)  
+Presentá la misma decisión en Figma, React y una prueba de aceptación.
+
+### Volumen III · Frontend Product Engineering
+
+**JavaScript, TypeScript, React y Next.js** · [28](../volumen-3/md/28.md) · [29](../volumen-3/md/29.md) · [30](../volumen-3/md/30.md) · [31](../volumen-3/md/31.md) · [32](../volumen-3/md/32.md) · [33](../volumen-3/md/33.md) · [34](../volumen-3/md/34.md)  
+El 32 compara TanStack Query y Zustand. Sumá el formulario de abajo para cuidar el borrador cuando cambie el stock.
+
+**Sistema de diseño, tokens, Storybook y accesibilidad** · [35](../volumen-3/md/35.md) · [36](../volumen-3/md/36.md) · [37](../volumen-3/md/37.md) · [38](../volumen-3/md/38.md) · [39](../volumen-3/md/39.md) · [40](../volumen-3/md/40.md) · [41](../volumen-3/md/41.md) · [42](../volumen-3/md/42.md)  
+Relacioná una variable de Figma con una historia de error accesible y la ficha del componente para agentes.
+
+**Autonomía, prompts, contexto y especificaciones** · [43](../volumen-3/md/43.md) · [44](../volumen-3/md/44.md) · [45](../volumen-3/md/45.md) · [46](../volumen-3/md/46.md) · [47](../volumen-3/md/47.md)  
+Reutilizá las ampliaciones 44, 46 y 47 para optimizar instrucciones, configurar el entorno del agente y verificar el cambio.
+
+**Skills, MCP, orquestación y portabilidad** · [48](../volumen-3/md/48.md) · [49](../volumen-3/md/49.md) · [50](../volumen-3/md/50.md) · [51](../volumen-3/md/51.md)  
+Repetí un pedido con otro asistente. Compará el resultado contra las mismas reglas antes de sumar agentes.
+
+**Contrato, streaming, Generative UI y UX de IA** · [52](../volumen-3/md/52.md) · [53](../volumen-3/md/53.md) · [54](../volumen-3/md/54.md) · [55](../volumen-3/md/55.md)  
+El 53 aborda streaming mediante entregas parciales y cancelación. El 54 restringe los componentes. En el 55 probá si el usuario entiende una sugerencia incierta.
+
+**Persistencia, voz, permisos y costos** · [56](../volumen-3/md/56.md) · [57](../volumen-3/md/57.md) · [58](../volumen-3/md/58.md)  
+Comprobá que una transcripción errónea se pueda corregir antes de escribir en la base de datos.
+
+**Calidad, pruebas y producción** · [59](../volumen-3/md/59.md) · [60](../volumen-3/md/60.md) · [61](../volumen-3/md/61.md) · [62](../volumen-3/md/62.md) · [63](../volumen-3/md/63.md) · [64](../volumen-3/md/64.md)  
+Automatizá el cálculo en el 60 con Vitest y la interacción en el 61 con Playwright. Medí la espera y ensayá la recuperación.
+
+**Discovery, arquitectura, portfolio y entrega** · [65](../volumen-3/md/65.md) · [66](../volumen-3/md/66.md) · [67](../volumen-3/md/67.md) · [68](../volumen-3/md/68.md) · [69](../volumen-3/md/69.md) · [70](../volumen-3/md/70.md)  
+Conectá la pregunta del 65 con la demo del 70. Usá los capítulos intermedios para defender la decisión en una entrevista.
+
+### Práctica complementaria · El stock cambió mientras escribías
+
+FinStrat y FX Replay · Aplicá los capítulos 29, 32, 41, 60 y 61 al mismo formulario. En un catálogo ficticio quedan cinco packs. La persona escribe cuatro y, antes de confirmar, el servidor informa que quedan tres. ¿Qué debería conservar la interfaz?
+
+Con React Hook Form conservá el borrador de cuatro packs. Con Zod validá que la cantidad sea un entero positivo. Separá esa regla estable del stock cambiante. Mostrá «Pediste 4 packs y quedan 3. Elegí otra cantidad» junto al campo y asociá el mensaje con aria-describedby. El servidor vuelve a validar la disponibilidad al confirmar.
+
+En Vitest probá cero, decimales y una cantidad válida. En Playwright simulá la actualización de cinco a tres. Comprobá que el campo conserve el cuatro, que el total confirmado no cambie y que corregir a tres permita continuar. Para medir la experiencia, registrá cuántas personas logran corregir el pedido sin reiniciar la compra.
 
 ## Stack de trabajo
 
