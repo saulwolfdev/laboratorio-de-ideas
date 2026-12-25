@@ -1,12 +1,16 @@
 # Norte Tecnológico 2027
 
+[Trabajo · 7, 15, 20 o 30 días](https://laboratorio-de-ideas.netlify.app/roadmap/trabajo) · [Stack](#stack-de-trabajo) · [Figma a React](https://laboratorio-de-ideas.netlify.app/roadmap/trabajo#ticket) · [Escuchar el plan](https://laboratorio-de-ideas.netlify.app/roadmap/trabajo#auto) · [Fazt](https://laboratorio-de-ideas.netlify.app/roadmap/fazt)
+
+Trabajo conecta cada jornada con una entrega, una prueba y los capítulos necesarios. Labs propone decisiones de producto y experimentos. Práctica reúne código y pruebas reproducibles. La ruta se basa en competencias. Las fuentes laborales se consultan en el apartado de mercado.
+
 [Escuchar los tres volúmenes y las ampliaciones](https://laboratorio-de-ideas.netlify.app/norte-tecnologico#escuchar-norte)
 
 **Nuestro Norte Tecnológico 2027 queda definido como Frontend Product Engineer especializado en inteligencia artificial aplicada y Design Engineering.**
 
 El objetivo final es que puedas entender un problema, diseñar la solución, construir el producto, integrar inteligencia artificial y demostrar su impacto real.
 
-[Auditoría de los 70 capítulos](#auditoria-2027) · [C. Inteligencia artificial aplicada](#c-inteligencia-artificial-aplicada) · [Puestos de trabajo](#roles-para-orientar-la-búsqueda)
+[Auditoría de los 70 capítulos](#auditoria-2027) · [C. Inteligencia artificial aplicada](#c-inteligencia-artificial-aplicada) · [Qué pide el mercado](https://laboratorio-de-ideas.netlify.app/roadmap/trabajo#mercado)
 
 
 
@@ -17,7 +21,7 @@ El objetivo final es que puedas entender un problema, diseñar la solución, con
 
 Quiero detectar dónde se traba una persona, diseñar la interacción y construirla en React y TypeScript hasta poder medir si resolvió el problema. Mi especialidad combina UX/UI, sistemas de diseño e IA aplicada al producto.
 
-La referencia es Product Design Engineer en Tellos. Para practicar ese recorrido, tomá una sola decisión de compra y seguí sus consecuencias desde el primer boceto en Figma hasta el comportamiento en producción.
+Seguí una decisión desde el primer boceto de Figma hasta la métrica que te permite evaluar su impacto.
 
 [Primer ticket de GIRA](https://laboratorio-de-ideas.netlify.app/labs/#trabajo) · [Roadmap de 20 días](../03-product-design-frontend/) · [Plan de 30 días](#plan-de-30-días) · [Grupos A, B, C y D](#roles-para-orientar-la-búsqueda) · [Qué es fundamental](#qué-es-fundamental-en-2027)
 
@@ -27,9 +31,9 @@ La referencia es Product Design Engineer en Tellos. Para practicar ese recorrido
 
 Diseño de producto, React y arquitectura de aplicaciones inteligentes. El objetivo es poder seguir una decisión desde la necesidad de la persona hasta el dato que la interfaz presenta, explicar cómo se obtuvo y demostrar qué ocurre cuando falla.
 
-## Mapa de conocimientos por puesto
+## Mapa de competencias
 
-Las letras de este mapa distinguen áreas de estudio. Los grupos laborales A, B, C y D clasifican oportunidades. Por ejemplo, el puesto de Tellos pertenece al grupo A y sirve para practicar las áreas de frontend, diseño, IA y producto.
+Leé cada tecnología junto a la tarea que te permite resolver.
 
 Las prioridades orientan el estudio para el perfil de Frontend Product Engineer con IA. Los ejercicios son propuestas de portfolio basadas en las búsquedas analizadas en diciembre de 2026. Cada empresa puede pedir una combinación distinta.
 
@@ -50,13 +54,13 @@ Las prioridades orientan el estudio para el perfil de Frontend Product Engineer 
 | Zustand | 🟠 Alta |
 | React Hook Form + Zod | 🟠 Alta |
 
-Tellos, Profound y FinStrat · Construí el selector de GIRA en React y TypeScript. Simulá dos cambios de cantidad en rápida sucesión. Si la respuesta más vieja llega última, el total debe seguir mostrando la selección más reciente. Guardá una prueba que reproduzca el error y otra que valide la corrección.
+Construí el selector de GIRA en React y TypeScript. Simulá dos cambios de cantidad en rápida sucesión. Si la respuesta más vieja llega última, el total debe seguir mostrando la selección más reciente. Guardá una prueba que reproduzca el error y otra que valide la corrección.
 
 ### B. UX/UI y Design Engineering
 
-Pairs, LA NACION y Xometry · Armá una ficha que conecte cada variable de Figma con su token semántico, la propiedad de React y una historia de Storybook. Usá Atomic Design para identificar qué pieza se comparte entre la tarjeta y el carrito. Compará el comportamiento con teclado, con zoom y con movimiento reducido.
+Armá una ficha que conecte cada variable de Figma con su token semántico, la propiedad de React y una historia de Storybook. Usá Atomic Design para identificar qué pieza se comparte entre la tarjeta y el carrito. Compará el comportamiento con teclado, con zoom y con movimiento reducido.
 
-Darwoft y Chelsea Labs · Agregá una historia para una interpretación dudosa y otra para una sugerencia rechazada. Al corregir la unidad, conservá el producto seleccionado y devolvé el foco al control adecuado. Documentá qué interacción resolviste con Radix o shadcn/ui y qué regla pertenece al producto.
+Agregá una historia para una interpretación dudosa y otra para una sugerencia rechazada. Al corregir la unidad, conservá el producto seleccionado y devolvé el foco al control adecuado. Documentá qué interacción resolviste con Radix o shadcn/ui y qué regla pertenece al producto.
 
 ### C. Inteligencia artificial aplicada
 
@@ -80,9 +84,9 @@ Darwoft y Chelsea Labs · Agregá una historia para una interpretación dudosa y
 | Fine-tuning | 🟡 Posterior |
 | Entrenamiento de modelos | ⚪ Opcional |
 
-🔴 Fundamental · Para una demo orientada a Tellos o JBK, probá tres entradas en GIRA. «Doce unidades» permite calcular una propuesta, «doce» exige una aclaración y «cancelar» debe detener la operación. Mostrá la salida estructurada, la herramienta invocada y el estado final del carrito. Interrumpí también la respuesta mientras llega por streaming.
+🔴 Fundamental · Probá tres entradas en GIRA. «Doce unidades» permite calcular una propuesta, «doce» exige una aclaración y «cancelar» debe detener la operación. Mostrá la salida estructurada, la herramienta invocada y el estado final del carrito. Interrumpí también la respuesta mientras llega por streaming.
 
-🟠 Alta · Para acercarte a 3Y Health y Nubank, construí un asistente que encuentre componentes del sistema de diseño. Compará búsqueda por nombre con embeddings y RAG. Exponé una consulta de solo lectura mediante MCP. Delimitá las herramientas del agente y automatizá la evaluación con preguntas cuya respuesta ya conozcas. Podés usar Vercel AI SDK para la integración y mantener las pruebas independientes del proveedor.
+🟠 Alta · Construí un asistente que encuentre componentes del sistema de diseño. Compará búsqueda por nombre con embeddings y RAG. Exponé una consulta de solo lectura mediante MCP. Delimitá las herramientas del agente y automatizá la evaluación con preguntas cuya respuesta ya conozcas. Podés usar Vercel AI SDK para la integración y mantener las pruebas independientes del proveedor.
 
 🟡 Posterior · Antes de dividir el trabajo entre agentes, registrá dónde falla uno solo. Antes de probar fine-tuning, compará instrucciones y contexto con los mismos casos. Documentá si el problema persiste y cuánto costaría resolverlo.
 
@@ -90,25 +94,25 @@ Darwoft y Chelsea Labs · Agregá una historia para una interpretación dudosa y
 
 ### D. Backend para Product Engineers
 
-Techunting y Selenios · Implementá una consulta de stock con Node.js, Express y una API REST. Desde React usá Fetch para distinguir un error HTTP de una interrupción de red. Verificá la identidad del usuario y su permiso sobre el carrito antes de escribir.
+Implementá una consulta de stock con Node.js, Express y una API REST. Desde React usá Fetch para distinguir un error HTTP de una interrupción de red. Verificá la identidad del usuario y su permiso sobre el carrito antes de escribir.
 
 Persistí el pedido en PostgreSQL con SQL y, si aporta claridad, Prisma o Drizzle. Compará cómo representarías ese pedido en MongoDB. Simulá un webhook repetido y demostrá que se registra una sola operación. Si la integración requiere trabajo asíncrono, ensayá una cola con Redis y un límite de reintentos.
 
 ### E. Cloud y producción
 
-Pomelo y CRAFTLabs · Prepará un flujo de CI/CD en GitHub Actions que ejecute pruebas antes de publicar. Elegí un destino de despliegue, como Vercel, AWS o GCP. Documentá cuándo te serviría Docker. Simulá una falla del proveedor de IA y comprobá que el selector manual siga funcionando.
+Prepará un flujo de CI/CD en GitHub Actions que ejecute pruebas antes de publicar. Elegí un destino de despliegue, como Vercel, AWS o GCP. Documentá cuándo te serviría Docker. Simulá una falla del proveedor de IA y comprobá que el selector manual siga funcionando.
 
 Mostrá cómo detectarías el incidente con registros y monitoreo, qué secretos protegés, cuánto cuesta cada propuesta aceptada y cómo volverías a la versión anterior. Para el ejercicio de costos, dividí el gasto total de las consultas por las propuestas aceptadas. Si nadie aceptó, informá el gasto y cero aceptaciones.
 
 ### F. Producto y negocio
 
-FX Replay, Zubale y Mercado Libre · Partí de una hipótesis comprobable. Si mostramos las unidades junto a los packs, más personas elegirán la cantidad correcta al primer intento. Compará primero las dos etiquetas y recién después agregá la sugerencia de IA. Así podés separar el efecto del diseño del efecto de la automatización.
+Partí de una hipótesis comprobable. Si mostramos las unidades junto a los packs, más personas elegirán la cantidad correcta al primer intento. Compará primero las dos etiquetas y recién después agregá la sugerencia de IA. Así podés separar el efecto del diseño del efecto de la automatización.
 
 Prepará una ficha para entrevista con la hipótesis, el prototipo, el cambio de código, las pruebas y la decisión que tomarías según los resultados. Diferenciá una simulación de una medición con usuarios. Si todavía no tenés resultados, explicitá qué medirías.
 
 ## Qué es fundamental en 2027
 
-El objetivo es poder tomar una funcionalidad completa, desde entender el problema hasta medir el uso. El grupo A orienta las postulaciones de hoy. El B indica cómo ampliar tu autonomía técnica. El C aporta criterios de UX para trabajar con IA desde el primer prototipo. El D marca especializaciones que podés postergar.
+Explicá qué necesitaba la persona, qué construiste y cómo evaluaste el resultado.
 
 ### Fundamentos de frontend
 
@@ -307,7 +311,7 @@ Conectá la pregunta del 65 con la demo del 70. Usá los capítulos intermedios 
 
 ### Práctica complementaria · El stock cambió mientras escribías
 
-FinStrat y FX Replay · Aplicá los capítulos 29, 32, 41, 60 y 61 al mismo formulario. En un catálogo ficticio quedan cinco packs. La persona escribe cuatro y, antes de confirmar, el servidor informa que quedan tres. ¿Qué debería conservar la interfaz?
+Aplicá los capítulos 29, 32, 41, 60 y 61 al mismo formulario. En un catálogo ficticio quedan cinco packs. La persona escribe cuatro y, antes de confirmar, el servidor informa que quedan tres. ¿Qué debería conservar la interfaz?
 
 Con React Hook Form conservá el borrador de cuatro packs. Con Zod validá que la cantidad sea un entero positivo. Separá esa regla estable del stock cambiante. Mostrá «Pediste 4 packs y quedan 3. Elegí otra cantidad» junto al campo y asociá el mensaje con aria-describedby. El servidor vuelve a validar la disponibilidad al confirmar.
 
@@ -319,8 +323,8 @@ En Vitest probá cero, decimales y una cantidad válida. En Playwright simulá l
 |---|---|---|
 | Frontend | JavaScript, React, TypeScript, Next.js, TanStack Query, Zustand | Separar estado de interfaz y datos remotos. |
 | Diseño | Figma, variables, Storybook, Tailwind, Radix y shadcn/ui | Pasar de un token semántico a un componente probado. |
-| Integración | Node.js, Express, REST, BFF, MongoDB y Vector Search. PostgreSQL como alternativa. Automatización opcional con n8n. | Diseñar contratos, permisos y recuperación de errores. |
-| IA | LLM, embeddings, búsqueda vectorial, RAG, herramientas, MCP, agentes y skills | Justificar cada conexión con un caso de prueba. |
+| Integración | Node.js, Express, REST, BFF, PostgreSQL y SQL para las prácticas de integridad. MongoDB y Vector Search para proyectos documentales. Automatización opcional con n8n. | Diseñar contratos, permisos y recuperación de errores. |
+| IA | LLM, contexto, salidas estructuradas, streaming, herramientas, evaluaciones, MCP, agentes, skills, embeddings y RAG | Justificar cada conexión con un caso de prueba. |
 | Desarrollo asistido | Codex, Claude Code y Antigravity | Comparar cambios contra una misma especificación. |
 | Calidad y entrega | Git, GitHub, Vitest, Playwright, CI/CD, Vercel y Netlify | Mostrar una entrega reproducible con evidencia. |
 
@@ -383,62 +387,5 @@ Convertir una consulta de compra en restricciones editables y sugerencias de pro
 
 Resolver la misma consulta con una API, una herramienta y MCP. Mostrar los contratos y explicar cuándo la integración adicional facilita reutilizar una capacidad.
 
-## Roles para orientar la búsqueda
 
-Senior Frontend Engineer · Frontend Product Engineer · AI Product Engineer · Design Engineer · Frontend Engineer, AI Applications.
-
-### Grupo A · Qué mostrar en cada entrevista
-
-Estos puestos provienen del análisis laboral de diciembre de 2026. Las demostraciones son propuestas de práctica para el portfolio. La vigencia de las vacantes puede cambiar.
-
-| Puesto de referencia | Evidencia sugerida |
-|---|---|
-| Tellos · Product Design Engineer | Explicá cómo una confusión al comprar cambió el prototipo, el código y la medición. |
-| FX Replay · Product Engineer Frontend & Design | Mostrá el flujo completo y una decisión de producto que modificaste después de probarlo. |
-| Profound · Design Engineer / Frontend Engineer | Compará Figma y React en móvil, escritorio y navegación por teclado. |
-| Pairs · Senior Design Engineer | Mostrá cómo reutilizaste el selector en dos contextos y qué quedó fuera de su API. |
-| FinStrat · Senior Software Engineer UI/UX | Reproducí una respuesta tardía y explicá cómo protegiste el estado de la interfaz. |
-| JBK · AI-Driven Frontend Engineer | Enseñá el contexto que recibió el asistente y una sugerencia que descartaste con una prueba. |
-| Mercado Libre · Technical Leader Frontend | Defendé una decisión de arquitectura, su costo y el plan de adopción para el equipo. |
-
-### Grupo B · Nuestra evolución profesional
-
-Estos roles orientan la segunda etapa de aprendizaje. Usá cada referencia para sumar una capacidad a GIRA y conservar el foco en frontend.
-
-**Techunting · AI Product Engineer.** Conectá una API REST a PostgreSQL, desplegala en la nube y medí el resultado. Explicá qué delegaste en un agente de programación y cómo lo verificaste.
-
-**Zubale · Product Engineer.** Elegí una métrica de negocio y hacete cargo de la funcionalidad completa, desde la hipótesis hasta el seguimiento del uso.
-
-**3Y Health · AI Product Engineer.** Integrá React, Next.js y TypeScript con una herramienta MCP. Compará un agente con instrucciones sueltas y otro con pruebas y permisos definidos. Explorá Python para un servicio separado.
-
-**Pomelo · Ssr IA Engineer.** Automatizá una tarea acotada con un modelo de lenguaje. Definí cuándo el agente debe detenerse, escalar a una persona o recuperarse de un error.
-
-**Selenios · AI Product Engineer.** Diseñá una variante por voz usando Node.js, TypeScript y MongoDB. Antes de desplegar en AWS, probá qué ocurre si se transcribe mal la cantidad.
-
-**Nubank · AI Engineer, Design.** Prototipá un asistente para diseño e investigación que vincule cada recomendación con un componente o una evidencia de usuario.
-
-**Laburen · Full Stack Engineer.** La búsqueda figuraba cerrada en el análisis. Usala como práctica de Next.js, Node, PostgreSQL, Redis, MCP, RAG y streaming. Justificá qué piezas necesita realmente el caso.
-
-### Grupo C · Diseño de producto con ingeniería e IA
-
-**LA NACION · Lead UX Product Designer AI-first.** Convertí un flujo de Figma en un prototipo HTML funcional con IA y verificá que respete el sistema de diseño.
-
-**Xometry · Senior Product Designer.** Pasá del diseño a un componente ejecutable. Mostrá qué corregiste del código generado al probarlo con datos reales o simulados.
-
-**Darwoft · Lead Product Designer AI/UX/UI/Agentic.** Dibujá qué puede hacer el agente por su cuenta y dónde necesita intervención. Mostrá cómo se interrumpe una operación.
-
-**Chelsea Labs · Product Designer.** Diseñá la revisión de una sugerencia incorrecta. Permití corregir la unidad sin perder el producto elegido y explicá cómo se gestionan excepciones.
-
-### Grupo D · Especializaciones para más adelante
-
-Durante los primeros meses de 2027, priorizá entregar una experiencia completa en React. De estas referencias conviene tomar prácticas concretas y reservar la especialización para cuando el producto la justifique.
-
-**Azumo.** Practicá recuperación de documentos (RAG) y evaluación de respuestas con fuentes. Postergá la orquestación de varios agentes hasta medir dónde falla el flujo simple.
-
-**Banco Macro.** Aplicá permisos, trazabilidad y controles desde el inicio. Dejá la arquitectura multiagente en Google Cloud para una etapa posterior.
-
-**BookXchange.** Aprendé SQL para consultar pedidos y medir resultados. Profundizá Python y automatización de datos cuando una tarea del producto lo requiera.
-
-**CRAFTLabs.** Usá integración y despliegue continuos para probar y publicar la aplicación. La infraestructura empresarial de datos y nube puede esperar.
-
-Para cada postulación, elegí la demo que mejor muestre el requisito central del puesto. Distinguí una simulación de una integración real y registrá únicamente resultados medidos.
+[Archivo histórico de búsquedas](https://github.com/saulwolfdev/laboratorio-de-ideas/tree/d645d2fefde2c0ad89b514fc12f00a006768d395/norte-tecnologico#roles-para-orientar-la-búsqueda)
