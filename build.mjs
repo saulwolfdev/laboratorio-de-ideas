@@ -84,13 +84,13 @@ const cards = figures.map(([,id,title,caption,file]) => {
   return `<article id="mapa-${id}"><small>Capítulo ${Number(id)<28?'I':Number(id)<31?'II':["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI", "XXVII"][3+Math.floor((Number(id)-31)/3)]} · Figura ${id}</small>
   <h2>${title}</h2><p>${caption}</p>
   <a data-figure="${id}" href="/figuras/${id}.svg" aria-label="Abrir gráfico ${id} a tamaño completo"><img data-figure="${id}" src="/figuras/${id}.svg" alt="${caption}"></a>
-  <div class="heading"><a href="/libro.html#fig-${id}">Leer en contexto →</a><a href="#indice">Índice ↑</a></div></article>`
+  <div class="heading"><a href="/libro.html#fig-${id}">Leer en contexto →</a><a href="/roadmap/trabajo#dias">Aplicar en Trabajo</a><a href="#indice">Índice ↑</a></div></article>`
 }).join('')
 const list = figures.map(([,id,title])=>`<a href="#mapa-${id}"><b>${id}</b> ${title}</a>`).join('')
 const page = html.replace(/<script defer.*?<\/script>/,'').replace(/href="#/g,'href="/#')
   .replace(/<title>.*?<\/title>/,'<title>Índice visual · Laboratorio de ideas</title>')
   .replace(/<main[\s\S]*?<\/main>/,`<main class="wrap atlas"><h1 id="indice">Índice <em>visual.</em></h1>
-    <p>Elegí un concepto. Tocá el gráfico para ampliarlo o abrí la explicación en el libro.</p>
+    <p>Cada figura explica un concepto del libro. En <a href="/roadmap/trabajo#dias">Trabajo</a> encontrás el gráfico de cada tarea.</p>
     <div class="contents">${list}</div>${cards}</main>`)
 writeFileSync('dist/graficos.html',page)
 copyFileSync('progreso.js','dist/progreso.js')
