@@ -1,0 +1,5 @@
+[
+  {"id":"B1","text":"El botón mediano usa un padding horizontal de 16 píxeles."},
+  {"id":"B2","text":"El foco de teclado tiene un anillo visible."},
+  {"id":"B3","text":"Un icono sin texto requiere un nombre accesible."}
+]

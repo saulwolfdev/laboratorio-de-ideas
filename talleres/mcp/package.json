@@ -1,0 +1,1 @@
+{"name":"practica-mcp","private":true,"type":"module","scripts":{"dev":"node server.mjs","test":"node --test *.test.mjs","mcp":"node stdio.mjs"},"dependencies":{"@modelcontextprotocol/sdk":"^1.26.0","zod":"^3.25.76"}}

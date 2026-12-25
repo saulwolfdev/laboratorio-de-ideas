@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica · Cinco proyectos independientes</title>
+<script src="/theme.js"></script><script defer src="/roadmap/lectura-comun.js"></script>
+<link rel="stylesheet" href="/roadmap/button.css"><link rel="stylesheet" href="/roadmap/tokens.generated.css">
+<style>
+*{box-sizing:border-box}body{margin:0;--bg:#f4f6f9;--paper:white;--ink:#172941;--link:#12499a;--line:#c6d1e0;--accent:#10614d;background:var(--bg);color:var(--ink);font:1.06rem/1.62 system-ui}
+html.dark body{--bg:#101721;--paper:#192435;--ink:#edf3ff;--link:#92c4ff;--line:#425372;--accent:#81e1c4}
+main,body>nav{width:min(1020px,94%);margin:auto}main{padding-bottom:10rem}nav,form{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center;margin:20px 0}
+body>nav{padding:20px 0;border-bottom:1px solid var(--line)}a{color:var(--link);font-weight:650;text-underline-offset:4px}
+h1,h2,h3{line-height:1.12;text-wrap:balance;letter-spacing:-.03em}h1{font-size:clamp(2.3rem,6vw,4.4rem);margin:.6em 0 .25em}h2{font-size:clamp(1.8rem,4vw,2.65rem);margin:.32em 0}h3{margin:1.65em 0 .5em;font-size:1.35rem}p{max-width:78ch}small{color:var(--accent);font-weight:750;letter-spacing:.1em}section{scroll-margin-top:12px;padding:clamp(16px,4vw,42px);background:var(--paper);border:1px solid var(--line);border-radius:18px;margin:26px 0}
+ol{display:flex;gap:6px;list-style:none;padding:0;counter-reset:s}li{flex:1;padding:14px;background:var(--bg);border-radius:10px;font-weight:650}li:before{counter-increment:s;content:"0"counter(s);display:block;font-size:.83rem;color:var(--accent)}
+.cta{background:#1749b6;color:white;text-decoration:none;border-radius:9px;padding:10px 15px}
+pre{background:#10213b;color:#dbeaff;white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;border-radius:12px;font: .92rem/1.6 monospace}select{font:inherit;color:inherit;background:var(--bg);padding:7px;border:1px solid var(--line);border-radius:7px}input{accent-color:#1749b6}
+#stage{background:var(--btn-surface);padding:30px;border:1px dashed #718ab0;border-radius:12px;text-align:center}
+@media(max-width:730px){ol{flex-direction:column}li{padding:8px}li:before{display:inline;margin-right:15px}}
+</style></head>
+<body><nav><a href="/#practica">← Laboratorio de Ideas</a><a href="/roadmap/trabajo">Trabajo</a><a href="/labs/">Labs</a><a href="/roadmap/fazt">Fazt</a></nav>
+<main><h1>Práctica en código</h1>
+<p>Elegí una pieza del producto y construí el circuito completo. Cada descarga tiene su propia interfaz, lógica, datos de prueba e instrucciones. Usá Node 24.2 o posterior. Para escuchar la explicación, abrí el lector de la página.</p>
+<nav><a href="#boton">01 · Button</a><a href="#rest">02 · API REST</a><a href="#bff">03 · BFF</a><a href="#rag">04 · RAG</a><a href="#mcp">05 · MCP</a></nav>
+<section id="boton"><small>01 / DESIGN ENGINEERING</small><h2>Un botón, dos consumidores</h2>
+<p>El diseñador cambia el padding en Figma. ¿Cómo llega a la aplicación sin tocar el evento Guardar? Separá los valores visuales, el código del componente y las pantallas que lo usan.</p>
+<nav><a class="cta" href="/roadmap/boton.zip" download>Descargar boton.zip ↓</a><a href="https://github.com/saulwolfdev/laboratorio-de-ideas/tree/main/talleres/boton">Código e instructivo ↗</a><a href="/roadmap/fazt#figma-react">Fazt · Figma y React</a></nav>
+<ol><li>Variables de Figma</li><li>API de lectura</li><li>Validar contrato</li><li>CSS + Button</li><li>Next.js y Storybook</li></ol>
+<p>El JSON viaja como respuesta de la API. Lo procesa un script de Node fuera del navegador. React usa las variables CSS resultantes. Next.js y Storybook importan el mismo Button. La documentación muestra el componente que también ejecuta el producto.</p>
+<h3>Probá las variantes</h3>
+<p>Vista HTML con las hojas de estilo de la descarga y valores de ejemplo. Para probar el componente React real, abrí Storybook en el proyecto.</p>
+<form id="controls"><label>Variante <select name="tone"><option>primary</option><option>secondary</option><option>cancel</option></select></label><label>Tamaño <select name="size"><option>md</option><option>sm</option><option>lg</option><option>xl</option></select></label><label>Contenido <select name="content"><option>Texto</option><option>Izquierda</option><option>Derecha</option><option>Ícono</option></select></label><label>Estado <select name="state"><option>normal</option><option>hover</option><option>focus</option><option>active</option><option>disabled</option></select></label>
+<label><input type="checkbox" name="full"> Ancho completo</label><label><input type="checkbox" name="flush"> Sin padding</label>
+<label>Padding M <input type="range" min="0" max="36" value="16" name="pad"></label><button type="reset">Restablecer</button></form>
+<div id="stage"><button type="button" class="kit-btn primary md">Guardar</button></div><pre id="snippet"></pre>
+<p>Pasá el mouse, mantené el clic o usá Tab. El ancho completo es independiente de la altura. Cancelar describe una acción y acá tiene tratamiento visual propio. Un botón de solo ícono necesita nombre accesible. Quitar el padding conserva un área mínima.</p>
+<h3>1. Estructurá el diseño</h3>
+<p>En Figma creá la colección Button con los nombres de design/contract.json. Vinculá md/padding al espacio lateral del auto layout, md/height a la altura mínima y primary/bg al relleno. Para hover usá primary/hover. Exponé el texto y los iconos como propiedades. El README detalla los demás estados.</p>
+<h3>2. Compará diseño y código con IA</h3>
+<p>Conectá tu cliente al <a href="https://developers.figma.com/docs/figma-mcp-server/">servidor MCP de Figma</a>. Pegá el enlace del nodo y pedile al agente lo siguiente.</p>
+<p><em>Leé el contexto, las variables y la captura del botón con get_design_context, get_variable_defs y get_screenshot. Contrastá la selección con Button.tsx, sus historias y el contrato. Indicá qué ya existe y qué falta. Proponé un cambio mínimo sin editar el CSS generado.</em></p>
+<p>Las dos IA pueden trabajar por separado si comparten el mismo nodo, el contrato y la revisión de Git. El agente de diseño identifica diferencias. El de desarrollo implementa las que aprobaste. Una variante nueva requiere decidir su comportamiento y documentarlo.</p>
+<h3>3. Ejecutá la aplicación y la documentación</h3>
+<pre>npm ci
+npm test
+npm run typecheck
+npm run tokens:demo
+npm run dev
+# En otra terminal, desde la misma carpeta
+npm run storybook</pre>
+<p>Abrí localhost en el puerto 3000 para Next y 6006 para Storybook. Cambiá el valor de md/padding de 16 a 20 en design/figma.demo.json y repetí npm run tokens:demo. Verificá que el tamaño mediano gane cuatro píxeles por lado y que los otros tres tamaños sigan iguales. En Estados revisá las 60 combinaciones de intención, tamaño y estado. En Playground explorá iconos, ancho y padding.</p>
+<h3>4. Automatizá la consulta real</h3>
+<p>La <a href="https://developers.figma.com/docs/rest-api/variables/">API de Variables</a> exige asiento Full en una organización Enterprise y excluye invitados. Con acceso al archivo fuente, configurá FIGMA_FILE_KEY y FIGMA_TOKEN con alcance file_variables:read en el entorno de Node. Mantené el secreto fuera de React. Sin ese acceso podés completar la simulación local.</p>
+<pre>npm run tokens:check
+npm run tokens
+npm run tokens:watch</pre>
+<p>El primer comando informa diferencias sin escribir. El segundo aplica una actualización. El tercero consulta cada cinco minutos mientras esté en ejecución. Lee variables locales, incluso borradores. Usá un solo proceso en una rama aparte. Revisá el cambio antes de integrarlo.</p>
+<p>Si falta una variable requerida o se corta el acceso, queda el CSS anterior. Si todo coincide, no hay escritura. Si cambia el padding, sólo se regenera ui/tokens.generated.css. Revisá contraste, teclado y capturas, aprobá el cambio y desplegá la app. El sitio en producción conserva su versión hasta ese despliegue.</p>
+</section>
+<section id="rest"><small>02 / POST /tareas</small><h2>API REST</h2><p>El navegador envía un título. El servidor comprueba que sea texto, le asigna un identificador y devuelve el recurso. Distinguí un alta exitosa de una consulta y de un error de validación.</p><ol><li>Formulario</li><li>POST /tareas</li><li>Validar y guardar</li><li>201 + ID</li><li>GET /tareas</li></ol><nav><a class="cta" href="/roadmap/rest.zip" download>Descargar rest.zip ↓</a><a href="https://github.com/saulwolfdev/laboratorio-de-ideas/tree/main/talleres/rest">Código e instructivo ↗</a><a href="/libro.html#capitulo-9">Capítulo 9</a></nav>
+<h3>En el código</h3><pre>const res = await fetch("/tareas", {
+  method: "POST", headers: {"Content-Type":"application/json"},
+  body: JSON.stringify({q: "Revisar el botón"})
+})</pre><p>Seguí la solicitud desde index.html hasta server.mjs y logic.mjs. Mirá la respuesta en la pestaña Red del navegador.</p><pre>npm test
+npm run dev
+# http://127.0.0.1:4201</pre><h3>Cómo comprobarlo</h3><p>Creá dos tareas. Recargá la página. Mandá sólo espacios y verificá el 400. El almacenamiento en memoria dura hasta reiniciar Node.</p><a href="#top">Volver al índice ↑</a></section><section id="bff"><small>03 / GET /ficha</small><h2>Backend for Frontend</h2><p>Un Backend for Frontend traduce dos respuestas distintas al lenguaje de una pantalla. El navegador pide una sola ficha. Cuando falla el inventario, mostrar cero sería inventar un dato. El servidor marca la disponibilidad como desconocida y deshabilita la compra.</p><ol><li>Ficha web</li><li>GET /ficha</li><li>Catálogo + stock</li><li>Respuesta única</li><li>Comprar o esperar</li></ol><nav><a class="cta" href="/roadmap/bff.zip" download>Descargar bff.zip ↓</a><a href="https://github.com/saulwolfdev/laboratorio-de-ideas/tree/main/talleres/bff">Código e instructivo ↗</a><a href="/libro.html#capitulo-9">Capítulo 9</a></nav>
+<h3>En el código</h3><pre>const [item, inventory] = await Promise.all([
+  catalog(id), stock(id).catch(() => null)
+])</pre><p>Seguí la solicitud desde index.html hasta server.mjs y logic.mjs. Mirá la respuesta en la pestaña Red del navegador.</p><pre>npm test
+npm run dev
+# http://127.0.0.1:4202</pre><h3>Cómo comprobarlo</h3><p>Ingresá 42 para ver el producto. Con 43 el inventario falla y la ficha sigue disponible sin habilitar la compra. Con 99 esperá un 404.</p><a href="#top">Volver al índice ↑</a></section><section id="rag"><small>04 / POST /consulta</small><h2>RAG</h2><p>RAG combina recuperación y generación. Acá cada regla tiene un identificador. El índice cuenta palabras compartidas y recupera hasta dos reglas. Si ninguna coincide, la consulta se detiene. Con un modelo local, el servidor incluye los textos en el prompt. Comprobá que la cita sostenga la respuesta. Una coincidencia de palabras puede ser irrelevante.</p><ol><li>Pregunta</li><li>Buscar en la guía</li><li>Elegir pasajes</li><li>Modelo opcional</li><li>Respuesta + fuentes</li></ol><nav><a class="cta" href="/roadmap/rag.zip" download>Descargar rag.zip ↓</a><a href="https://github.com/saulwolfdev/laboratorio-de-ideas/tree/main/talleres/rag">Código e instructivo ↗</a><a href="/libro.html#capitulo-8">Capítulo 8</a></nav>
+<h3>En el código</h3><pre>const fuentes = retrieve(q)
+if (!fuentes.length) return [200, {fuentes, respuesta:"Sin evidencia"}]</pre><p>Seguí la solicitud desde index.html hasta server.mjs y logic.mjs. Mirá la respuesta en la pestaña Red del navegador.</p><pre>npm test
+npm run dev
+# http://127.0.0.1:4203</pre><h3>Cómo comprobarlo</h3><p>Preguntá por padding, después por astronomía. Compará fuentes y respuesta. Agregá una regla a corpus.json y reiniciá el proceso. Para generar con un modelo local ya instalado iniciá OLLAMA_MODEL=nombre-del-modelo npm run dev. Sin modelo sólo se muestran extractos.</p><a href="#top">Volver al índice ↑</a></section><section id="mcp"><small>05 / GET /token</small><h2>MCP</h2><p>MCP permite descubrir e invocar herramientas con un contrato. El navegador consulta a Node y el cliente MCP llama al servidor mediante el SDK en memoria. También hay una entrada por stdio para agentes externos. La herramienta de este ejercicio lee un catálogo local. El servidor de Figma es otro proveedor.</p><ol><li>Interfaz</li><li>Cliente en Node</li><li>Listar herramientas</li><li>leer_token</li><li>Valor o error</li></ol><nav><a class="cta" href="/roadmap/mcp.zip" download>Descargar mcp.zip ↓</a><a href="https://github.com/saulwolfdev/laboratorio-de-ideas/tree/main/talleres/mcp">Código e instructivo ↗</a><a href="/libro.html#capitulo-18">Capítulo 18</a></nav>
+<h3>En el código</h3><pre>const available = await client.listTools()
+const result = await client.callTool({
+  name: "leer_token", arguments: {name:"md/padding"}
+})</pre><p>Seguí la solicitud desde index.html hasta server.mjs y logic.mjs. Mirá la respuesta en la pestaña Red del navegador.</p><pre>npm ci
+npm test
+npm run dev
+# http://127.0.0.1:4204</pre><h3>Cómo comprobarlo</h3><p>Probá md/padding y después algo inexistente. En un cliente MCP configurá un servidor stdio con command node y args con la ruta absoluta a stdio.mjs. Pedile leer md/padding mediante leer_token. El catálogo didáctico local es independiente de Figma.</p><a href="#top">Volver al índice ↑</a></section>
+</main>
+<script>
+const form=document.querySelector('form'),stage=document.querySelector('#stage'),btn=stage.querySelector('button')
+function show(){
+ const {tone,size,content,state,full,flush,pad}=Object.fromEntries(new FormData(form))
+ stage.dataset.preview=state
+ stage.style.setProperty('--btn-md-padding',pad+'px')
+ btn.className=['kit-btn',tone,size,full?'full':'',flush?'flush':''].join(' ')
+ btn.disabled=state==='disabled'
+ const cancel=tone==='cancel', label=cancel?'Cancelar':'Guardar', icon=cancel?'×':'✓', only=content==='Ícono'
+ btn.textContent=only?icon:content==='Izquierda'?icon+' '+label:content==='Derecha'?label+' '+icon:label
+ btn.setAttribute('aria-label',label)
+ const props=['tone="'+tone+'"','size="'+size+'"',full&&'full',flush&&'flush',btn.disabled&&'disabled',content!=='Texto'&&'icon={<'+(cancel?'X':'Check')+' />}',
+ content==='Derecha'&&'side="right"',only&&'aria-label="'+label+'"'].filter(Boolean)
+ document.querySelector('#snippet').textContent='<Button '+props.join(' ')+(only?' />':'>'+label+'</Button>')+'\n\n--btn-md-padding: '+pad+'px  ·  padding aplicado: '+getComputedStyle(btn).paddingLeft
+}
+form.oninput=show
+form.onreset=()=>requestAnimationFrame(show)
+show()
+</script></body></html>

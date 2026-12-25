@@ -1,0 +1,29 @@
+/* Generado por npm run tokens. No editar. */
+:root {
+  --btn-space-gap: 8px;
+  --btn-shape-radius: 10px;
+  --btn-focus-ring: #0869c6ff;
+  --btn-surface: #ffffffff;
+  --btn-disabled-bg: #e4e7ecff;
+  --btn-disabled-fg: #45536aff;
+  --btn-primary-bg: #1749b6ff;
+  --btn-primary-hover: #123d96ff;
+  --btn-primary-active: #0a2869ff;
+  --btn-primary-fg: #ffffffff;
+  --btn-secondary-bg: #e1eaffff;
+  --btn-secondary-hover: #cbdafaff;
+  --btn-secondary-active: #b4caf5ff;
+  --btn-secondary-fg: #122b61ff;
+  --btn-cancel-bg: #ffe8edff;
+  --btn-cancel-hover: #ffd5dfff;
+  --btn-cancel-active: #ffbbc9ff;
+  --btn-cancel-fg: #861b36ff;
+  --btn-sm-height: 36px;
+  --btn-sm-padding: 10px;
+  --btn-md-height: 42px;
+  --btn-md-padding: 16px;
+  --btn-lg-height: 48px;
+  --btn-lg-padding: 20px;
+  --btn-xl-height: 56px;
+  --btn-xl-padding: 26px;
+}

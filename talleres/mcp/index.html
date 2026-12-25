@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>MCP · Práctica</title>
+<style>
+body{font:18px/1.5 system-ui;background:#f0f4fc;color:#132543;max-width:44rem;margin:9vh auto;padding:18px}
+input,button,pre{font:inherit;padding:12px;border:1px solid #71829c;border-radius:10px;max-width:100%;box-sizing:border-box}
+input{display:block;width:100%;margin:10px 0}button{background:#1645ae;color:white;cursor:pointer}
+pre{background:white;font:16px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<main><small>LABORATORIO DE IDEAS / 4204</small>
+<h1>MCP</h1><p>Cliente → servidor MCP → herramienta</p>
+<form><label>Consultar token<input required maxlength="240" value="md/padding"></label>
+<button>Enviar</button></form><pre role="status">Listo para probar</pre>
+<p>Probá md/padding y después algo inexistente. En un cliente MCP configurá un servidor stdio con command node y args con la ruta absoluta a stdio.mjs. Pedile leer md/padding mediante leer_token. El catálogo didáctico local es independiente de Figma.</p></main>
+<script type="module">
+const output = document.querySelector('pre')
+const button = document.querySelector('button')
+async function request(q) {
+  button.disabled = true
+  output.textContent = 'Consultando…'
+  try {
+    const res = await fetch('/token?q=' + encodeURIComponent(q))
+    output.textContent = res.status + ' · ' + JSON.stringify(await res.json(), null, 2)
+  } catch {
+    output.textContent = 'No se pudo leer la respuesta. Revisá el servidor.'
+  } finally {
+    button.disabled = false
+  }
+}
+document.querySelector('form').onsubmit = event => {
+  event.preventDefault()
+  request(document.querySelector('input').value)
+}
+
+</script></html>

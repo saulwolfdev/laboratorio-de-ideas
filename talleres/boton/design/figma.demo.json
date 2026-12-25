@@ -1,0 +1,306 @@
+{
+  "meta": {
+    "variableCollections": {
+      "buttons": {
+        "name": "Button",
+        "defaultModeId": "light",
+        "modes": [
+          {
+            "name": "Light",
+            "modeId": "light"
+          }
+        ]
+      }
+    },
+    "variables": {
+      "v0": {
+        "name": "space/gap",
+        "variableCollectionId": "buttons",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "light": 8
+        }
+      },
+      "v1": {
+        "name": "shape/radius",
+        "variableCollectionId": "buttons",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "light": 10
+        }
+      },
+      "v2": {
+        "name": "focus/ring",
+        "variableCollectionId": "buttons",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "light": {
+            "r": 0.03137254901960784,
+            "g": 0.4117647058823529,
+            "b": 0.7764705882352941,
+            "a": 1
+          }
+        }
+      },
+      "v3": {
+        "name": "surface",
+        "variableCollectionId": "buttons",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "light": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        }
+      },
+      "v4": {
+        "name": "disabled/bg",
+        "variableCollectionId": "buttons",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "light": {
+            "r": 0.8941176470588236,
+            "g": 0.9058823529411765,
+            "b": 0.9254901960784314,
+            "a": 1
+          }
+        }
+      },
+      "v5": {
+        "name": "disabled/fg",
+        "variableCollectionId": "buttons",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "light": {
+            "r": 0.27058823529411763,
+            "g": 0.3254901960784314,
+            "b": 0.41568627450980394,
+            "a": 1
+          }
+        }
+      },
+      "v6": {
+        "name": "primary/bg",
+        "variableCollectionId": "buttons",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "light": {
+            "r": 0.09019607843137255,
+            "g": 0.28627450980392155,
+            "b": 0.7137254901960784,
+            "a": 1
+          }
+        }
+      },
+      "v7": {
+        "name": "primary/hover",
+        "variableCollectionId": "buttons",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "light": {
+            "r": 0.07058823529411765,
+            "g": 0.23921568627450981,
+            "b": 0.5882352941176471,
+            "a": 1
+          }
+        }
+      },
+      "v8": {
+        "name": "primary/active",
+        "variableCollectionId": "buttons",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "light": {
+            "r": 0.0392156862745098,
+            "g": 0.1568627450980392,
+            "b": 0.4117647058823529,
+            "a": 1
+          }
+        }
+      },
+      "v9": {
+        "name": "primary/fg",
+        "variableCollectionId": "buttons",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "light": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        }
+      },
+      "v10": {
+        "name": "secondary/bg",
+        "variableCollectionId": "buttons",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "light": {
+            "r": 0.8823529411764706,
+            "g": 0.9176470588235294,
+            "b": 1,
+            "a": 1
+          }
+        }
+      },
+      "v11": {
+        "name": "secondary/hover",
+        "variableCollectionId": "buttons",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "light": {
+            "r": 0.796078431372549,
+            "g": 0.8549019607843137,
+            "b": 0.9803921568627451,
+            "a": 1
+          }
+        }
+      },
+      "v12": {
+        "name": "secondary/active",
+        "variableCollectionId": "buttons",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "light": {
+            "r": 0.7058823529411765,
+            "g": 0.792156862745098,
+            "b": 0.9607843137254902,
+            "a": 1
+          }
+        }
+      },
+      "v13": {
+        "name": "secondary/fg",
+        "variableCollectionId": "buttons",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "light": {
+            "r": 0.07058823529411765,
+            "g": 0.16862745098039217,
+            "b": 0.3803921568627451,
+            "a": 1
+          }
+        }
+      },
+      "v14": {
+        "name": "cancel/bg",
+        "variableCollectionId": "buttons",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "light": {
+            "r": 1,
+            "g": 0.9098039215686274,
+            "b": 0.9294117647058824,
+            "a": 1
+          }
+        }
+      },
+      "v15": {
+        "name": "cancel/hover",
+        "variableCollectionId": "buttons",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "light": {
+            "r": 1,
+            "g": 0.8352941176470589,
+            "b": 0.8745098039215686,
+            "a": 1
+          }
+        }
+      },
+      "v16": {
+        "name": "cancel/active",
+        "variableCollectionId": "buttons",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "light": {
+            "r": 1,
+            "g": 0.7333333333333333,
+            "b": 0.788235294117647,
+            "a": 1
+          }
+        }
+      },
+      "v17": {
+        "name": "cancel/fg",
+        "variableCollectionId": "buttons",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "light": {
+            "r": 0.5254901960784314,
+            "g": 0.10588235294117647,
+            "b": 0.21176470588235294,
+            "a": 1
+          }
+        }
+      },
+      "v18": {
+        "name": "sm/height",
+        "variableCollectionId": "buttons",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "light": 36
+        }
+      },
+      "v19": {
+        "name": "sm/padding",
+        "variableCollectionId": "buttons",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "light": 10
+        }
+      },
+      "v20": {
+        "name": "md/height",
+        "variableCollectionId": "buttons",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "light": 42
+        }
+      },
+      "v21": {
+        "name": "md/padding",
+        "variableCollectionId": "buttons",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "light": 16
+        }
+      },
+      "v22": {
+        "name": "lg/height",
+        "variableCollectionId": "buttons",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "light": 48
+        }
+      },
+      "v23": {
+        "name": "lg/padding",
+        "variableCollectionId": "buttons",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "light": 20
+        }
+      },
+      "v24": {
+        "name": "xl/height",
+        "variableCollectionId": "buttons",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "light": 56
+        }
+      },
+      "v25": {
+        "name": "xl/padding",
+        "variableCollectionId": "buttons",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "light": 26
+        }
+      }
+    }
+  }
+}

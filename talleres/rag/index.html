@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>RAG · Práctica</title>
+<style>
+body{font:18px/1.5 system-ui;background:#f0f4fc;color:#132543;max-width:44rem;margin:9vh auto;padding:18px}
+input,button,pre{font:inherit;padding:12px;border:1px solid #71829c;border-radius:10px;max-width:100%;box-sizing:border-box}
+input{display:block;width:100%;margin:10px 0}button{background:#1645ae;color:white;cursor:pointer}
+pre{background:white;font:16px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<main><small>LABORATORIO DE IDEAS / 4203</small>
+<h1>RAG</h1><p>Recuperación léxica + generación opcional</p>
+<form><label>Consultar la guía<input required maxlength="240" value="¿Qué padding tiene el botón mediano?"></label>
+<button>Enviar</button></form><pre role="status">Listo para probar</pre>
+<p>Preguntá por padding, después por astronomía. Compará fuentes y respuesta. Agregá una regla a corpus.json y reiniciá el proceso. Para generar con un modelo local ya instalado iniciá OLLAMA_MODEL=nombre-del-modelo npm run dev. Sin modelo sólo se muestran extractos.</p></main>
+<script type="module">
+const output = document.querySelector('pre')
+const button = document.querySelector('button')
+async function request(q) {
+  button.disabled = true
+  output.textContent = 'Consultando…'
+  try {
+    const res = await fetch('/consulta', q === undefined ? {} : {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({q})
+    })
+    output.textContent = res.status + ' · ' + JSON.stringify(await res.json(), null, 2)
+  } catch {
+    output.textContent = 'No se pudo leer la respuesta. Revisá el servidor.'
+  } finally {
+    button.disabled = false
+  }
+}
+document.querySelector('form').onsubmit = event => {
+  event.preventDefault()
+  request(document.querySelector('input').value)
+}
+
+</script></html>

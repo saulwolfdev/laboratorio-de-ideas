@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>API REST · Práctica</title>
+<style>
+body{font:18px/1.5 system-ui;background:#f0f4fc;color:#132543;max-width:44rem;margin:9vh auto;padding:18px}
+input,button,pre{font:inherit;padding:12px;border:1px solid #71829c;border-radius:10px;max-width:100%;box-sizing:border-box}
+input{display:block;width:100%;margin:10px 0}button{background:#1645ae;color:white;cursor:pointer}
+pre{background:white;font:16px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<main><small>LABORATORIO DE IDEAS / 4201</small>
+<h1>API REST</h1><p>GET y POST · Alta y consulta de tareas</p>
+<form><label>Crear una tarea<input required maxlength="240" value="Revisar el botón"></label>
+<button>Enviar</button></form><pre role="status">Listo para probar</pre>
+<p>Creá dos tareas. Recargá la página. Mandá sólo espacios y verificá el 400. El almacenamiento en memoria dura hasta reiniciar Node.</p></main>
+<script type="module">
+const output = document.querySelector('pre')
+const button = document.querySelector('button')
+async function request(q) {
+  button.disabled = true
+  output.textContent = 'Consultando…'
+  try {
+    const res = await fetch('/tareas', q === undefined ? {} : {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({q})
+    })
+    output.textContent = res.status + ' · ' + JSON.stringify(await res.json(), null, 2)
+  } catch {
+    output.textContent = 'No se pudo leer la respuesta. Revisá el servidor.'
+  } finally {
+    button.disabled = false
+  }
+}
+document.querySelector('form').onsubmit = event => {
+  event.preventDefault()
+  request(document.querySelector('input').value)
+}
+request()
+</script></html>
