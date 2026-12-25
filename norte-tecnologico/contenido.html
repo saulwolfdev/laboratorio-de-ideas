@@ -1,99 +1,69 @@
 <h1 id="norte-tecnológico">Norte Tecnológico 2027</h1>
-<section id="escuchar-norte" aria-label="Audioteca del Laboratorio">
-<style>
-#escuchar-norte{padding:clamp(12px,3vw,24px);border:1px solid var(--line);border-radius:18px;margin:24px 0}
-#escuchar-norte label,#escuchar-norte small{display:block;font-size:15px;line-height:1.5}
-#escuchar-norte button,#escuchar-norte select{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px;padding:9px;min-height:44px;cursor:pointer;max-width:100%}
-#escuchar-norte button:disabled{opacity:.45}
-#escuchar-norte select{width:100%;margin:6px 0 14px;text-overflow:ellipsis}
-#escuchar-norte option{background:Canvas;color:CanvasText}
-#escuchar-norte audio{display:block;width:100%;margin:12px 0}
-#escuchar-norte .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:16px;margin:14px 0}
-#escuchar-norte summary{font-weight:650;cursor:pointer;padding:8px 0}
-#escuchar-norte .playing{display:block;line-height:1.35;font-size:1.2rem;margin:10px 0}
-</style>
-<details open><summary>Escuchar los tres volúmenes y las ampliaciones</summary>
-<small>70 capítulos · 137 pistas MP3 · El avance se guarda en este dispositivo.</small>
-<label>Elegí una pista<select id="norte-track"></select></label>
-<strong class="playing" id="norte-title"></strong>
-<audio id="norte-mp3" controls preload="metadata" aria-label="Escuchar la pista seleccionada"></audio>
-<div class="bar"><button type="button" id="norte-prev">← Anterior</button><button type="button" id="norte-next">Siguiente →</button><label>Velocidad <select id="norte-rate" style="width:auto;margin:0"><option>0.9</option><option selected>1</option><option>1.15</option><option>1.25</option><option>1.5</option><option>1.75</option><option>2</option></select></label></div>
-<label><input type="checkbox" id="norte-cont" checked> Continuar con la siguiente pista</label>
-<div class="bar"><a id="norte-read">Abrir lectura</a> <a id="norte-download" download>Descargar MP3</a></div>
-<small role="status" id="norte-status"></small>
-</details>
-</section>
-<script>
-(()=>{
-const tracks=[[1,"El pago que desapareció y los algoritmos","/audio/01.mp3","/libro.html#capitulo-1"],[1,"Alan Turing, estado y memoria","/audio/02.mp3","/libro.html#capitulo-1"],[1,"Representación del lenguaje y significado","/audio/03.mp3","/libro.html#capitulo-1"],[1,"Cómo aprende un modelo","/audio/04.mp3","/libro.html#capitulo-1"],[1,"De React al modelo de lenguaje","/audio/05.mp3","/libro.html#capitulo-1"],[1,"RAG, MCP y diseño de interfaces","/audio/06.mp3","/libro.html#capitulo-1"],[2,"IA simbólica y búsqueda","/audio/07.mp3","/libro.html#capitulo-2"],[2,"El perceptrón y las redes neuronales","/audio/08.mp3","/libro.html#capitulo-2"],[2,"ELIZA, sistemas expertos y aprendizaje","/audio/09.mp3","/libro.html#capitulo-2"],[2,"El inspector de decisiones en React","/audio/10.mp3","/libro.html#capitulo-2"],[3,"Dos botones idénticos y cuatro maneras de equivocarse","/audio/11.mp3","/libro.html#capitulo-3"],[3,"De una alarma encendida a una medida que podamos mejorar","/audio/12.mp3","/libro.html#capitulo-3"],[3,"Cuando cuatro ejemplos comparten los mismos pesos","/audio/13.mp3","/libro.html#capitulo-3"],[4,"Cinco letras, seis bytes y una discusión entre equipos","/audio/14.mp3","/libro.html#capitulo-4"],[4,"La palabra correcta en el lugar equivocado","/audio/15.mp3","/libro.html#capitulo-4"],[4,"Del identificador de entrada al texto recuperado","/audio/16.mp3","/libro.html#capitulo-4"],[5,"La búsqueda que terminó en un componente duplicado","/audio/17.mp3","/libro.html#capitulo-5"],[5,"De elegir los ejes a aprender una geometría","/audio/18.mp3","/libro.html#capitulo-5"],[5,"Cómo se evalúa una lista cuando hay varias respuestas aceptables","/audio/19.mp3","/libro.html#capitulo-5"],[6,"Dos botones iguales y una historia diferente","/audio/20.mp3","/libro.html#capitulo-6"],[6,"Una cabeza de atención calculada de principio a fin","/audio/21.mp3","/libro.html#capitulo-6"],[6,"Tres maneras de organizar un Transformer","/audio/22.mp3","/libro.html#capitulo-6"],[7,"La noche en que un asistente prometió demasiado","/audio/23.mp3","/libro.html#capitulo-7"],[7,"Qué hace falta para convertir un continuador de texto en un asistente","/audio/24.mp3","/libro.html#capitulo-7"],[7,"Desde el primer byte hasta la última línea de React","/audio/25.mp3","/libro.html#capitulo-7"],[8,"Una pregunta que necesita una biblioteca y otra que necesita una consulta","/audio/26.mp3","/libro.html#capitulo-8"],[8,"El buscador que empieza por las palabras","/audio/27.mp3","/libro.html#capitulo-8"],[8,"Qué entra en el contexto y cómo se sostiene una afirmación","/audio/28.mp3","/libro.html#capitulo-8"],[9,"La misma pregunta en tres productos","/audio/29.mp3","/libro.html#capitulo-9"],[9,"Las dos preguntas que llegan en el orden equivocado","/audio/30.mp3","/libro.html#capitulo-9"],[9,"MCP y el problema de compartir una capacidad","/audio/31.mp3","/libro.html#capitulo-9"],[10,"El botón que desapareció después de hacer bien su trabajo","/audio/32.mp3","/libro.html#capitulo-10"],[10,"El estado de una ejecución y la diferencia entre intentar y conseguir","/audio/33.mp3","/libro.html#capitulo-10"],[10,"Orquestar trabajo en paralelo sin perder el control de la versión","/audio/34.mp3","/libro.html#capitulo-10"],[11,"Una pantalla perfecta durante tres segundos","/audio/35.mp3","/libro.html#capitulo-11"],[11,"Leer Figma como una descripción parcial de un sistema","/audio/36.mp3","/libro.html#capitulo-11"],[11,"Storybook como banco de situaciones que se pueden repetir","/audio/37.mp3","/libro.html#capitulo-11"],[12,"La pantalla que Elena necesitaba abrir","/audio/38.mp3","/libro.html#capitulo-12"],[12,"Cómo diseñar un BFF que podamos explicar con un contrato","/audio/39.mp3","/libro.html#capitulo-12"],[12,"Llevar el aprendizaje a GIRA y dejar caer dos servicios a propósito","/audio/40.mp3","/libro.html#capitulo-12"],[13,"Dos personas, un mismo botón y dos trabajos distintos","/audio/41.mp3","/libro.html#capitulo-13"],[13,"Una computadora que también tiene que dibujar la pantalla","/audio/42.mp3","/libro.html#capitulo-13"],[13,"Quién es dueño de la respuesta cuando cambia el pedido","/audio/43.mp3","/libro.html#capitulo-13"],[14,"Escuchá cómo piden una pantalla","/audio/44.mp3","/libro.html#capitulo-14"],[14,"Guardar, editar y encontrar sin inteligencia artificial","/audio/45.mp3","/libro.html#capitulo-14"],[14,"Construí un índice vectorial en Atlas","/audio/46.mp3","/libro.html#capitulo-14"],[15,"La frase que cambió el sentido de una pantalla","/audio/47.mp3","/libro.html#capitulo-15"],[15,"Combinar listas sin confundir sus puntajes","/audio/48.mp3","/libro.html#capitulo-15"],[15,"Cuándo necesitás seguir relaciones con GraphRAG","/audio/49.mp3","/libro.html#capitulo-15"],[16,"Una palabra que cambia la pantalla","/audio/50.mp3","/libro.html#capitulo-16"],[16,"Decidir qué entra en la consulta","/audio/51.mp3","/libro.html#capitulo-16"],[16,"Una interfaz que permite cambiar de opinión","/audio/52.mp3","/libro.html#capitulo-16"],[17,"El comprobante que se pierde al cerrar la ventana","/audio/53.mp3","/libro.html#capitulo-17"],[17,"Plan and Solve para preparar una búsqueda","/audio/54.mp3","/libro.html#capitulo-17"],[17,"Darle forma a una ejecución que puede interrumpirse","/audio/55.mp3","/libro.html#capitulo-17"],[18,"Dos buscadores para el mismo equipo","/audio/56.mp3","/libro.html#capitulo-18"],[18,"El contrato que vamos a compartir","/audio/57.mp3","/libro.html#capitulo-18"],[18,"Llevar la evidencia a una interfaz de React","/audio/58.mp3","/libro.html#capitulo-18"],[19,"El restaurante que seguía recibiendo pedidos","/audio/59.mp3","/libro.html#capitulo-19"],[19,"Qué significa estar de acuerdo","/audio/60.mp3","/libro.html#capitulo-19"],[19,"Diseñar una pantalla que conserve el desacuerdo","/audio/61.mp3","/libro.html#capitulo-19"],[20,"Una preferencia que viajó demasiado lejos","/audio/62.mp3","/libro.html#capitulo-20"],[20,"Qué tipo de memoria necesita un diseñador","/audio/63.mp3","/libro.html#capitulo-20"],[20,"Habilidades que llaman a otras habilidades","/audio/64.mp3","/libro.html#capitulo-20"],[21,"Los ocho píxeles que nadie volvió a mirar","/audio/65.mp3","/libro.html#capitulo-21"],[21,"Un programa de Node que decide qué revisar","/audio/66.mp3","/libro.html#capitulo-21"],[21,"Qué ve la persona que tiene que decidir","/audio/67.mp3","/libro.html#capitulo-21"],[22,"La captura que nadie quería compartir","/audio/68.mp3","/libro.html#capitulo-22"],[22,"Qué puede decidir el asistente","/audio/69.mp3","/libro.html#capitulo-22"],[22,"Qué queda después de cerrar la ventana","/audio/70.mp3","/libro.html#capitulo-22"],[23,"Ocho personas eligieron la misma pantalla","/audio/71.mp3","/libro.html#capitulo-23"],[23,"Evaluar lo que Lumbre se animó a decir","/audio/72.mp3","/libro.html#capitulo-23"],[23,"Cambiar de modelo sin perder la comparación","/audio/73.mp3","/libro.html#capitulo-23"],[24,"La espera que desapareció de los informes","/audio/74.mp3","/libro.html#capitulo-24"],[24,"Encargar una revisión mediante A2A","/audio/75.mp3","/libro.html#capitulo-24"],[24,"Qué hace el equipo cuando la señal cambia","/audio/76.mp3","/libro.html#capitulo-24"],[25,"El minuto que se perdió después del clic","/audio/77.mp3","/libro.html#capitulo-25"],[25,"Ensayar respuestas imposibles antes de dibujarlas","/audio/78.mp3","/libro.html#capitulo-25"],[25,"Storybook como mesa de revisión compartida","/audio/79.mp3","/libro.html#capitulo-25"],[26,"Un enlace cambia el encargo","/audio/80.mp3","/libro.html#capitulo-26"],[26,"Empaquetar una versión que puedas reconocer","/audio/81.mp3","/libro.html#capitulo-26"],[26,"Construir una sola vez y pedir evidencia en cada cambio","/audio/82.mp3","/libro.html#capitulo-26"],[27,"Seguí el viaje de un componente","/audio/83.mp3","/libro.html#capitulo-27"],[27,"Recuperar la pieza correcta y poder demostrarlo","/audio/84.mp3","/libro.html#capitulo-27"],[27,"Cuánto aporta la IA cuando el catálogo ya funciona","/audio/85.mp3","/libro.html#capitulo-27"],[28,"JavaScript moderno y el pedido que llegó tarde","/audio-iii/28.mp3","/volumen-3#capitulo-28"],[29,"TypeScript y el dato que parecía verdadero","/audio-iii/29.mp3","/volumen-3#capitulo-29"],[30,"Renderizado de React y la identidad que se perdió al ordenar","/audio-iii/30.mp3","/volumen-3#capitulo-30"],[31,"Composición, una sola compra en tres lugares","/audio-iii/31.mp3","/volumen-3#capitulo-31"],[32,"Estado y datos remotos cuando se vende la última unidad","/audio-iii/32.mp3","/volumen-3#capitulo-32"],[33,"Next.js y el recorrido invisible de una pantalla","/audio-iii/33.mp3","/volumen-3#capitulo-33"],[34,"Arquitectura por funcionalidades y la prueba de cambiar de proveedor","/audio-iii/34.mp3","/volumen-3#capitulo-34"],[35,"Del signo a la interacción","/audio-iii/35.mp3","/volumen-3#capitulo-35"],[36,"Inventario y gobierno","/audio-iii/36.mp3","/volumen-3#capitulo-36"],[37,"Design tokens","/audio-iii/37.mp3","/volumen-3#capitulo-37"],[38,"Tailwind, Radix y shadcn/ui","/audio-iii/38.mp3","/volumen-3#capitulo-38"],[39,"Storybook","/audio-iii/39.mp3","/volumen-3#capitulo-39"],[40,"Figma y código","/audio-iii/40.mp3","/volumen-3#capitulo-40"],[41,"Accesibilidad","/audio-iii/41.mp3","/volumen-3#capitulo-41"],[42,"Catálogo para agentes","/audio-iii/42.mp3","/volumen-3#capitulo-42"],[43,"Autonomía. Qué le delegás a una máquina cuando le pedís una pantalla","/audio-iii/43.mp3","/volumen-3#capitulo-43"],[44,"Prompts eficientes. El costo de llegar a una solución aceptable","/audio-iii/44.mp3","/volumen-3#capitulo-44"],[45,"Ingeniería de contexto. Qué necesita saber el agente para tomar la próxima decisión","/audio-iii/45.mp3","/volumen-3#capitulo-45"],[46,"Un repositorio que explica cómo trabajar","/audio-iii/46.mp3","/volumen-3#capitulo-46"],[47,"De la historia de usuario a una especificación que se puede discutir","/audio-iii/47.mp3","/volumen-3#capitulo-47"],[48,"Skills. Convertir tu criterio de revisión en una práctica reutilizable","/audio-iii/48.mp3","/volumen-3#capitulo-48"],[49,"MCP en la mesa de diseño y desarrollo","/audio-iii/49.mp3","/volumen-3#capitulo-49"],[50,"Orquestación de agentes. El problema de hacer coincidir tres buenas soluciones","/audio-iii/50.mp3","/volumen-3#capitulo-50"],[51,"Portabilidad. El día que cambiás de asistente y conservás el proyecto","/audio-iii/51.mp3","/volumen-3#capitulo-51"],[52,"Del pedido de una persona al contrato de una aplicación","/audio-iii/52.mp3","/volumen-3#capitulo-52"],[53,"Vercel AI SDK y la experiencia de esperar","/audio-iii/53.mp3","/volumen-3#capitulo-53"],[54,"Generative UI y el derecho a elegir una interfaz","/audio-iii/54.mp3","/volumen-3#capitulo-54"],[55,"Diseñar la incertidumbre sin trasladarle el problema al usuario","/audio-iii/55.mp3","/volumen-3#capitulo-55"],[56,"Elegir dónde guardar lo que la interfaz promete","/audio-iii/56.mp3","/volumen-3#capitulo-56"],[57,"De la voz y la imagen a una acción que se puede revisar","/audio-iii/57.mp3","/volumen-3#capitulo-57"],[58,"Cuánta autoridad y cuánto presupuesto necesita una aplicación con IA","/audio-iii/58.mp3","/volumen-3#capitulo-58"],[59,"El cambio que te animás a firmar","/audio-iii/59.mp3","/volumen-3#capitulo-59"],[60,"Una prueba que sabe lo que importa","/audio-iii/60.mp3","/volumen-3#capitulo-60"],[61,"La captura correcta de una decisión equivocada","/audio-iii/61.mp3","/volumen-3#capitulo-61"],[62,"De qué está hecha una espera","/audio-iii/62.mp3","/volumen-3#capitulo-62"],[63,"Una limonada, dos teléfonos y tres versiones del catálogo","/audio-iii/63.mp3","/volumen-3#capitulo-63"],[64,"Publicar con la posibilidad de volver","/audio-iii/64.mp3","/volumen-3#capitulo-64"],[65,"Discovery. La consulta que parecía pedir un chatbot","/audio-iii/65.mp3","/volumen-3#capitulo-65"],[66,"Decisiones de arquitectura que sobreviven a un cambio de modelo","/audio-iii/66.mp3","/volumen-3#capitulo-66"],[67,"Portfolio. Cómo mostrar la decisión que una captura no puede contar","/audio-iii/67.mp3","/volumen-3#capitulo-67"],[68,"Entrevista técnica. Pensar mientras otra persona cambia el problema","/audio-iii/68.mp3","/volumen-3#capitulo-68"],[69,"Perfil profesional. Una misma historia en el CV, GitHub y LinkedIn","/audio-iii/69.mp3","/volumen-3#capitulo-69"],[70,"Proyecto integrador. De una carpeta vacía a una decisión de producto demostrable","/audio-iii/70.mp3","/volumen-3#capitulo-70"],[7,"Ajuste de modelos","/profundizar/7.mp3","/ampliaciones#a7"],[14,"PostgreSQL y pgvector","/profundizar/14.mp3","/ampliaciones#a14"],[15,"Recuperación correctiva","/profundizar/15.mp3","/ampliaciones#a15"],[17,"Ciclo de un agente","/profundizar/17.mp3","/ampliaciones#a17"],[21,"Automatización y revisión humana","/profundizar/21.mp3","/ampliaciones#a21"],[23,"Evaluación de agentes","/profundizar/23.mp3","/ampliaciones#a23"],[44,"Optimización de prompts","/profundizar/44.mp3","/ampliaciones#a44"],[46,"Harness Engineering","/profundizar/46.mp3","/ampliaciones#a46"],[47,"Especificaciones","/profundizar/47.mp3","/ampliaciones#a47"]]
-const get=id=>document.getElementById('norte-'+id)
-const audio=get('mp3'), pick=get('track'), rate=get('rate'), status=get('status')
-const saved=(k,f)=>{try{return localStorage.getItem('audioteca:'+k)??f}catch{return f}}
-const save=(k,v)=>{try{localStorage.setItem('audioteca:'+k,String(v))}catch{status.textContent='El almacenamiento local está desactivado.'}}
-let index=-1, group, ready=false, last=-1
-tracks.forEach(([n,title],i)=>{
- if([0,40,85,128].includes(i)){
- group=document.createElement('optgroup')
- group.label=i===0?'Volumen I':i===40?'Volumen II':i===85?'Volumen III':'Ampliaciones'
- pick.append(group)}
- group.append(new Option((i+1)+' · Cap. '+n+' · '+title,i))
-})
-rate.value=saved('rate','1')
-get('cont').checked=saved('cont','true')==='true'
-get('cont').onchange=()=>save('cont',get('cont').checked)
-rate.onchange=()=>{audio.playbackRate=Number(rate.value);save('rate',rate.value)}
-function remember(){
- if(ready&&index>=0&&Number.isFinite(audio.currentTime))save(tracks[index][2],audio.ended?0:audio.currentTime)
-}
-function open(i,play=false,restart=false){
- if(!tracks[i])return
- remember();ready=false;last=-1;audio.pause()
- index=i;pick.value=String(i);save('track',i)
- const [chapter,title,url,read]=tracks[i]
- get('title').textContent='Cap. '+chapter+' · '+title
- get('read').href=read;get('download').href=url
- get('prev').disabled=i===0;get('next').disabled=i===tracks.length-1
- status.textContent=''
- audio.onloadedmetadata=()=>{
- const pos=restart?0:Number(saved(url,0))
- if(pos>0&&pos<audio.duration-1)audio.currentTime=pos
- audio.playbackRate=Number(rate.value);ready=true
- }
- audio.src=url;audio.defaultPlaybackRate=Number(rate.value)
- if(play)audio.play().catch(()=>{if(index===i)status.textContent='Tocá reproducir para continuar.'})
-}
-audio.onerror=()=>status.textContent='No se pudo cargar la pista. Revisá la conexión o probá Descargar MP3.'
-audio.ontimeupdate=()=>{let now=Math.floor(audio.currentTime/5);if(now!==last){last=now;remember()}}
-audio.onpause=remember
-audio.onended=()=>{save(tracks[index][2],0);if(get('cont').checked)open(index+1,true,true)}
-window.addEventListener('pagehide',remember)
-pick.onchange=()=>open(Number(pick.value),!audio.paused)
-get('prev').onclick=()=>open(index-1,true)
-get('next').onclick=()=>open(index+1,true)
-open(Math.max(0,Math.min(tracks.length-1,Number(saved('track',0))||0)))
-})()
-</script>
+<p><a href="/roadmap/trabajo"><strong>Trabajo · Roadmap de 7, 15, 20 o 30 días →</strong></a> · <a href="#stack-de-trabajo">Stack</a> · <a href="#escuchar-norte">Audioteca</a></p>
+
 
 
 <p><strong>Nuestro Norte Tecnológico 2027 queda definido como Frontend Product Engineer especializado en inteligencia artificial aplicada y Design Engineering.</strong></p>
 
 <p>El objetivo final es que puedas entender un problema, diseñar la solución, construir el producto, integrar inteligencia artificial y demostrar su impacto real.</p>
 
-<p><a href="#auditoria-2027">Auditoría de los 70 capítulos</a> · <a href="#ia-aplicada-2027">C. Inteligencia artificial aplicada</a> · <a href="#roles-para-orientar-la-búsqueda">Puestos de trabajo</a></p>
+<p><a href="#auditoria-2027">Auditoría de los 70 capítulos</a> · <a href="#ia-aplicada-2027">C. Inteligencia artificial aplicada</a> · <a href="/roadmap/trabajo#mercado">Qué pide el mercado</a></p>
 
-<p><a href="/labs/">Labs · Del pedido al componente</a> · <a href="/labs/#trabajo">Primer ticket de GIRA</a> · <a href="/labs/#empleo">Ruta laboral de 14 a 90 días</a> · <a href="/labs/#mapa-gira">Mapa del pedido a producción</a> · <a href="/labs/#gira">GIRA · Atomic Design, Figma y React</a> · <a href="/labs/#sistema">Generador shadcn/ui</a> · <a href="/labs/#ruta">Ruta 7, 30 y 90 días</a> · <a href="/labs/#prompts">Preparar un prompt</a> · <a href="/labs/#demo">Ensayar en React</a></p><p><a href="/ampliaciones">Diseño, contexto y agentes · Leer y escuchar las ampliaciones</a> · <a href="/ampliaciones#auditoria">Auditoría de los 70 capítulos</a></p>
+<p><a href="/roadmap/trabajo#ticket">Ticket descargable · Figma a React</a> · <a href="/labs/">Labs</a> · <a href="/#practica">Práctica en código</a></p><p><a href="/ampliaciones">Diseño, contexto y agentes · Leer y escuchar las ampliaciones</a> · <a href="/ampliaciones#auditoria">Auditoría de los 70 capítulos</a></p>
 <p><a href="/volumen-3">Volumen III · 43 capítulos, audio y práctica →</a></p>
 <h2 id="frontend-product-engineer-con-ia">Senior Frontend Product Engineer con IA</h2>
 <p>Quiero detectar dónde se traba una persona, diseñar la interacción y construirla en React y TypeScript hasta poder medir si resolvió el problema. Mi especialidad combina UX/UI, sistemas de diseño e IA aplicada al producto.</p>
-<p>La referencia es Product Design Engineer en Tellos. Para practicar ese recorrido, tomá una sola decisión de compra y seguí sus consecuencias desde el primer boceto en Figma hasta el comportamiento en producción.</p>
-<p><a href="#gira-2027">Caso GIRA</a> · <a href="/roadmap/">Roadmap de 20 días</a> · <a href="#plan-de-30-días">Plan de 30 días</a> · <a href="#roles-para-orientar-la-búsqueda">Grupos A, B, C y D</a> · <a href="#fundamentos-2027">Qué es fundamental</a></p>
+<p>Seguí una decisión desde el primer boceto en Figma hasta la métrica que te permite evaluar su impacto.</p>
+<p><a href="#gira-2027">Caso GIRA</a> · <a href="/roadmap/trabajo">Preparación laboral</a> · <a href="#plan-de-30-días">Lista de repaso</a> · <a href="/roadmap/trabajo#mercado">Qué pide el mercado</a> · <a href="#fundamentos-2027">Qué es fundamental</a></p>
 <p><a href="#ia-aplicada-2027">Prioridades de IA aplicada</a> · <a href="#backend-2027">Backend</a> · <a href="#cloud-2027">Cloud</a> · <a href="#producto-2027">Producto</a> · <a href="#fundamentos-2027">Ejercicios fundamentales</a></p>
 
 <h3>Frontend Product Engineer · IA y sistemas de diseño</h3>
 <p>Diseño de producto, React y arquitectura de aplicaciones inteligentes. El objetivo es poder seguir una decisión desde la necesidad de la persona hasta el dato que la interfaz presenta, explicar cómo se obtuvo y demostrar qué ocurre cuando falla.</p>
-<h2 id="mapa-2027">Mapa de conocimientos por puesto</h2>
+<h2 id="stack-de-trabajo">Stack de trabajo</h2>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Área</th>
+<th>Herramientas</th>
+<th>Qué demostrar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Frontend</td>
+<td>JavaScript, React, TypeScript, Next.js, TanStack Query, Zustand</td>
+<td>Separar estado de interfaz y datos remotos.</td>
+</tr>
+<tr class="even">
+<td>Diseño</td>
+<td>Figma, variables, Storybook, Tailwind, Radix y shadcn/ui</td>
+<td>Pasar de un token semántico a un componente probado.</td>
+</tr>
+<tr class="odd">
+<td>Integración</td>
+<td>Node.js, Express, REST, BFF, PostgreSQL y SQL para las prácticas de integridad. MongoDB y Vector Search para proyectos documentales. Automatización opcional con n8n.</td>
+<td>Diseñar contratos, permisos y recuperación de errores.</td>
+</tr>
+<tr class="even">
+<td>IA</td>
+<td>LLM, contexto, salidas estructuradas, streaming, herramientas, evaluaciones, MCP, agentes, skills, embeddings y RAG</td>
+<td>Justificar cada conexión con un caso de prueba.</td>
+</tr>
+<tr class="odd">
+<td>Desarrollo asistido</td>
+<td>Codex, Claude Code y Antigravity</td>
+<td>Comparar cambios contra una misma especificación.</td>
+</tr>
+<tr class="even">
+<td>Calidad y entrega</td>
+<td>Git, GitHub, Vitest, Playwright, CI/CD, Vercel y Netlify</td>
+<td>Mostrar una entrega reproducible con evidencia.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="mapa-2027">Mapa de competencias</h2>
 
-<p>Las letras de este mapa distinguen áreas de estudio. Los grupos laborales A, B, C y D clasifican oportunidades. Por ejemplo, el puesto de Tellos pertenece al grupo A y sirve para practicar las áreas de frontend, diseño, IA y producto.</p>
+<p>Leé cada tecnología junto a la tarea que te permite resolver. Las prioridades combinan demanda laboral y decisiones de aprendizaje del Laboratorio.</p>
 
 <p>Las prioridades orientan el estudio para el perfil de Frontend Product Engineer con IA. Los ejercicios son propuestas de portfolio basadas en las búsquedas analizadas en diciembre de 2026. Cada empresa puede pedir una combinación distinta.</p>
 
@@ -101,21 +71,21 @@ open(Math.max(0,Math.min(tracks.length-1,Number(saved('track',0))||0)))
 
 <div class="table" style="overflow-x:auto"><table><thead><tr><th scope="col">Conocimiento</th><th scope="col">Prioridad</th></tr></thead><tbody><tr><th scope="row" style="color:inherit;font-weight:400">JavaScript moderno</th><td>🔴 Fundamental</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">TypeScript avanzado</th><td>🔴 Fundamental</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">React avanzado</th><td>🔴 Fundamental</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">Next.js</th><td>🔴 Fundamental</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">HTML semántico y CSS moderno</th><td>🔴 Fundamental</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">Tailwind CSS</th><td>🔴 Fundamental</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">Arquitectura de componentes</th><td>🔴 Fundamental</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">Rendimiento y accesibilidad</th><td>🔴 Fundamental</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">Vitest y Playwright</th><td>🔴 Fundamental</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">TanStack Query</th><td>🟠 Alta</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">Zustand</th><td>🟠 Alta</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">React Hook Form + Zod</th><td>🟠 Alta</td></tr></tbody></table></div>
 
-<p>Tellos, Profound y FinStrat · Construí el selector de GIRA en React y TypeScript. Simulá dos cambios de cantidad en rápida sucesión. Si la respuesta más vieja llega última, el total debe seguir mostrando la selección más reciente. Guardá una prueba que reproduzca el error y otra que valide la corrección.</p>
+<p>Construí el selector de GIRA en React y TypeScript. Simulá dos cambios de cantidad en rápida sucesión. Si la respuesta más vieja llega última, el total debe seguir mostrando la selección más reciente. Guardá una prueba que reproduzca el error y otra que valide la corrección.</p>
 
 <h3 id="design-2027">B. UX/UI y Design Engineering</h3>
 
-<p>Pairs, LA NACION y Xometry · Armá una ficha que conecte cada variable de Figma con su token semántico, la propiedad de React y una historia de Storybook. Usá Atomic Design para identificar qué pieza se comparte entre la tarjeta y el carrito. Compará el comportamiento con teclado, con zoom y con movimiento reducido.</p>
+<p>Armá una ficha que conecte cada variable de Figma con su token semántico, la propiedad de React y una historia de Storybook. Usá Atomic Design para identificar qué pieza se comparte entre la tarjeta y el carrito. Compará el comportamiento con teclado, con zoom y con movimiento reducido.</p>
 
-<p>Darwoft y Chelsea Labs · Agregá una historia para una interpretación dudosa y otra para una sugerencia rechazada. Al corregir la unidad, conservá el producto seleccionado y devolvé el foco al control adecuado. Documentá qué interacción resolviste con Radix o shadcn/ui y qué regla pertenece al producto.</p>
+<p>Agregá una historia para una interpretación dudosa y otra para una sugerencia rechazada. Al corregir la unidad, conservá el producto seleccionado y devolvé el foco al control adecuado. Documentá qué interacción resolviste con Radix o shadcn/ui y qué regla pertenece al producto.</p>
 
 <h3 id="ia-aplicada-2027">C. Inteligencia artificial aplicada</h3>
 
 <div class="table" style="overflow-x:auto"><table><thead><tr><th scope="col">Conocimiento</th><th scope="col">Prioridad</th></tr></thead><tbody><tr><th scope="row" style="color:inherit;font-weight:400">Fundamentos de IA y LLM</th><td>🔴 Fundamental</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">Tokens y ventanas de contexto</th><td>🔴 Fundamental</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">Prompt Engineering</th><td>🔴 Fundamental</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">Context Engineering</th><td>🔴 Fundamental</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">Structured Outputs</th><td>🔴 Fundamental</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">Function Calling / Tool Calling</th><td>🔴 Fundamental</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">Streaming</th><td>🔴 Fundamental</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">Vercel AI SDK</th><td>🟠 Alta</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">Embeddings</th><td>🟠 Alta</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">RAG</th><td>🟠 Alta</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">MCP</th><td>🟠 Alta</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">Arquitectura de agentes</th><td>🟠 Alta</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">Evaluación automatizada</th><td>🟠 Alta</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">Harness Engineering</th><td>🟠 Alta</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">Sistemas multiagente</th><td>🟡 Posterior</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">Fine-tuning</th><td>🟡 Posterior</td></tr><tr><th scope="row" style="color:inherit;font-weight:400">Entrenamiento de modelos</th><td>⚪ Opcional</td></tr></tbody></table></div>
 
-<p>🔴 Fundamental · Para una demo orientada a Tellos o JBK, probá tres entradas en GIRA. «Doce unidades» permite calcular una propuesta, «doce» exige una aclaración y «cancelar» debe detener la operación. Mostrá la salida estructurada, la herramienta invocada y el estado final del carrito. Interrumpí también la respuesta mientras llega por streaming.</p>
+<p>🔴 Fundamental · Probá tres entradas en GIRA. «Doce unidades» permite calcular una propuesta, «doce» exige una aclaración y «cancelar» debe detener la operación. Mostrá la salida estructurada, la herramienta invocada y el estado final del carrito. Interrumpí también la respuesta mientras llega por streaming.</p>
 
-<p>🟠 Alta · Para acercarte a 3Y Health y Nubank, construí un asistente que encuentre componentes del sistema de diseño. Compará búsqueda por nombre con embeddings y RAG. Exponé una consulta de solo lectura mediante MCP. Delimitá las herramientas del agente y automatizá la evaluación con preguntas cuya respuesta ya conozcas. Podés usar Vercel AI SDK para la integración y mantener las pruebas independientes del proveedor.</p>
+<p>🟠 Alta · Construí un asistente que encuentre componentes del sistema de diseño. Compará búsqueda por nombre con embeddings y RAG. Exponé una consulta de solo lectura mediante MCP. Delimitá las herramientas del agente y automatizá la evaluación con preguntas cuya respuesta ya conozcas. Podés usar Vercel AI SDK para la integración y mantener las pruebas independientes del proveedor.</p>
 
 <p>🟡 Posterior · Antes de dividir el trabajo entre agentes, registrá dónde falla uno solo. Antes de probar fine-tuning, compará instrucciones y contexto con los mismos casos. Documentá si el problema persiste y cuánto costaría resolverlo.</p>
 
@@ -123,24 +93,24 @@ open(Math.max(0,Math.min(tracks.length-1,Number(saved('track',0))||0)))
 
 <h3 id="backend-2027">D. Backend para Product Engineers</h3>
 
-<p>Techunting y Selenios · Implementá una consulta de stock con Node.js, Express y una API REST. Desde React usá Fetch para distinguir un error HTTP de una interrupción de red. Verificá la identidad del usuario y su permiso sobre el carrito antes de escribir.</p>
+<p>Implementá una consulta de stock con Node.js, Express y una API REST. Desde React usá Fetch para distinguir un error HTTP de una interrupción de red. Verificá la identidad del usuario y su permiso sobre el carrito antes de escribir.</p>
 
 <p>Persistí el pedido en PostgreSQL con SQL y, si aporta claridad, Prisma o Drizzle. Compará cómo representarías ese pedido en MongoDB. Simulá un webhook repetido y demostrá que se registra una sola operación. Si la integración requiere trabajo asíncrono, ensayá una cola con Redis y un límite de reintentos.</p>
 
 <h3 id="cloud-2027">E. Cloud y producción</h3>
 
-<p>Pomelo y CRAFTLabs · Prepará un flujo de CI/CD en GitHub Actions que ejecute pruebas antes de publicar. Elegí un destino de despliegue, como Vercel, AWS o GCP. Documentá cuándo te serviría Docker. Simulá una falla del proveedor de IA y comprobá que el selector manual siga funcionando.</p>
+<p>Prepará un flujo de CI/CD en GitHub Actions que ejecute pruebas antes de publicar. Elegí un destino de despliegue, como Vercel, AWS o GCP. Documentá cuándo te serviría Docker. Simulá una falla del proveedor de IA y comprobá que el selector manual siga funcionando.</p>
 
 <p>Mostrá cómo detectarías el incidente con registros y monitoreo, qué secretos protegés, cuánto cuesta cada propuesta aceptada y cómo volverías a la versión anterior. Para el ejercicio de costos, dividí el gasto total de las consultas por las propuestas aceptadas. Si nadie aceptó, informá el gasto y cero aceptaciones.</p>
 
 <h3 id="producto-2027">F. Producto y negocio</h3>
 
-<p>FX Replay, Zubale y Mercado Libre · Partí de una hipótesis comprobable. Si mostramos las unidades junto a los packs, más personas elegirán la cantidad correcta al primer intento. Compará primero las dos etiquetas y recién después agregá la sugerencia de IA. Así podés separar el efecto del diseño del efecto de la automatización.</p>
+<p>Partí de una hipótesis comprobable. Si mostramos las unidades junto a los packs, más personas elegirán la cantidad correcta al primer intento. Compará primero las dos etiquetas y recién después agregá la sugerencia de IA. Así podés separar el efecto del diseño del efecto de la automatización.</p>
 
 <p>Prepará una ficha para entrevista con la hipótesis, el prototipo, el cambio de código, las pruebas y la decisión que tomarías según los resultados. Diferenciá una simulación de una medición con usuarios. Si todavía no tenés resultados, explicitá qué medirías.</p>
 
 <h2 id="fundamentos-2027">Qué es fundamental en 2027</h2>
-<p>El objetivo es poder tomar una funcionalidad completa, desde entender el problema hasta medir el uso. El grupo A orienta las postulaciones de hoy. El B indica cómo ampliar tu autonomía técnica. El C aporta criterios de UX para trabajar con IA desde el primer prototipo. El D marca especializaciones que podés postergar.</p>
+<p>Elegí una funcionalidad completa. Explicá qué necesita la persona, cómo lo implementaste y qué evidencia te permitiría cambiar la decisión.</p>
 <h3>Fundamentos de frontend</h3>
 <p><strong>JavaScript moderno, TypeScript avanzado, React avanzado y Next.js.</strong> En GIRA, modelá por separado el pedido en borrador y el carrito confirmado. Si el usuario cambia de producto, una respuesta tardía debe conservar la selección más reciente. Explicá qué se ejecuta en el cliente y qué valida el servidor.</p>
 <p><strong>HTML semántico, CSS moderno, Tailwind CSS y arquitectura de componentes.</strong> Armá el selector con botones accesibles. Separá el componente visual de la regla que calcula packs. Reutilizalo en la tarjeta y el carrito sin duplicar el cálculo.</p>
@@ -264,55 +234,13 @@ open(Math.max(0,Math.min(tracks.length-1,Number(saved('track',0))||0)))
 
 <h3 id="formulario-gira">Práctica complementaria · El stock cambió mientras escribías</h3>
 
-<p>FinStrat y FX Replay · Aplicá los capítulos 29, 32, 41, 60 y 61 al mismo formulario. En un catálogo ficticio quedan cinco packs. La persona escribe cuatro y, antes de confirmar, el servidor informa que quedan tres. ¿Qué debería conservar la interfaz?</p>
+<p>Aplicá los capítulos 29, 32, 41, 60 y 61 al mismo formulario. En un catálogo ficticio quedan cinco packs. La persona escribe cuatro y, antes de confirmar, el servidor informa que quedan tres. ¿Qué debería conservar la interfaz?</p>
 
 <p>Con React Hook Form conservá el borrador de cuatro packs. Con Zod validá que la cantidad sea un entero positivo. Separá esa regla estable del stock cambiante. Mostrá «Pediste 4 packs y quedan 3. Elegí otra cantidad» junto al campo y asociá el mensaje con aria-describedby. El servidor vuelve a validar la disponibilidad al confirmar.</p>
 
 <p>En Vitest probá cero, decimales y una cantidad válida. En Playwright simulá la actualización de cinco a tres. Comprobá que el campo conserve el cuatro, que el total confirmado no cambie y que corregir a tres permita continuar. Para medir la experiencia, registrá cuántas personas logran corregir el pedido sin reiniciar la compra.</p>
 
-<h2 id="stack-de-trabajo">Stack de trabajo</h2>
-<div class="table"><table>
-<thead>
-<tr class="header">
-<th>Área</th>
-<th>Herramientas</th>
-<th>Qué demostrar</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Frontend</td>
-<td>JavaScript, React, TypeScript, Next.js, TanStack Query, Zustand</td>
-<td>Separar estado de interfaz y datos remotos.</td>
-</tr>
-<tr class="even">
-<td>Diseño</td>
-<td>Figma, variables, Storybook, Tailwind, Radix y shadcn/ui</td>
-<td>Pasar de un token semántico a un componente probado.</td>
-</tr>
-<tr class="odd">
-<td>Integración</td>
-<td>Node.js, Express, REST, BFF, MongoDB y Vector Search. PostgreSQL como alternativa. Automatización opcional con n8n.</td>
-<td>Diseñar contratos, permisos y recuperación de errores.</td>
-</tr>
-<tr class="even">
-<td>IA</td>
-<td>LLM, embeddings, búsqueda vectorial, RAG, herramientas, MCP, agentes y skills</td>
-<td>Justificar cada conexión con un caso de prueba.</td>
-</tr>
-<tr class="odd">
-<td>Desarrollo asistido</td>
-<td>Codex, Claude Code y Antigravity</td>
-<td>Comparar cambios contra una misma especificación.</td>
-</tr>
-<tr class="even">
-<td>Calidad y entrega</td>
-<td>Git, GitHub, Vitest, Playwright, CI/CD, Vercel y Netlify</td>
-<td>Mostrar una entrega reproducible con evidencia.</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="plan-de-30-días">Plan de 30 días</h2>
+<details data-repaso><summary>Material de repaso · Plan anterior y rutina</summary><h2 id="plan-de-30-días">Plan de 30 días</h2>
 <p>Cuatro semanas de trabajo y dos días para revisar la demo y preparar una entrevista. Cada tarea se completa cuando podés mostrar el resultado.</p>
 <section class="track"><label for="avance">Progreso <strong id="total">0 / 20</strong></label><progress id="avance" max="20" value="0"></progress><p id="notice">Las marcas se guardan en este navegador.</p></section><h3>Semana 1 · React y TypeScript</h3><label class="task"><input type="checkbox" value="1-1"><span><strong>Closures y asincronía</strong><span>Simulá dos respuestas que llegan en orden inverso. Conservá la selección más reciente.</span></span></label>
 <label class="task"><input type="checkbox" value="1-2"><span><strong>Renderizado, estado y composición</strong><span>Dibujá el recorrido de las props y el callback de un selector de producto.</span></span></label>
@@ -366,42 +294,86 @@ open(Math.max(0,Math.min(tracks.length-1,Number(saved('track',0))||0)))
 </tr>
 </tbody>
 </table></div>
-<h2 id="tres-casos-para-el-portfolio">Tres casos para el portfolio</h2>
+</details><script>function verRepaso(){if(["#plan-de-30-días","#rutina-de-estudio","#semana-"].some(x=>decodeURI(location.hash).startsWith(x)))document.querySelector("[data-repaso]").open=true}addEventListener("hashchange",verRepaso);verRepaso()</script><h2 id="tres-casos-para-el-portfolio">Tres casos para el portfolio</h2>
 <h3 id="fraternity-app">Fraternity App</h3>
 <p>Representar un pago recibido y pendiente de asignación. Mostrar los estados con datos ficticios y probar que una respuesta tardía de diciembre jamás sobrescriba enero.</p>
 <h3 id="gira-delivery">GIRA Delivery</h3>
 <p>Convertir una consulta de compra en restricciones editables y sugerencias de productos. Verificar precios y disponibilidad en el servicio de catálogo antes de agregar al carrito.</p>
 <h3 id="laboratorio-de-ideas">Laboratorio de Ideas</h3>
 <p>Resolver la misma consulta con una API, una herramienta y MCP. Mostrar los contratos y explicar cuándo la integración adicional facilita reutilizar una capacidad.</p>
-<h2 id="roles-para-orientar-la-búsqueda">Roles para orientar la búsqueda</h2>
-<p>Senior Frontend Engineer · Frontend Product Engineer · AI Product Engineer · Design Engineer · Frontend Engineer, AI Applications.</p>
-<h3>Grupo A · Qué mostrar en cada entrevista</h3><p>Estos puestos provienen del análisis laboral de diciembre de 2026. Las demostraciones son propuestas de práctica para el portfolio. La vigencia de las vacantes puede cambiar.</p><p><strong>Tellos · Product Design Engineer</strong><br>Explicá cómo una confusión al comprar cambió el prototipo, el código y la medición.</p>
-<p><strong>FX Replay · Product Engineer Frontend &amp; Design</strong><br>Mostrá el flujo completo y una decisión de producto que modificaste después de probarlo.</p>
-<p><strong>Profound · Design Engineer / Frontend Engineer</strong><br>Compará Figma y React en móvil, escritorio y navegación por teclado.</p>
-<p><strong>Pairs · Senior Design Engineer</strong><br>Mostrá cómo reutilizaste el selector en dos contextos y qué quedó fuera de su API.</p>
-<p><strong>FinStrat · Senior Software Engineer UI/UX</strong><br>Reproducí una respuesta tardía y explicá cómo protegiste el estado de la interfaz.</p>
-<p><strong>JBK · AI-Driven Frontend Engineer</strong><br>Enseñá el contexto que recibió el asistente y una sugerencia que descartaste con una prueba.</p>
-<p><strong>Mercado Libre · Technical Leader Frontend</strong><br>Defendé una decisión de arquitectura, su costo y el plan de adopción para el equipo.</p>
-<h3>Grupo B · Nuestra evolución profesional</h3>
-<p>Estos roles orientan la segunda etapa de aprendizaje. Usá cada referencia para sumar una capacidad a GIRA y conservar el foco en frontend.</p>
-<p><strong>Techunting · AI Product Engineer.</strong> Conectá una API REST a PostgreSQL, desplegala en la nube y medí el resultado. Explicá qué delegaste en un agente de programación y cómo lo verificaste.</p>
-<p><strong>Zubale · Product Engineer.</strong> Elegí una métrica de negocio y hacete cargo de la funcionalidad completa, desde la hipótesis hasta el seguimiento del uso.</p>
-<p><strong>3Y Health · AI Product Engineer.</strong> Integrá React, Next.js y TypeScript con una herramienta MCP. Compará un agente con instrucciones sueltas y otro con pruebas y permisos definidos. Explorá Python para un servicio separado.</p>
-<p><strong>Pomelo · Ssr IA Engineer.</strong> Automatizá una tarea acotada con un modelo de lenguaje. Definí cuándo el agente debe detenerse, escalar a una persona o recuperarse de un error.</p>
-<p><strong>Selenios · AI Product Engineer.</strong> Diseñá una variante por voz usando Node.js, TypeScript y MongoDB. Antes de desplegar en AWS, probá qué ocurre si se transcribe mal la cantidad.</p>
-<p><strong>Nubank · AI Engineer, Design.</strong> Prototipá un asistente para diseño e investigación que vincule cada recomendación con un componente o una evidencia de usuario.</p>
-<p><strong>Laburen · Full Stack Engineer.</strong> La búsqueda figuraba cerrada en el análisis. Usala como práctica de Next.js, Node, PostgreSQL, Redis, MCP, RAG y streaming. Justificá qué piezas necesita realmente el caso.</p>
-<h3>Grupo C · Diseño de producto con ingeniería e IA</h3>
-<p><strong>LA NACION · Lead UX Product Designer AI-first.</strong> Convertí un flujo de Figma en un prototipo HTML funcional con IA y verificá que respete el sistema de diseño.</p>
-<p><strong>Xometry · Senior Product Designer.</strong> Pasá del diseño a un componente ejecutable. Mostrá qué corregiste del código generado al probarlo con datos reales o simulados.</p>
-<p><strong>Darwoft · Lead Product Designer AI/UX/UI/Agentic.</strong> Dibujá qué puede hacer el agente por su cuenta y dónde necesita intervención. Mostrá cómo se interrumpe una operación.</p>
-<p><strong>Chelsea Labs · Product Designer.</strong> Diseñá la revisión de una sugerencia incorrecta. Permití corregir la unidad sin perder el producto elegido y explicá cómo se gestionan excepciones.</p>
-<h3>Grupo D · Especializaciones para más adelante</h3>
-<p>Durante los primeros meses de 2027, priorizá entregar una experiencia completa en React. De estas referencias conviene tomar prácticas concretas y reservar la especialización para cuando el producto la justifique.</p>
-<p><strong>Azumo.</strong> Practicá recuperación de documentos (RAG) y evaluación de respuestas con fuentes. Postergá la orquestación de varios agentes hasta medir dónde falla el flujo simple.</p>
-<p><strong>Banco Macro.</strong> Aplicá permisos, trazabilidad y controles desde el inicio. Dejá la arquitectura multiagente en Google Cloud para una etapa posterior.</p>
-<p><strong>BookXchange.</strong> Aprendé SQL para consultar pedidos y medir resultados. Profundizá Python y automatización de datos cuando una tarea del producto lo requiera.</p>
-<p><strong>CRAFTLabs.</strong> Usá integración y despliegue continuos para probar y publicar la aplicación. La infraestructura empresarial de datos y nube puede esperar.</p>
-
-<p>Para cada postulación, elegí la demo que mejor muestre el requisito central del puesto. Distinguí una simulación de una integración real y registrá únicamente resultados medidos.</p>
+<p id="roles-para-orientar-la-búsqueda"><a href="/roadmap/trabajo#mercado">Competencias y criterios de entrevista →</a> · <a href="https://github.com/saulwolfdev/laboratorio-de-ideas/tree/d645d2fefde2c0ad89b514fc12f00a006768d395/norte-tecnologico#roles-para-orientar-la-búsqueda">Archivo del análisis laboral anterior</a></p>
+<section id="escuchar-norte" aria-label="Audioteca del Laboratorio">
+<style>
+#escuchar-norte{padding:clamp(12px,3vw,24px);border:1px solid var(--line);border-radius:18px;margin:24px 0}
+#escuchar-norte label,#escuchar-norte small{display:block;font-size:15px;line-height:1.5}
+#escuchar-norte button,#escuchar-norte select{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px;padding:9px;min-height:44px;cursor:pointer;max-width:100%}
+#escuchar-norte button:disabled{opacity:.45}
+#escuchar-norte select{width:100%;margin:6px 0 14px;text-overflow:ellipsis}
+#escuchar-norte option{background:Canvas;color:CanvasText}
+#escuchar-norte audio{display:block;width:100%;margin:12px 0}
+#escuchar-norte .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:16px;margin:14px 0}
+#escuchar-norte summary{font-weight:650;cursor:pointer;padding:8px 0}
+#escuchar-norte .playing{display:block;line-height:1.35;font-size:1.2rem;margin:10px 0}
+</style>
+<details open><summary>Escuchar los tres volúmenes y las ampliaciones</summary>
+<small>70 capítulos · 137 pistas MP3 · El avance se guarda en este dispositivo.</small>
+<label>Elegí una pista<select id="norte-track"></select></label>
+<strong class="playing" id="norte-title"></strong>
+<audio id="norte-mp3" controls preload="metadata" aria-label="Escuchar la pista seleccionada"></audio>
+<div class="bar"><button type="button" id="norte-prev">← Anterior</button><button type="button" id="norte-next">Siguiente →</button><label>Velocidad <select id="norte-rate" style="width:auto;margin:0"><option>0.9</option><option selected>1</option><option>1.15</option><option>1.25</option><option>1.5</option><option>1.75</option><option>2</option></select></label></div>
+<label><input type="checkbox" id="norte-cont" checked> Continuar con la siguiente pista</label>
+<div class="bar"><a id="norte-read">Abrir lectura</a> <a id="norte-download" download>Descargar MP3</a></div>
+<small role="status" id="norte-status"></small>
+</details>
+</section>
+<script>
+(()=>{
+const tracks=[[1,"El pago que desapareció y los algoritmos","/audio/01.mp3","/libro.html#capitulo-1"],[1,"Alan Turing, estado y memoria","/audio/02.mp3","/libro.html#capitulo-1"],[1,"Representación del lenguaje y significado","/audio/03.mp3","/libro.html#capitulo-1"],[1,"Cómo aprende un modelo","/audio/04.mp3","/libro.html#capitulo-1"],[1,"De React al modelo de lenguaje","/audio/05.mp3","/libro.html#capitulo-1"],[1,"RAG, MCP y diseño de interfaces","/audio/06.mp3","/libro.html#capitulo-1"],[2,"IA simbólica y búsqueda","/audio/07.mp3","/libro.html#capitulo-2"],[2,"El perceptrón y las redes neuronales","/audio/08.mp3","/libro.html#capitulo-2"],[2,"ELIZA, sistemas expertos y aprendizaje","/audio/09.mp3","/libro.html#capitulo-2"],[2,"El inspector de decisiones en React","/audio/10.mp3","/libro.html#capitulo-2"],[3,"Dos botones idénticos y cuatro maneras de equivocarse","/audio/11.mp3","/libro.html#capitulo-3"],[3,"De una alarma encendida a una medida que podamos mejorar","/audio/12.mp3","/libro.html#capitulo-3"],[3,"Cuando cuatro ejemplos comparten los mismos pesos","/audio/13.mp3","/libro.html#capitulo-3"],[4,"Cinco letras, seis bytes y una discusión entre equipos","/audio/14.mp3","/libro.html#capitulo-4"],[4,"La palabra correcta en el lugar equivocado","/audio/15.mp3","/libro.html#capitulo-4"],[4,"Del identificador de entrada al texto recuperado","/audio/16.mp3","/libro.html#capitulo-4"],[5,"La búsqueda que terminó en un componente duplicado","/audio/17.mp3","/libro.html#capitulo-5"],[5,"De elegir los ejes a aprender una geometría","/audio/18.mp3","/libro.html#capitulo-5"],[5,"Cómo se evalúa una lista cuando hay varias respuestas aceptables","/audio/19.mp3","/libro.html#capitulo-5"],[6,"Dos botones iguales y una historia diferente","/audio/20.mp3","/libro.html#capitulo-6"],[6,"Una cabeza de atención calculada de principio a fin","/audio/21.mp3","/libro.html#capitulo-6"],[6,"Tres maneras de organizar un Transformer","/audio/22.mp3","/libro.html#capitulo-6"],[7,"La noche en que un asistente prometió demasiado","/audio/23.mp3","/libro.html#capitulo-7"],[7,"Qué hace falta para convertir un continuador de texto en un asistente","/audio/24.mp3","/libro.html#capitulo-7"],[7,"Desde el primer byte hasta la última línea de React","/audio/25.mp3","/libro.html#capitulo-7"],[8,"Una pregunta que necesita una biblioteca y otra que necesita una consulta","/audio/26.mp3","/libro.html#capitulo-8"],[8,"El buscador que empieza por las palabras","/audio/27.mp3","/libro.html#capitulo-8"],[8,"Qué entra en el contexto y cómo se sostiene una afirmación","/audio/28.mp3","/libro.html#capitulo-8"],[9,"La misma pregunta en tres productos","/audio/29.mp3","/libro.html#capitulo-9"],[9,"Las dos preguntas que llegan en el orden equivocado","/audio/30.mp3","/libro.html#capitulo-9"],[9,"MCP y el problema de compartir una capacidad","/audio/31.mp3","/libro.html#capitulo-9"],[10,"El botón que desapareció después de hacer bien su trabajo","/audio/32.mp3","/libro.html#capitulo-10"],[10,"El estado de una ejecución y la diferencia entre intentar y conseguir","/audio/33.mp3","/libro.html#capitulo-10"],[10,"Orquestar trabajo en paralelo sin perder el control de la versión","/audio/34.mp3","/libro.html#capitulo-10"],[11,"Una pantalla perfecta durante tres segundos","/audio/35.mp3","/libro.html#capitulo-11"],[11,"Leer Figma como una descripción parcial de un sistema","/audio/36.mp3","/libro.html#capitulo-11"],[11,"Storybook como banco de situaciones que se pueden repetir","/audio/37.mp3","/libro.html#capitulo-11"],[12,"La pantalla que Elena necesitaba abrir","/audio/38.mp3","/libro.html#capitulo-12"],[12,"Cómo diseñar un BFF que podamos explicar con un contrato","/audio/39.mp3","/libro.html#capitulo-12"],[12,"Llevar el aprendizaje a GIRA y dejar caer dos servicios a propósito","/audio/40.mp3","/libro.html#capitulo-12"],[13,"Dos personas, un mismo botón y dos trabajos distintos","/audio/41.mp3","/libro.html#capitulo-13"],[13,"Una computadora que también tiene que dibujar la pantalla","/audio/42.mp3","/libro.html#capitulo-13"],[13,"Quién es dueño de la respuesta cuando cambia el pedido","/audio/43.mp3","/libro.html#capitulo-13"],[14,"Escuchá cómo piden una pantalla","/audio/44.mp3","/libro.html#capitulo-14"],[14,"Guardar, editar y encontrar sin inteligencia artificial","/audio/45.mp3","/libro.html#capitulo-14"],[14,"Construí un índice vectorial en Atlas","/audio/46.mp3","/libro.html#capitulo-14"],[15,"La frase que cambió el sentido de una pantalla","/audio/47.mp3","/libro.html#capitulo-15"],[15,"Combinar listas sin confundir sus puntajes","/audio/48.mp3","/libro.html#capitulo-15"],[15,"Cuándo necesitás seguir relaciones con GraphRAG","/audio/49.mp3","/libro.html#capitulo-15"],[16,"Una palabra que cambia la pantalla","/audio/50.mp3","/libro.html#capitulo-16"],[16,"Decidir qué entra en la consulta","/audio/51.mp3","/libro.html#capitulo-16"],[16,"Una interfaz que permite cambiar de opinión","/audio/52.mp3","/libro.html#capitulo-16"],[17,"El comprobante que se pierde al cerrar la ventana","/audio/53.mp3","/libro.html#capitulo-17"],[17,"Plan and Solve para preparar una búsqueda","/audio/54.mp3","/libro.html#capitulo-17"],[17,"Darle forma a una ejecución que puede interrumpirse","/audio/55.mp3","/libro.html#capitulo-17"],[18,"Dos buscadores para el mismo equipo","/audio/56.mp3","/libro.html#capitulo-18"],[18,"El contrato que vamos a compartir","/audio/57.mp3","/libro.html#capitulo-18"],[18,"Llevar la evidencia a una interfaz de React","/audio/58.mp3","/libro.html#capitulo-18"],[19,"El restaurante que seguía recibiendo pedidos","/audio/59.mp3","/libro.html#capitulo-19"],[19,"Qué significa estar de acuerdo","/audio/60.mp3","/libro.html#capitulo-19"],[19,"Diseñar una pantalla que conserve el desacuerdo","/audio/61.mp3","/libro.html#capitulo-19"],[20,"Una preferencia que viajó demasiado lejos","/audio/62.mp3","/libro.html#capitulo-20"],[20,"Qué tipo de memoria necesita un diseñador","/audio/63.mp3","/libro.html#capitulo-20"],[20,"Habilidades que llaman a otras habilidades","/audio/64.mp3","/libro.html#capitulo-20"],[21,"Los ocho píxeles que nadie volvió a mirar","/audio/65.mp3","/libro.html#capitulo-21"],[21,"Un programa de Node que decide qué revisar","/audio/66.mp3","/libro.html#capitulo-21"],[21,"Qué ve la persona que tiene que decidir","/audio/67.mp3","/libro.html#capitulo-21"],[22,"La captura que nadie quería compartir","/audio/68.mp3","/libro.html#capitulo-22"],[22,"Qué puede decidir el asistente","/audio/69.mp3","/libro.html#capitulo-22"],[22,"Qué queda después de cerrar la ventana","/audio/70.mp3","/libro.html#capitulo-22"],[23,"Ocho personas eligieron la misma pantalla","/audio/71.mp3","/libro.html#capitulo-23"],[23,"Evaluar lo que Lumbre se animó a decir","/audio/72.mp3","/libro.html#capitulo-23"],[23,"Cambiar de modelo sin perder la comparación","/audio/73.mp3","/libro.html#capitulo-23"],[24,"La espera que desapareció de los informes","/audio/74.mp3","/libro.html#capitulo-24"],[24,"Encargar una revisión mediante A2A","/audio/75.mp3","/libro.html#capitulo-24"],[24,"Qué hace el equipo cuando la señal cambia","/audio/76.mp3","/libro.html#capitulo-24"],[25,"El minuto que se perdió después del clic","/audio/77.mp3","/libro.html#capitulo-25"],[25,"Ensayar respuestas imposibles antes de dibujarlas","/audio/78.mp3","/libro.html#capitulo-25"],[25,"Storybook como mesa de revisión compartida","/audio/79.mp3","/libro.html#capitulo-25"],[26,"Un enlace cambia el encargo","/audio/80.mp3","/libro.html#capitulo-26"],[26,"Empaquetar una versión que puedas reconocer","/audio/81.mp3","/libro.html#capitulo-26"],[26,"Construir una sola vez y pedir evidencia en cada cambio","/audio/82.mp3","/libro.html#capitulo-26"],[27,"Seguí el viaje de un componente","/audio/83.mp3","/libro.html#capitulo-27"],[27,"Recuperar la pieza correcta y poder demostrarlo","/audio/84.mp3","/libro.html#capitulo-27"],[27,"Cuánto aporta la IA cuando el catálogo ya funciona","/audio/85.mp3","/libro.html#capitulo-27"],[28,"JavaScript moderno y el pedido que llegó tarde","/audio-iii/28.mp3","/volumen-3#capitulo-28"],[29,"TypeScript y el dato que parecía verdadero","/audio-iii/29.mp3","/volumen-3#capitulo-29"],[30,"Renderizado de React y la identidad que se perdió al ordenar","/audio-iii/30.mp3","/volumen-3#capitulo-30"],[31,"Composición, una sola compra en tres lugares","/audio-iii/31.mp3","/volumen-3#capitulo-31"],[32,"Estado y datos remotos cuando se vende la última unidad","/audio-iii/32.mp3","/volumen-3#capitulo-32"],[33,"Next.js y el recorrido invisible de una pantalla","/audio-iii/33.mp3","/volumen-3#capitulo-33"],[34,"Arquitectura por funcionalidades y la prueba de cambiar de proveedor","/audio-iii/34.mp3","/volumen-3#capitulo-34"],[35,"Del signo a la interacción","/audio-iii/35.mp3","/volumen-3#capitulo-35"],[36,"Inventario y gobierno","/audio-iii/36.mp3","/volumen-3#capitulo-36"],[37,"Design tokens","/audio-iii/37.mp3","/volumen-3#capitulo-37"],[38,"Tailwind, Radix y shadcn/ui","/audio-iii/38.mp3","/volumen-3#capitulo-38"],[39,"Storybook","/audio-iii/39.mp3","/volumen-3#capitulo-39"],[40,"Figma y código","/audio-iii/40.mp3","/volumen-3#capitulo-40"],[41,"Accesibilidad","/audio-iii/41.mp3","/volumen-3#capitulo-41"],[42,"Catálogo para agentes","/audio-iii/42.mp3","/volumen-3#capitulo-42"],[43,"Autonomía. Qué le delegás a una máquina cuando le pedís una pantalla","/audio-iii/43.mp3","/volumen-3#capitulo-43"],[44,"Prompts eficientes. El costo de llegar a una solución aceptable","/audio-iii/44.mp3","/volumen-3#capitulo-44"],[45,"Ingeniería de contexto. Qué necesita saber el agente para tomar la próxima decisión","/audio-iii/45.mp3","/volumen-3#capitulo-45"],[46,"Un repositorio que explica cómo trabajar","/audio-iii/46.mp3","/volumen-3#capitulo-46"],[47,"De la historia de usuario a una especificación que se puede discutir","/audio-iii/47.mp3","/volumen-3#capitulo-47"],[48,"Skills. Convertir tu criterio de revisión en una práctica reutilizable","/audio-iii/48.mp3","/volumen-3#capitulo-48"],[49,"MCP en la mesa de diseño y desarrollo","/audio-iii/49.mp3","/volumen-3#capitulo-49"],[50,"Orquestación de agentes. El problema de hacer coincidir tres buenas soluciones","/audio-iii/50.mp3","/volumen-3#capitulo-50"],[51,"Portabilidad. El día que cambiás de asistente y conservás el proyecto","/audio-iii/51.mp3","/volumen-3#capitulo-51"],[52,"Del pedido de una persona al contrato de una aplicación","/audio-iii/52.mp3","/volumen-3#capitulo-52"],[53,"Vercel AI SDK y la experiencia de esperar","/audio-iii/53.mp3","/volumen-3#capitulo-53"],[54,"Generative UI y el derecho a elegir una interfaz","/audio-iii/54.mp3","/volumen-3#capitulo-54"],[55,"Diseñar la incertidumbre sin trasladarle el problema al usuario","/audio-iii/55.mp3","/volumen-3#capitulo-55"],[56,"Elegir dónde guardar lo que la interfaz promete","/audio-iii/56.mp3","/volumen-3#capitulo-56"],[57,"De la voz y la imagen a una acción que se puede revisar","/audio-iii/57.mp3","/volumen-3#capitulo-57"],[58,"Cuánta autoridad y cuánto presupuesto necesita una aplicación con IA","/audio-iii/58.mp3","/volumen-3#capitulo-58"],[59,"El cambio que te animás a firmar","/audio-iii/59.mp3","/volumen-3#capitulo-59"],[60,"Una prueba que sabe lo que importa","/audio-iii/60.mp3","/volumen-3#capitulo-60"],[61,"La captura correcta de una decisión equivocada","/audio-iii/61.mp3","/volumen-3#capitulo-61"],[62,"De qué está hecha una espera","/audio-iii/62.mp3","/volumen-3#capitulo-62"],[63,"Una limonada, dos teléfonos y tres versiones del catálogo","/audio-iii/63.mp3","/volumen-3#capitulo-63"],[64,"Publicar con la posibilidad de volver","/audio-iii/64.mp3","/volumen-3#capitulo-64"],[65,"Discovery. La consulta que parecía pedir un chatbot","/audio-iii/65.mp3","/volumen-3#capitulo-65"],[66,"Decisiones de arquitectura que sobreviven a un cambio de modelo","/audio-iii/66.mp3","/volumen-3#capitulo-66"],[67,"Portfolio. Cómo mostrar la decisión que una captura no puede contar","/audio-iii/67.mp3","/volumen-3#capitulo-67"],[68,"Entrevista técnica. Pensar mientras otra persona cambia el problema","/audio-iii/68.mp3","/volumen-3#capitulo-68"],[69,"Perfil profesional. Una misma historia en el CV, GitHub y LinkedIn","/audio-iii/69.mp3","/volumen-3#capitulo-69"],[70,"Proyecto integrador. De una carpeta vacía a una decisión de producto demostrable","/audio-iii/70.mp3","/volumen-3#capitulo-70"],[7,"Ajuste de modelos","/profundizar/7.mp3","/ampliaciones#a7"],[14,"PostgreSQL y pgvector","/profundizar/14.mp3","/ampliaciones#a14"],[15,"Recuperación correctiva","/profundizar/15.mp3","/ampliaciones#a15"],[17,"Ciclo de un agente","/profundizar/17.mp3","/ampliaciones#a17"],[21,"Automatización y revisión humana","/profundizar/21.mp3","/ampliaciones#a21"],[23,"Evaluación de agentes","/profundizar/23.mp3","/ampliaciones#a23"],[44,"Optimización de prompts","/profundizar/44.mp3","/ampliaciones#a44"],[46,"Harness Engineering","/profundizar/46.mp3","/ampliaciones#a46"],[47,"Especificaciones","/profundizar/47.mp3","/ampliaciones#a47"]]
+const get=id=>document.getElementById('norte-'+id)
+const audio=get('mp3'), pick=get('track'), rate=get('rate'), status=get('status')
+const saved=(k,f)=>{try{return localStorage.getItem('audioteca:'+k)??f}catch{return f}}
+const save=(k,v)=>{try{localStorage.setItem('audioteca:'+k,String(v))}catch{status.textContent='El almacenamiento local está desactivado.'}}
+let index=-1, group, ready=false, last=-1
+tracks.forEach(([n,title],i)=>{
+ if([0,40,85,128].includes(i)){
+ group=document.createElement('optgroup')
+ group.label=i===0?'Volumen I':i===40?'Volumen II':i===85?'Volumen III':'Ampliaciones'
+ pick.append(group)}
+ group.append(new Option((i+1)+' · Cap. '+n+' · '+title,i))
+})
+rate.value=saved('rate','1')
+get('cont').checked=saved('cont','true')==='true'
+get('cont').onchange=()=>save('cont',get('cont').checked)
+rate.onchange=()=>{audio.playbackRate=Number(rate.value);save('rate',rate.value)}
+function remember(){
+ if(ready&&index>=0&&Number.isFinite(audio.currentTime))save(tracks[index][2],audio.ended?0:audio.currentTime)
+}
+function open(i,play=false,restart=false){
+ if(!tracks[i])return
+ remember();ready=false;last=-1;audio.pause()
+ index=i;pick.value=String(i);save('track',i)
+ const [chapter,title,url,read]=tracks[i]
+ get('title').textContent='Cap. '+chapter+' · '+title
+ get('read').href=read;get('download').href=url
+ get('prev').disabled=i===0;get('next').disabled=i===tracks.length-1
+ status.textContent=''
+ audio.onloadedmetadata=()=>{
+ const pos=restart?0:Number(saved(url,0))
+ if(pos>0&&pos<audio.duration-1)audio.currentTime=pos
+ audio.playbackRate=Number(rate.value);ready=true
+ }
+ audio.src=url;audio.defaultPlaybackRate=Number(rate.value)
+ if(play)audio.play().catch(()=>{if(index===i)status.textContent='Tocá reproducir para continuar.'})
+}
+audio.onerror=()=>status.textContent='No se pudo cargar la pista. Revisá la conexión o probá Descargar MP3.'
+audio.ontimeupdate=()=>{let now=Math.floor(audio.currentTime/5);if(now!==last){last=now;remember()}}
+audio.onpause=remember
+audio.onended=()=>{save(tracks[index][2],0);if(get('cont').checked)open(index+1,true,true)}
+window.addEventListener('pagehide',remember)
+pick.onchange=()=>open(Number(pick.value),!audio.paused)
+get('prev').onclick=()=>open(index-1,true)
+get('next').onclick=()=>open(index+1,true)
+open(Math.max(0,Math.min(tracks.length-1,Number(saved('track',0))||0)))
+})()
+</script>
 <script src="/progreso.js"></script>
