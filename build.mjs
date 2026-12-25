@@ -129,9 +129,9 @@ for (const name of ['index','libro','norte-tecnologico','volumen-3','ampliacione
     writeFileSync(path,fn(readFileSync(path,'utf8')))
   }
   editar('index',html=>html.replace('<section id="teoria">',m=>m+
-    '<a class="row" href="'+ruta+'"><b>+</b><div><strong>De la interfaz al agente · Fazt</strong><p>Cinco videos, ejercicios y una simulación de pagos. Lectura en voz alta disponible.</p></div><span>Explorar →</span></a>'))
+    '<a class="row" href="'+ruta+'"><b>+</b><div><strong>De la interfaz al agente · Fazt</strong><p>15 videos y dos simulaciones de pagos. Lectura en voz alta disponible.</p></div><span>Explorar →</span></a>'))
   editar('norte-tecnologico',html=>html.replace('<p><a href="#auditoria-2027">',m=>
-    '<p><a href="'+ruta+'">De la interfaz al agente · Cinco videos de Fazt y prácticas de producto →</a></p>\n'+m))
+    '<p><a href="'+ruta+'">De la interfaz al agente · 15 videos de Fazt y prácticas de producto →</a></p>\n'+m))
   const destinos=new Map()
   for(const [,id,contenido] of guia.matchAll(/<section id="([^"]+)">([\s\S]*?)<\/section>/g)){
     const titulo=contenido.match(/<h2>([^<]+)<\/h2>/)?.[1]
