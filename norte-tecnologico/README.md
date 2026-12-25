@@ -23,7 +23,7 @@ Quiero detectar dónde se traba una persona, diseñar la interacción y construi
 
 Seguí una decisión desde el primer boceto de Figma hasta la métrica que te permite evaluar su impacto.
 
-[Primer ticket de GIRA](https://laboratorio-de-ideas.netlify.app/labs/#trabajo) · [Roadmap de 20 días](../03-product-design-frontend/) · [Plan de 30 días](#plan-de-30-días) · [Grupos A, B, C y D](#roles-para-orientar-la-búsqueda) · [Qué es fundamental](#qué-es-fundamental-en-2027)
+[Primer ticket de GIRA](https://laboratorio-de-ideas.netlify.app/labs/#trabajo) · [Roadmap de 20 días](../03-product-design-frontend/) · [Plan de 30 días](#plan-de-30-días) · [Mercado y evidencias](https://laboratorio-de-ideas.netlify.app/roadmap/trabajo#mercado) · [Qué es fundamental](#qué-es-fundamental-en-2027)
 
 [Prioridades de IA aplicada](#c-inteligencia-artificial-aplicada) · [Backend](#d-backend-para-product-engineers) · [Cloud](#e-cloud-y-producción) · [Producto](#f-producto-y-negocio) · [Ejercicios fundamentales](#qué-es-fundamental-en-2027)
 
