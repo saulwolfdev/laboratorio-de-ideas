@@ -10,7 +10,15 @@ h1,h2,h3{letter-spacing:-.04em;line-height:1.12;text-wrap:balance}h1{font-size:c
 <h2 id="objetivo">Una interacción de principio a fin</h2><p id="entrega"></p><p id="reparto"></p>
 <progress id="avance" value="0" max="7" aria-label="Progreso de la ruta"></progress><div class="flex"><span id="estado" role="status"></span><a href="#dia-1" class="go" id="ir">Empezar</a></div></div>
 <p class="meta">Los plazos son acumulativos. Una semana son siete jornadas de práctica. El día 14 cierra las pruebas y el 15 se dedica a publicar. El tiempo es estimado y no garantiza una contratación. Tu avance se guarda en este navegador.</p>
-<nav><a href="#dias">Ver tareas por día ↓</a><a href="#ticket">Abrir el primer ticket</a><a href="/roadmap/fazt#seleccion">15 videos y ejercicios</a></nav></section>
+<nav><a href="#auto">Escuchar el plan ▶</a><a href="#dias">Ver tareas por día ↓</a><a href="#ticket">Abrir el primer ticket</a><a href="/roadmap/fazt#seleccion">15 videos y ejercicios</a></nav></section>
+<section id="auto" class="box" aria-label="Audio del plan"><small>Escuchar en el auto · MP3</small>
+<h2>Capítulos de tu ruta</h2>
+<p id="largo"></p>
+<label>Elegí dónde empezar<select style="display:block;width:100%;margin:8px 0 14px;text-overflow:ellipsis" id="lista"></select></label>
+<audio id="pista" controls preload="metadata" style="display:block;width:100%"></audio>
+<nav aria-label="Controles de audio"><button id="antes" type="button">← Anterior</button><button id="despues" type="button">Siguiente →</button><label>Velocidad <select id="ritmo"><option>1</option><option>1.1</option><option>1.25</option><option>1.5</option><option>1.75</option><option>2</option></select></label><a id="bajar" download>Descargar MP3</a><a href="/norte-tecnologico#escuchar-norte">137 pistas</a></nav>
+<p role="status" id="aviso"></p>
+<p class="meta">Las grabaciones desarrollan el tema de cada jornada. El texto de las consignas se escucha con la voz del dispositivo. Prepará la lista antes de manejar. La reproducción con pantalla bloqueada depende del sistema y del navegador.</p></section>
 <section id="mercado"><small>Señales laborales · 25 de diciembre de 2026</small><h2>Qué tenés que saber demostrar</h2>
 <div class="cards">
 <article><small>Base · Semana 1</small><h3>Resolver un problema de interfaz</h3><p>Te dan un pedido ambiguo. Convertí la necesidad en estados, componentes y criterios de aceptación. Explicá el flujo con teclado, el renderizado y una respuesta fuera de orden. Mostrá un error que corregiste al revisar código generado.</p><a href="/volumen-3#capitulo-28">Practicar asincronía →</a></article>
@@ -114,4 +122,49 @@ options.forEach(b=>b.onclick=()=>{limite=Number(b.dataset.limit);guardar('plazo'
 $('horas').onchange=()=>{guardar('horas',$('horas').value);pintar()}
 $('copiar').onclick=async()=>{try{await navigator.clipboard.writeText($('pedido').innerText);$('copiado').textContent='Prompt copiado'}catch{$('copiado').textContent='Seleccioná el texto del pedido y copialo manualmente.'}}
 pintar()
+
+// MP3 de los capítulos del programa, ordenados por día y parte.
+const programa=[[1,65,"Discovery. La consulta que parecía pedir un chatbot","/audio-iii/65.mp3"],[2,29,"TypeScript y el dato que parecía verdadero","/audio-iii/29.mp3"],[3,31,"Composición, una sola compra en tres lugares","/audio-iii/31.mp3"],[4,40,"Figma y código","/audio-iii/40.mp3"],[5,28,"JavaScript moderno y el pedido que llegó tarde","/audio-iii/28.mp3"],[6,60,"Una prueba que sabe lo que importa","/audio-iii/60.mp3"],[7,68,"Entrevista técnica. Pensar mientras otra persona cambia el problema","/audio-iii/68.mp3"],[8,36,"Inventario y gobierno","/audio-iii/36.mp3"],[9,39,"Storybook","/audio-iii/39.mp3"],[10,32,"Estado y datos remotos cuando se vende la última unidad","/audio-iii/32.mp3"],[11,33,"Next.js y el recorrido invisible de una pantalla","/audio-iii/33.mp3"],[12,52,"Del pedido de una persona al contrato de una aplicación","/audio-iii/52.mp3"],[13,62,"De qué está hecha una espera","/audio-iii/62.mp3"],[14,61,"La captura correcta de una decisión equivocada","/audio-iii/61.mp3"],[15,64,"Publicar con la posibilidad de volver","/audio-iii/64.mp3"],[16,45,"Ingeniería de contexto. Qué necesita saber el agente para tomar la próxima decisión","/audio-iii/45.mp3"],[17,54,"Generative UI y el derecho a elegir una interfaz","/audio-iii/54.mp3"],[18,53,"Vercel AI SDK y la experiencia de esperar","/audio-iii/53.mp3"],[19,18,"Dos buscadores para el mismo equipo","/audio/56.mp3"],[19,18,"El contrato que vamos a compartir","/audio/57.mp3"],[19,18,"Llevar la evidencia a una interfaz de React","/audio/58.mp3"],[20,23,"Ocho personas eligieron la misma pantalla","/audio/71.mp3"],[20,23,"Evaluar lo que Lumbre se animó a decir","/audio/72.mp3"],[20,23,"Cambiar de modelo sin perder la comparación","/audio/73.mp3"],[21,65,"Discovery. La consulta que parecía pedir un chatbot","/audio-iii/65.mp3"],[22,57,"De la voz y la imagen a una acción que se puede revisar","/audio-iii/57.mp3"],[23,56,"Elegir dónde guardar lo que la interfaz promete","/audio-iii/56.mp3"],[24,14,"Escuchá cómo piden una pantalla","/audio/44.mp3"],[24,14,"Guardar, editar y encontrar sin inteligencia artificial","/audio/45.mp3"],[24,14,"Construí un índice vectorial en Atlas","/audio/46.mp3"],[25,15,"La frase que cambió el sentido de una pantalla","/audio/47.mp3"],[25,15,"Combinar listas sin confundir sus puntajes","/audio/48.mp3"],[25,15,"Cuándo necesitás seguir relaciones con GraphRAG","/audio/49.mp3"],[26,21,"Los ocho píxeles que nadie volvió a mirar","/audio/65.mp3"],[26,21,"Un programa de Node que decide qué revisar","/audio/66.mp3"],[26,21,"Qué ve la persona que tiene que decidir","/audio/67.mp3"],[27,24,"La espera que desapareció de los informes","/audio/74.mp3"],[27,24,"Encargar una revisión mediante A2A","/audio/75.mp3"],[27,24,"Qué hace el equipo cuando la señal cambia","/audio/76.mp3"],[28,26,"Un enlace cambia el encargo","/audio/80.mp3"],[28,26,"Empaquetar una versión que puedas reconocer","/audio/81.mp3"],[28,26,"Construir una sola vez y pedir evidencia en cada cambio","/audio/82.mp3"],[29,67,"Portfolio. Cómo mostrar la decisión que una captura no puede contar","/audio-iii/67.mp3"],[30,70,"Proyecto integrador. De una carpeta vacía a una decisión de producto demostrable","/audio-iii/70.mp3"]]
+const audio=$('pista'),lista=$('lista'),ritmo=$('ritmo')
+let actual=-1,listos=false,ultimo=-1,rango=0
+ritmo.value=leer('ritmo','1')
+function recordar(){
+ if(listos&&actual>=0&&Number.isFinite(audio.currentTime))guardar('seg:'+actual,audio.ended?0:audio.currentTime)
+}
+function elegir(i,iniciar=false,reiniciar=false){
+ if(i<0||i>=rango)return
+ recordar();listos=false;ultimo=-1;audio.pause();actual=i;lista.value=String(i)
+ const [dia,cap,titulo,url]=programa[i]
+ guardar('audio:'+limite,i)
+ $('aviso').textContent=''
+ $('bajar').href=url
+ $('antes').disabled=!i;$('despues').disabled=i===rango-1
+ audio.onloadedmetadata=()=>{
+  const pos=reiniciar?0:Number(leer('seg:'+i,'0'))
+  if(pos>0&&pos<audio.duration-1)audio.currentTime=pos
+  audio.playbackRate=Number(ritmo.value);listos=true
+ }
+ audio.src=url;audio.defaultPlaybackRate=Number(ritmo.value)
+ if(iniciar)audio.play().catch(()=>{if(actual===i)$('aviso').textContent='Tocá reproducir para continuar.'})
+}
+function armar(){
+ const set=programa.filter(t=>t[0]<=limite)
+ rango=set.length
+ lista.replaceChildren(...set.map(([d,c,n],i)=>new Option('Día '+d+' · Cap. '+c+' · '+n,i)))
+ $('largo').textContent=rango+' pistas para '+limite+' días. La lista continúa automáticamente y recuerda dónde quedaste.'
+ const pos=Number(leer('audio:'+limite,0))
+ elegir(Number.isInteger(pos)&&pos>=0&&pos<rango?pos:0)
+}
+ritmo.onchange=()=>{guardar('ritmo',ritmo.value);audio.playbackRate=Number(ritmo.value)}
+lista.onchange=()=>elegir(Number(lista.value),!audio.paused)
+$('antes').onclick=()=>elegir(actual-1,true)
+$('despues').onclick=()=>elegir(actual+1,true)
+audio.ontimeupdate=()=>{const n=Math.floor(audio.currentTime/5);if(n!==ultimo){ultimo=n;recordar()}}
+audio.onpause=recordar
+audio.onended=()=>{guardar('seg:'+actual,0);if(actual<rango-1)elegir(actual+1,true,true);else $('aviso').textContent='Completaste la lista de este plazo.'}
+audio.onerror=()=>{$('aviso').textContent='No se pudo cargar la pista. Probá descargar el MP3.'}
+window.addEventListener('pagehide',recordar)
+options.forEach(b=>b.addEventListener('click',armar))
+armar()
+
 </script></body></html>
