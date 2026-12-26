@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es-AR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IA en siete escenas · Laboratorio de Ideas</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:24px clamp(14px,4vw,44px);background:#081521;color:#ecf2fa;font:16px/1.5 system-ui,sans-serif}
+a{color:#86eed5;text-underline-offset:4px}header,footer,nav,.options{display:flex;gap:10px;flex-wrap:wrap;align-items:center}header,footer{justify-content:space-between}small,b{font: bold 13px monospace;letter-spacing:.05em;color:#86eed5}h1{font-size:clamp(30px,5vw,54px);line-height:1.05;letter-spacing:-.045em;margin:26px 0 18px}h2{font-size:clamp(24px,3vw,34px);line-height:1.12;margin:10px 0}p{color:#ccdae7;margin:12px 0}
+button,nav a,footer a{background:#142b3b;color:inherit;border:1px solid #355268;border-radius:10px;padding:10px 13px;font:600 14px/1.4 system-ui;cursor:pointer;text-decoration:none;min-height:44px}
+[aria-current],button[aria-pressed=true]{color:#081521;background:#83efd4}a:hover,button:hover,:focus-visible{outline:2px solid #ffca82;outline-offset:2px}
+main{display:grid;grid-template-columns:1.32fr 1fr;align-items:center;gap:24px;margin:24px 0}
+figure{margin:0;border:1px solid #355268;border-radius:18px;background:radial-gradient(#254259 .9px,transparent 1px) 0 0/16px 16px,#102536;padding:12px}
+svg{display:block;width:100%;font:bold 13px system-ui}figcaption{background:#081521;padding:12px;border-radius:10px;color:#ffd595;font-weight:600}
+aside{border-left:3px solid #83efd4;padding-left:14px;margin:18px 0}
+details{padding:14px 0;border-top:1px solid #355268}summary{cursor:pointer;font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#102536;padding:14px;color:#a7efd8}footer{margin:22px 0}article{min-width:0}
+@media(max-width:800px){main{display:flex;flex-direction:column;align-items:stretch;gap:12px}figure{padding:5px}nav{gap:6px}nav a{font-size:13px;padding:10px 8px}header{font-size:14px}body{padding-top:14px}h1{margin:15px 0}main{margin:14px 0}footer a{font-size:13px}}
+</style>
+<header><a href="/">← Laboratorio de Ideas</a><a href="/ampliaciones#anatomia">El cuerpo de un agente →</a></header>
+<h1>IA en siete escenas</h1>
+<nav aria-label="Elegir tema"></nav>
+<main id="escena">
+<figure><svg viewBox="0 0 360 250" role="img"></svg><figcaption aria-live="polite"></figcaption></figure>
+<article><small></small><h2></h2><p id="prompt"></p><div class="options"></div><aside aria-live="polite"></aside><a id="book"></a></article>
+</main>
+<details><summary>Del gráfico a TypeScript</summary><pre></pre><p id="note"></p></details>
+<details><summary id="question"></summary><p id="answer"></p></details>
+<footer><a id="prev"></a><a id="next"></a></footer>
+<p>Simulaciones didácticas con datos ficticios. Los controles funcionan en tu navegador. Los fragmentos de código ilustran una decisión de cada escena.</p>
+<script>
+const $=s=>document.querySelector(s)
+const mint='#83efd4',gold='#ffcc83',ink='#0a1b28',blue='#29485f',white='#ecf5ff'
+const line=(d,c=white,w=2)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linecap="round"/>'
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const txt=(x,y,t,c=white,size=13)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="middle" font-size="'+size+'">'+t+'</text>'
+const rect=(x,y,w,h,c,r=6)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'
+const tag=(x,y,t,c=blue,w=98)=>rect(x-w/2,y-16,w,32,c)+txt(x,y+5,t,c===blue?white:ink)
+const join=(a,f)=>a.map(f).join('')
+const scenes=[
+['embeddings','Embeddings',5,'Un mapa de significados','Buscá una idea. ¿Qué componente de Fraternity App queda más cerca de tu consulta?',['Pagué la cuota','Voy a bailar'],
+i=>{
+ const pts=[[80,77,'Recibo'],[145,109,'Pago'],[236,156,'Ensayo'],[292,199,'Baile']]
+ const [x,y]=i?[265,181]:[108,51]
+ const ranked=pts.map(([a,b,t])=>[a,b,t,Math.hypot(x-a,y-b)]).sort((a,b)=>a[3]-b[3])
+ const [a,b,t,d]=ranked[0]
+ return [line('M20 20V232H340','#54768d')+dot(x,y,d,'#83efd422')+line('M'+x+' '+y+'L'+a+' '+b,mint,3)+join(pts,([u,v,n])=>dot(u,v,6,n===t?mint:white)+txt(u,v+21,n))+dot(x,y,7,gold)+txt(x,y-15,'Tu consulta',gold),t+' · distancia '+d.toFixed(1).replace('.',','),'Un embedding representa un texto con números. Acá usamos dos coordenadas y medimos la distancia en línea recta. El vecino más cercano es «'+t+'». En una aplicación real, el modelo genera los vectores y vos elegís la medida de similitud.']
+},
+'const distancia = Math.hypot(x - a, y - b)','Las posiciones son inventadas. Un mapa en dos dimensiones puede perder relaciones del espacio original.','¿Una coincidencia demuestra que pagué?','La cercanía sugiere dónde buscar. Para acreditar un pago hace falta consultar el registro de la operación.'],
+['transformers','Transformers',6,'La red de atención','Leé la frase hasta «banco». Cambiá la primera palabra y mirá cómo varía el peso de cada conexión.',['Deposité','Descansé'],
+i=>{
+ const words=[i?'Descansé':'Deposité','en','el','banco'], weights=i?[55,15,10,20]:[70,5,5,20]
+ return [txt(180,24,'Atención desde «banco»',gold)+join(words,(t,j)=>{const x=51+j*86;return line(j===3?'M309 156C275 104 342 104 318 156':'M309 156 Q'+(x+309)/2+' '+(22+j*27)+' '+x+' 156',j? '#6997ab':mint,weights[j]/8)+tag(x,171,t,j===3?gold:blue,j?70:94)+txt(x,214,weights[j]+' %',mint)})+dot(309,147,5,gold),i?'Descansé → asiento':'Deposité → entidad financiera','Una cabeza de atención combina información de los tokens según sus pesos. En este ejemplo, el verbo ayuda a interpretar «banco». Cada capa puede aprender otras relaciones. Los porcentajes son ilustrativos y suman 100 %.']
+},
+'const salida = valores.reduce(\n  (s, v, j) => s + v * pesos[j] / 100, 0\n)','Ejemplo para una sola coordenada de los vectores de valor. Aquí cada palabra ocupa una ficha. Un token real puede ser solo parte de ella.','¿Un peso del 70 % significa 70 % de certeza?','Es la proporción asignada a una conexión en esta cabeza. La confianza en la respuesta es otra cuestión.'],
+['rag','RAG',8,'La biblioteca y la pregunta','«¿Hasta cuándo puedo pagar la cuota?» Elegí qué documento tiene disponible la biblioteca.',['Reglamento vigente','Solo archivo viejo'],
+i=>[join(['Cuotas 2026','Ensayos','Cuotas 2027'],(t,j)=>rect(22,30+j*58,115,40,j===2?(i?ink:mint):blue)+txt(79,55+j*58,j===2&&i?'Sin copia':t,j===2&&!i?ink:white))+line('M14 21V202H146V21M14 78H146M14 136H146','#91b6c9',4)+line(i?'M137 50H183V102':'M137 166H183V102',gold,3)+dot(183,103,19,gold)+line('M197 117L215 135',gold,7)+rect(222,51,125,123,white)+txt(284,80,'Respuesta',ink)+txt(284,113,i?'Falta fuente':'Hasta el día 5',ink)+txt(284,147,i?'Revisar':'Art. 3 · 2027',ink,12),i?'Sin evidencia vigente · pedir revisión':'Fuente ficticia · Reglamento 2027, art. 3','RAG recupera fragmentos y los incorpora a la consulta del modelo. '+(i?'El texto de 2026 se parece a la pregunta, pero su vigencia terminó. La interfaz debe avisar que falta la norma actual.':'El bibliotecario selecciona la edición correcta. El modelo recibe el artículo y puede citarlo junto al plazo.')],
+'const fuente = resultados.find(r =>\n  r.vigente && r.tema === "cuotas"\n)','En producción también se filtran los documentos por permisos antes de entregarlos al modelo.','¿Qué comprobarías al abrir la cita?','Que el artículo diga efectivamente día 5 y corresponda al período consultado.'],
+['contexto','Contexto',16,'La mesa de trabajo','Tenés una ventana de 1.000 tokens. Reservá 200 para la respuesta y elegí qué dejar sobre la mesa.',['Historial completo','Resumen'],
+i=>{
+ const sizes=[150,250,i?180:520,200],names=['Reglas','Recibo',i?'Resumen':'Historial','Salida']
+ let x=13
+ return [rect(9,18,342,152,'#385164',16)+join(sizes,(n,j)=>{let a=19+j*82;return rect(a,33,73,118,[white,mint,i?white:gold,'#b6bbfa'][j])+txt(a+36,62,names[j],ink,12)+line('M'+(a+12)+' 78h48m-48 10h39m-39 10h44','#557080')+txt(a+36,130,n,ink,16)})+join(sizes,(n,j)=>{let a=x;x+=n*.29;return rect(a,191,n*.29-2,18,[white,mint,i?white:gold,'#b6bbfa'][j],2)})+line('M303 181V216',gold)+txt(297,234,'Límite 1.000',gold),i?'780 tokens · quedan 220':'1.120 tokens · exceso de 120',i?'El resumen deja lugar para responder. Verificá que conserve el identificador del recibo, el período y la tarea pendiente.':'Las instrucciones, los datos y el historial compiten por espacio. Con esta reserva, el pedido excede el presupuesto. Reducí el historial antes de llamar al modelo.']
+},
+'const margen = 1000 - 200 - 150 - 250 - historial','Usá el contador del modelo elegido. Las cifras de la mesa son un presupuesto de ejemplo.','¿Qué pasa si el resumen omite el mes?','Aunque entre en la ventana, falta un dato decisivo. Recuperá el período o pedí aclaración antes de elegir el recibo.'],
+['mcp','MCP',18,'La central de conexiones','La aplicación necesita consultar el pago P42. Descubrí las herramientas disponibles y probá dos permisos.',['Descubrir','Consultar','Sin permiso'],
+i=>[rect(10,51,135,150,blue,14)+txt(77,78,'Aplicación')+tag(77,116,'Cliente MCP',mint,112)+txt(77,176,'Fraternity App',white,12)+join(['Pagos','Correo','Agenda'],(t,j)=>{let y=46+j*80,c=j?blue:i===2?gold:mint;return line('M134 116H180V'+y+'H233',c,4)+dot(180,y,6,c)+tag(286,y,t,c,110)})+txt(282,16,'Servidores')+txt(181,232,i===0?'tools/list':i===1?'tools/call · consultarPago':'Acceso denegado',gold),['Catálogo → consultarPago(id)','P42 → acreditado','P42 → lectura bloqueada'][i],['Tras iniciar la sesión, el cliente pide al servidor de pagos su catálogo y los parámetros de cada herramienta. Todavía no consultó ningún pago.','El cliente invoca la herramienta con el identificador. El servidor valida el acceso y consulta el sistema contable.','Conocer el nombre de la herramienta no concede acceso. El servidor rechaza la consulta y la interfaz evita mostrar datos privados.'][i]],
+'await cliente.callTool({\n  name: "consultarPago", arguments: { id: "P42" }\n})','Ejemplo de cliente ya conectado. MCP estandariza el intercambio. La lógica contable vive en el servicio de pagos.','¿Hay que conectar también el correo?','Para leer el estado de P42 alcanza con el servidor de pagos. Agregá correo solo si la tarea incluye enviar y existe autorización.'],
+['agentes','Multiagente',19,'Un equipo de especialistas','Tesorería y revisión analizan un recibo. Cambiá la fuente del segundo agente y observá qué decide el coordinador.',['Misma captura','Registro contable'],
+i=>[tag(180,28,'Coordinador',white,134)+line('M180 44V61H86V86M180 61H274V86',mint)+tag(86,99,'Tesorería',mint,136)+tag(274,99,'Revisión',i?gold:mint,136)+txt(86,139,'Pagado',mint)+txt(274,139,i?'Pendiente':'Pagado',i?gold:mint)+line(i?'M86 149V184M274 149V184':'M86 149V163H180V184M274 149V163H180',white)+tag(i?86:180,200,'Captura',blue,130)+(i?tag(274,200,'Base de datos',blue,140):'')+txt(180,241,i?'2 fuentes · discrepancia':'1 fuente compartida',gold),i?'Detener la emisión y conciliar':'Dos votos, una sola evidencia',i?'La revisión independiente detecta que el pago sigue pendiente. El coordinador deriva la diferencia a una persona y conserva ambas referencias.':'Los dos agentes leyeron la misma captura. Si está desactualizada, ambos pueden equivocarse. El coordinador necesita saber de dónde salió cada conclusión.'],
+'const fuentes = new Set(informes.map(i => i.fuente))\nconst faltaContraste = fuentes.size < 2','Contar fuentes ayuda a detectar duplicados. Dos documentos también pueden depender del mismo origen.','¿Cuándo alcanza con una consulta directa?','Si la única tarea es obtener el estado oficial y hay una API autorizada, llamarla directamente reduce costo y puntos de falla.'],
+['harness','Harness',46,'La cabina de control','Un agente modifica el selector de packs de GIRA. Desde la cabina controlás pruebas, permisos y presupuesto de intentos.',['Falla una prueba','Corrección','Límite agotado'],
+i=>[line('M8 103L51 22H309L352 103Z','#779eb4',3)+line('M116 22L93 103M244 22L267 103','#779eb4',3)+line('M136 92L175 48H185L224 92M180 60V68M180 78V88',white,3)+rect(6,106,348,133,blue,18)+join(['Pruebas','Permisos','Intentos'],(t,j)=>{const x=68+112*j,c=(j===0&&i!==1)||(j===2&&i===2)?gold:mint;return dot(x,161,43,ink)+line('M'+(x-30)+' 164a30 30 0 0 1 60 0',c,5)+line('M'+x+' 164l'+(c===mint?19:-19)+' -18',c,3)+txt(x,188,[i===1?'4/4':'3/4','Local',i===0?'1/2':'2/2'][j],white)+txt(x,224,t)}),['Falla el foco · queda un intento','Pruebas completas · revisar cambios','Presupuesto agotado · detener'][i],['El entorno de ejecución, o harness, le da al agente herramientas y límites. Una prueba detecta que el botón pierde el foco al sumar un pack. El agente recibe ese error concreto.','La corrección conserva el foco. Las cuatro pruebas pasan. El agente puede presentar el cambio para revisión y carece de permiso para desplegarlo.','La prueba volvió a fallar. Se guardan el cambio y el error para revisión humana. El límite evita que el agente siga gastando recursos.'][i]],
+'const paso = pasanLasPruebas ? "revisar"\n  : intentos < 2 ? "corregir" : "detener"','El controlador toma esta decisión fuera del modelo. Los permisos se aplican en el entorno de ejecución.','¿Qué probarías además del foco?','Que el contador respete el stock, que el teclado permita operar el selector y que un error del servidor se comunique al usuario.']
+]
+const link=s=>'#'+s[0]
+$('nav').innerHTML=join(scenes,s=>'<a href="'+link(s)+'">'+s[1]+'</a>')
+function render(){
+ const n=Math.max(0,scenes.findIndex(s=>link(s)===location.hash))
+ const [id,name,ch,title,prompt,choices,draw,code,note,q,answer]=scenes[n]
+ document.querySelectorAll('nav a').forEach((a,j)=>j===n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
+ $('small').textContent='0'+(n+1)+' / 07   ·   '+name.toUpperCase()
+ $('h2').textContent=title
+ $('#prompt').textContent=prompt
+ $('.options').innerHTML=join(choices,t=>'<button>'+t+'</button>')
+ function select(i){
+  const [svg,caption,info]=draw(i)
+  $('svg').innerHTML=svg
+  $('svg').setAttribute('aria-label',title+'. '+caption)
+  $('figcaption').textContent=caption
+  $('aside').textContent=info
+  document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ }
+ document.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>select(j))
+ select(0)
+ $('#book').href=(ch===46?'/volumen-3':'/libro.html')+'#capitulo-'+ch
+ $('#book').textContent='Leer capítulo '+ch+' →'
+ $('pre').textContent=code
+ $('#note').textContent=note
+ $('#question').textContent=q
+ $('#answer').textContent=answer
+ document.querySelectorAll('details').forEach(d=>d.open=false)
+ const prev=scenes[(n+6)%7],next=scenes[(n+1)%7]
+ $('#prev').href=link(prev)
+ $('#prev').textContent='← '+prev[1]
+ $('#next').href=link(next)
+ $('#next').textContent=next[1]+' →'
+ window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',render)
+render()
+</script></html>
