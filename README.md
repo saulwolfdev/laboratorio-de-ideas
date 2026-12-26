@@ -48,6 +48,8 @@ Cada capítulo combina teoría, ejemplos y una práctica. La última columna ind
 
 ## Ejemplos ejecutables
 
+[Cinco prácticas independientes con código, pruebas y descargas](talleres/) · [Abrir la guía interactiva y escucharla](https://laboratorio-de-ideas.netlify.app/roadmap/ecosistemas)
+
 - [Lumbre](https://laboratorio-de-ideas.netlify.app/practica/?lumbre) · Probá el mismo contrato con respuestas de distintos asistentes.
 
 - [Conceptos locales](02-conceptos-locales/) · Cinco simulaciones en React y TypeScript.

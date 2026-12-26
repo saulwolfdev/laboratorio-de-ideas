@@ -16,7 +16,7 @@ for name in ('boton','rest','bff','rag','mcp'):
     continue
    if path.is_symlink() or not path.is_file() or path.name.startswith('.env') or path.name=='next-env.d.ts':
     continue
-   if path.suffix in {'.ts','.tsx','.mjs','.css','.md','.json','.html'} or path.name=='.gitignore':
+   if path.suffix in {'.ts','.tsx','.mjs','.css','.md','.json','.html'} or path.name in {'.gitignore','storybook.lock'}:
     archive.write(path,path.relative_to(root))
 for name in ('tokens.generated.css','button.css'):
  copyfile(Path('talleres/boton/ui') / name, out / name)
