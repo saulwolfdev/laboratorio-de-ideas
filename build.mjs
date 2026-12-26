@@ -149,3 +149,5 @@ for (const name of ['index','libro','norte-tecnologico','volumen-3','ampliacione
 }
 
 await import('./estudio/integrar.mjs')
+
+await import('./estudio/guia.mjs')

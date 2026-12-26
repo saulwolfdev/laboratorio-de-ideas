@@ -1,0 +1,70 @@
+Un observatorio recibe un guion donde espera la temperatura. Si el programa lo convierte en cero, inventa una medición. ¿Qué símbolo usarías para distinguir un sensor desconectado de una noche de 0 °C?
+Un filtro de correo bloquea una dirección de una lista o aprende a detectar spam a partir de mensajes etiquetados. ¿Cuál necesita ejemplos y cuál una política explícita?
+Una red confunde dos vocales. La distancia entre predicción y etiqueta permite calcular cuánto cambiar cada peso. ¿Qué cambia si se congela la primera capa?
+Una misma noticia se traduce al japonés y al español. ¿Cómo compararías el espacio que ocupa cada versión en un modelo sin contar palabras?
+Una fonoteca agrupa «sonido de tormenta» con «lluvia y truenos». ¿Qué aporta la similitud cuando las etiquetas no coinciden?
+«La llave abrió la puerta» y «la llave perdió agua». ¿Qué palabras ayudan a representar de forma distinta la misma llave?
+Un narrador completa «La capital de Australia es…». ¿Cómo verificás un nombre muy probable que podría ser incorrecto?
+Un museo cambia sus horarios por temporada. Buscá la circular vigente, recuperá el fragmento con el horario y citá la fecha. ¿Qué respondés si solo aparece la circular del año pasado?
+Una pantalla de trenes reúne andenes, demoras y accesibilidad de tres servicios. ¿Qué contrato debería devolver un BFF si falta el dato de ascensores?
+Un asistente organiza una ruta de senderismo. Si dos senderos están cerrados, ¿cuándo debería buscar otra alternativa y cuándo preguntarte?
+Pedile a un agente que diseñe la pantalla de subtítulos de un reproductor. ¿Qué necesita conocer sobre tamaños, contraste e idiomas?
+Una biblioteca quiere reducir el abandono de reservas. ¿Qué evento indica que alguien pudo retirar el libro?
+Un mapa sigue mostrando el barrio anterior mientras carga el siguiente. ¿Cómo avisás qué zona representan los marcadores?
+En un archivo histórico se busca «carta de despedida» o «A-1904-7». ¿Qué método de búsqueda priorizarías en cada caso?
+Una recomendación de lectura menciona un pasaje de otra edición. ¿Cómo comprobarías que la cita respalda la recomendación?
+Tenés que resumir una reunión con doscientas intervenciones. ¿Qué preservás para que quede claro quién aceptó cada tarea?
+Un agente pierde conexión tras reservar una sala. ¿Qué debería consultar antes de repetir la reserva?
+Un editor ofrece un catálogo de herramientas para leer y modificar partituras. ¿Por qué descubrir una herramienta no autoriza a cambiar un archivo?
+Tres asistentes anuncian lluvia basados en el mismo pronóstico. ¿Qué aportaría una estación local independiente?
+Un traductor recuerda la terminología de una novela. ¿Cómo evitás que la aplique al siguiente autor?
+Al abrir una propuesta de cambio, un agente revisa enlaces rotos. ¿Qué evidencia debería dejar para reproducir el fallo?
+Una carpeta de fotografías tiene invitados y editores. ¿Dónde se comprueba quién puede borrar un álbum?
+Un resumen obtiene todos los nombres correctos y atribuye una cita a la persona equivocada. ¿Cómo lo detectaría tu evaluación?
+Un subtítulo aparece tarde. ¿Cómo separarías la demora del reconocimiento de voz, la traducción y el renderizado?
+Dos controles de volumen se ven iguales. Uno es de reproducción y otro de grabación. ¿Qué parte del comportamiento compartirías?
+El estreno de un documental multiplica las visitas. ¿Qué función mantendrías disponible si se satura el recomendador?
+Un buscador de archivos ofrece dos maneras de ordenar resultados. ¿Cómo defenderías la elegida con evidencia de usuarios?
+Un autocompletado devuelve «Roma» cuando ya escribiste «Rosario». ¿Qué solicitud conserva el derecho a actualizar la lista?
+Un pronóstico entrega humedad como texto. ¿Qué deberías validar antes de calcular el promedio?
+Ordenás canciones mientras editás un título. ¿Cómo evitás que la edición termine en otra canción?
+Un control de reproducción aparece en el pie, la pantalla completa y una tarjeta. ¿Qué lógica compartirías?
+Dos dispositivos reservan la misma butaca. ¿Cómo reconciliás la selección optimista con la respuesta del teatro?
+Una enciclopedia tiene artículos públicos y un resaltador interactivo. ¿Qué parte necesita ejecutarse en el navegador?
+Cambia el proveedor de mapas y las coordenadas llegan en otro formato. ¿Dónde harías la conversión?
+Una flecha abre otro artículo y otra despliega un menú. ¿Qué semántica corresponde a cada una?
+Encontrás seis variantes de calendario. ¿Qué usos investigarías antes de unificarlas?
+El color de advertencia cambia en modo oscuro. ¿Qué nombre semántico conservarías entre los dos temas?
+Un selector de idioma pierde el foco al cerrarse. ¿Qué comportamiento de la primitiva revisarías?
+Documentá en Storybook un reproductor sin pista, en pausa y con error de carga. ¿Qué evento probarías en cada historia?
+En Figma una pestaña figura como seleccionada. ¿Cómo se refleja eso en el componente y en su semántica accesible?
+Una galería tiene diez botones que se anuncian como «Abrir». ¿Cómo distinguís su destino sin depender de la imagen?
+Un agente debe elegir entre pestañas y enlaces. ¿Qué usos y límites tendría que aclarar el catálogo?
+Un asistente organiza fotos. ¿Qué puede sugerir y qué necesita tu confirmación antes de borrar originales?
+¿Cómo transformarías «mejorá los subtítulos» en un pedido verificable con tiempos y límites de línea?
+Una búsqueda deja de responder al teclado tras una actualización. ¿Qué tres archivos aportarías para investigar?
+Un agente corrige un editor de texto. ¿Qué pruebas, herramientas y límite de intentos le darías antes de una revisión humana?
+Una app permite descargar podcasts. ¿Qué debería pasar si el usuario pierde conexión a mitad de la descarga?
+Prepará una revisión reutilizable de formularios. ¿Qué pasos, evidencia y resultado exigirías para cada campo?
+Un asistente necesita los estilos de una biblioteca de iconos. ¿Qué operación de lectura alcanza?
+Un agente traduce textos y otro ajusta tamaños. ¿Qué prueba conjunta detecta etiquetas recortadas?
+Un editor cambia de proveedor de IA. ¿Qué casos de prueba conservarías para comparar la calidad?
+Una IA propone una reunión con una hora final anterior al comienzo. ¿Qué validación falta aunque el JSON sea válido?
+Se interrumpe la generación de un resumen. ¿Cómo distinguís el texto parcial de una respuesta final?
+El asistente de viajes propone una vista de mapa desconocida. ¿Qué componente alternativo podría mostrar la información?
+El usuario dice «mové la reunión del martes» y hay dos reuniones. ¿Qué debería mostrar la interfaz antes de actuar?
+Un borrador de novela debe continuar en otro dispositivo. ¿Dónde se guarda y cómo resolvés versiones simultáneas?
+Una transcripción confunde quince y cincuenta minutos. ¿Cómo permitirías comparar el audio con el valor interpretado?
+Un agente analiza cientos de fotos. ¿Cuándo conviene detenerlo y pedir autorización para gastar más?
+Un ajuste de márgenes cambia también la navegación. ¿Qué pedirías al autor antes de integrar el cambio?
+Un lector permite agrandar la letra. ¿Qué prueba seguiría siendo válida si cambia la librería de estilos?
+La captura de un menú coincide píxel por píxel, pero Escape no lo cierra. ¿Qué prueba complementaria necesitás?
+Buscar un libro tarda dos segundos aunque el servidor respondió en cien milisegundos. ¿Qué tramo investigarías?
+Un festival cambia el horario de un concierto. ¿Cómo avisás que el programa guardado está desactualizado?
+Una nueva versión rompe los subtítulos. ¿Qué señal usarías para volver a una versión estable?
+Una universidad pide un chatbot de inscripciones. ¿Qué compararías antes de descartar un buscador con filtros?
+Dos modelos resumen noticias a costos diferentes. ¿Qué criterios y consecuencias documentarías para justificar la elección?
+Mostrá cómo detectaste y resolviste una cita inventada en un resumen. ¿Qué evidencia puede revisar otra persona?
+Una entrevista agrega soporte offline a una agenda compartida. ¿Qué preguntarías sobre conflictos de edición?
+En tu CV afirmás que mejoraste un buscador. ¿Qué prueba reproducible podrías enlazar sin exponer información privada?
+Diseñá una guía de museo con búsqueda, citas y recorrido manual. ¿Cómo comprobarías que sigue siendo útil si se cae la IA?

@@ -1,0 +1,72 @@
+<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía de estudio y empleos · Laboratorio de Ideas</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:960px;padding:24px clamp(16px,4vw,44px) 110px;background:#091825;color:#f3f7fb;font:17px/1.55 system-ui,sans-serif}a{color:#92eed6;text-underline-offset:4px}nav,.links{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}nav{font-size:15px;justify-content:space-between}h1,h2,h3{line-height:1.14;letter-spacing:-.035em}h1{font-size:clamp(32px,6vw,52px);margin:20px 0}h2{font-size:28px}small{color:#8ee3ce;font:bold 13px monospace;letter-spacing:.04em}p{color:#dae4ee}section,article{background:#112739;border:1px solid #345269;border-radius:16px;padding:clamp(16px,3vw,28px);margin:18px 0}section h2,article h3{margin:8px 0}button,select,.action{background:#19394e;color:white;border:1px solid #54758b;font:inherit;padding:11px;border-radius:9px;max-width:100%;min-height:46px;cursor:pointer}select{width:100%}.action{background:#8de9d1;color:#08202b;text-decoration:none;font-weight:bold}a:hover,button:hover,:focus-visible{outline:2px solid #ffc882;outline-offset:3px}main{margin-top:36px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:12px}.grid article{margin:0}blockquote{margin:18px 0;padding:0 18px;border-left:3px solid #ffcd86}#jobs:empty{display:none}summary{cursor:pointer}
+</style></head><body>
+<nav><a href="/">← Laboratorio de Ideas</a><a href="#mapa">Cómo estudiar</a><a href="#1">Conceptos</a><a href="#empleos">Empleos</a></nav>
+<main></main>
+<script>
+const lessons=/*LESSONS*/[]
+const main=document.querySelector('main')
+const routes=[
+['01 · Entender','Teoría y audio','El mismo capítulo en dos formatos. Elegí el MP3 para escuchar en el auto. La voz del dispositivo lee la página que tenés abierta.',['Conceptos','#1'],['Libro','/libro.html#capitulo-1'],['Escuchar','/#escuchar']],
+['02 · Explorar','Gráficos y videos','Cambiá un parámetro o mirá otra explicación para entender qué produce el resultado.',['Simuladores','/escenas'],['Gráficos','/graficos'],['Videos','/repaso#videos']],
+['03 · Comprobar','Repaso','Respondé dos preguntas sin mirar el resumen y revisá la explicación. Retomá los temas pendientes desde el mismo navegador.',['Autoevaluación','/repaso']],
+['04 · Decidir','Labs','Definí la necesidad, compará opciones de interfaz y probá instrucciones para el agente. Salí con una decisión y criterios para probarla.',['Abrir Labs','/labs/'],['Taller con IA','/repaso#taller']],
+['05 · Construir','Práctica','Llevá la decisión a un componente, una integración o una prueba. Usá los ejemplos ejecutables y revisá el código.',['Ejemplos','/practica/'],['Repositorios y kits','/#practica'],['Botón','/roadmap/ecosistemas#boton']],
+['06 · Demostrar','Norte y Trabajo','Norte define las competencias de AI Product Engineer. Trabajo las organiza por días para que armes evidencia y prepares entrevistas.',['Norte','/norte-tecnologico'],['Plan','/roadmap/trabajo'],['Empleos','#empleos']]
+]
+const links=items=>'<div class="links">'+items.map(([name,url])=>'<a href="'+url+'">'+name+'</a>').join('')+'</div>'
+function guide(){
+ main.innerHTML='<small>AI PRODUCT ENGINEER</small><h1>¿Por dónde empiezo?</h1><p>Si tenés un rato, elegí una idea y probala en otro contexto. Si estás preparando una entrevista, empezá por una tarea del plan y volvé a la teoría cuando te falte una explicación.</p><div class="grid">'+routes.map(([n,t,p,...l])=>'<article><small>'+n+'</small><h3>'+t+'</h3><p>'+p+'</p>'+links(l)+'</article>').join('')+'</div><section><small>UN RECORRIDO COMPLETO</small><h2>¿De dónde salió esa respuesta?</h2><p>Aprendé RAG con horarios de museo. Sacá la fuente vigente del simulador, diseñá el estado sin evidencia y probá la recuperación en código. Para tu portfolio, mostrá cómo evitaste una respuesta inventada.</p>'+links([['Concepto','#8'],['Simular','/escenas#rag'],['Examen','/repaso#8'],['Diseñar','/labs/'],['Implementar','/roadmap/ecosistemas#rag'],['Presentar','/repaso#67']])+'</section>'
+}
+function concept(n){
+ const [title,idea,example]=lessons[n-1]
+ main.innerHTML='<small>CONCEPTOS · '+n+' / 70</small><h1>'+title+'</h1><select aria-label="Cambiar capítulo">'+lessons.map(([t],i)=>'<option value="'+(i+1)+'">'+(i+1)+' · '+t+'</option>').join('')+'</select><section><small>IDEA CENTRAL</small><h2>'+title+'</h2><p>'+idea+'</p><small>OTRO CONTEXTO</small><blockquote>'+example+'</blockquote>'+links([['← Anterior','#'+(n===1?'mapa':n-1)],['Siguiente →','#'+(n===70?'mapa':n+1)]])+'</section><p>La voz del dispositivo lee esta ficha. El capítulo completo y su MP3 conservan los casos originales.</p>'+links([['Leer capítulo',(n<28?'/libro.html':'/volumen-3')+'#capitulo-'+n],['MP3 original','/repaso?audio=1#'+n],['Autoevaluación','/repaso#'+n],['Labs','/labs/'],['Práctica','/#practica']])
+ main.querySelector('select').value=n
+ main.querySelector('select').onchange=e=>location.hash=e.target.value
+}
+const sources=[['CookUnity','cookunity',true],['GitLab','gitlab',true],['Canonical','canonical',true],['Nadia Solver','nadia-solver'],['Supabase','supabase'],['ElevenLabs','elevenlabs']]
+async function jobs(){
+ const searches=['AI Product Engineer','Product Engineer React','Applied AI Engineer','Design Engineer','Senior Frontend AI']
+ main.innerHTML='<small>TRABAJO · ARGENTINA Y REMOTO</small><h1>Oportunidades de producto con IA</h1><section><h2>Buscar en LinkedIn</h2><p>Cada enlace abre una búsqueda en Argentina de los últimos siete días. Podés activar una alerta en LinkedIn desde sus resultados.</p>'+links(searches.map(q=>[q,'https://www.linkedin.com/jobs/search/?location=Argentina&f_TPR=r604800&keywords='+encodeURIComponent(q)]))+'</section><h2>Portales de empresas</h2><p>Consulta al abrir esta sección. El filtro usa título y región declarada. Confirmá requisitos, uso de IA y elegibilidad para trabajar desde Argentina en cada aviso.</p><button>Actualizar lista</button><p id="status" role="status">Consultando seis portales…</p><div id="jobs"></div>'+links([['Preparar entrevista','/repaso#68'],['Portfolio','/repaso#67'],['Plan de trabajo','/roadmap/trabajo']])
+ main.querySelector('button').onclick=jobs
+ const list=document.getElementById('jobs'),status=document.getElementById('status')
+ const results=await Promise.allSettled(sources.map(async([company,key,green])=>{
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000)
+  try{
+   const r=await fetch(green?'https://boards-api.greenhouse.io/v1/boards/'+key+'/jobs':'https://api.ashbyhq.com/posting-api/job-board/'+key,{signal:controller.signal,credentials:'omit',cache:'no-store'})
+   if(!r.ok)throw Error()
+   const data=await r.json()
+   return data.jobs.flatMap(j=>{
+    const title=j.title,where=green?[j.location.name]:[j.location,...(j.secondaryLocations||[]).map(x=>x.location)]
+    const region=where.find(t=>/argentina|buenos aires|latam|latin america|worldwide|remote, global|south america|américa latina/i.test(t))
+    if(!region||!/(front[ -]?end|product engineer|design engineer|full[ -]?stack|\bAI (product |application |platform )?engineer|applied AI)/i.test(title)||/backend leaning|research scientist/i.test(title))return []
+    const url=new URL(green?j.absolute_url:j.jobUrl)
+    if(url.protocol!=='https:')return []
+    return [{company,title,region,url:url.href}]
+   })
+  }finally{clearTimeout(timer)}
+ }))
+ if(!list.isConnected)return
+ const failed=sources.filter((s,i)=>results[i].status==='rejected').map(s=>s[0])
+ const rows=results.flatMap(r=>r.value||[]).sort((a,b)=>Number(/\bAI\b/i.test(b.title))-Number(/\bAI\b/i.test(a.title)))
+ status.textContent=rows.length+' coincidencias · '+(6-failed.length)+'/6 portales consultados · '+new Date().toLocaleString('es-AR')+(failed.length?'. Sin respuesta de '+failed.join(', '):'')
+ if(!rows.length)list.textContent='Sin coincidencias en las fuentes disponibles. Probá las búsquedas de LinkedIn.'
+ for(const item of rows){
+  const card=document.createElement('article'),name=document.createElement('small'),heading=document.createElement('h3'),link=document.createElement('a')
+  name.textContent=item.company+' · '+item.region
+  link.href=item.url;link.textContent=item.title+' ↗';link.rel='noreferrer'
+  heading.append(link);card.append(name,heading);list.append(card)
+ }
+}
+function render(){
+ const h=location.hash.slice(1)
+ main.id="guia-"+h
+ if(h==='empleos')jobs()
+ else if(Number.isInteger(+h)&&+h>0&&+h<=70)concept(+h)
+ else guide()
+ scrollTo(0,0)
+}
+addEventListener('hashchange',render);render()
+</script><script defer src="/roadmap/lectura-comun.js"></script></body></html>
