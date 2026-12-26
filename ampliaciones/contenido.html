@@ -1,7 +1,7 @@
 <div id="guia"><small>NORTE TECNOLÓGICO / VOLÚMENES I · II · III</small><h1>Diseño, contexto y agentes</h1>
 <p>Nueve lecturas complementarias para los 70 capítulos. Si venís de frontend, empezá por el <a href="#a46">entorno de trabajo</a> y el <a href="#a47">cambio de carrito</a>. Para estudiar la arquitectura, seguí el orden del índice.</p>
 <p><a href="/profundizar/continuo.mp3" download>Descargar audio continuo ↓</a> · <a href="#auditoria">Auditoría de los 70 capítulos</a> · <a href="/profundizar/laboratorio.zip" download>Ejecutar con Node ↓</a></p>
-<p>Voz sintética masculina. Los ejemplos de código y gráficos se consultan en pantalla. Descomprimí el laboratorio y ejecutá <code>node --test laboratorio.test.mjs</code> con Node 22 y sin claves.</p><div class="lista-a"><a href="#a7"><b>07</b><span>Afinar un modelo sin enseñarle el inventario</span><small>4:40</small></a><a href="#a14"><b>14</b><span>PostgreSQL y pgvector con los mismos documentos que en MongoDB</span><small>3:56</small></a><a href="#a15"><b>15</b><span>Recuperación correctiva y reflexión sobre la evidencia</span><small>4:09</small></a><a href="#a17"><b>17</b><span>El bucle de un agente y el costo de seguir intentando</span><small>4:01</small></a><a href="#a21"><b>21</b><span>Automatizar una revisión sin perder la decisión humana</span><small>4:17</small></a><a href="#a23"><b>23</b><span>Cómo detectar una respuesta correcta obtenida por el camino equivocado</span><small>4:10</small></a><a href="#a44"><b>44</b><span>Optimizar un prompt sin memorizar el examen</span><small>4:10</small></a><a href="#a46"><b>46</b><span>Harness Engineering para que el diseño sobreviva a un cambio de agente</span><small>5:13</small></a><a href="#a47"><b>47</b><span>Una especificación, dos puntos de partida y dos formas de organizar el cambio</span><small>6:37</small></a></div></div><section id="a7"><a href="/libro.html#capitulo-7">← Capítulo 7 · Volumen I</a><h2>Afinar un modelo sin enseñarle el inventario</h2><audio controls preload="none" aria-label="Escuchar ampliación 7" src="/profundizar/7.mp3"></audio><a href="/profundizar/7.mp3" download>Descargar pista</a><img alt="Mapa del capítulo 7. Afinar un modelo sin enseñarle el inventario" style="aspect-ratio:396.58/339.08" src="/profundizar/7.svg"><p>Una operadora de GIRA recibe el mensaje «me faltan dos». A veces faltan dos bebidas en una entrega. Otras veces la persona está a dos unidades de completar una promoción. Un asistente que responde con entusiasmo y promete un reintegro antes de averiguarlo puede tener una redacción impecable. El defecto está en la decisión de actuar. Antes de pensar en entrenar, conviene decidir exactamente qué resultado querías modificar.</p>
+<p>Voz sintética masculina. Los ejemplos de código y gráficos se consultan en pantalla. Descomprimí el laboratorio y ejecutá <code>node --test laboratorio.test.mjs</code> con Node 22 y sin claves.</p><p><a href="#anatomia">Simulador visual · El cuerpo de un agente →</a></p><div class="lista-a"><a href="#a7"><b>07</b><span>Afinar un modelo sin enseñarle el inventario</span><small>4:40</small></a><a href="#a14"><b>14</b><span>PostgreSQL y pgvector con los mismos documentos que en MongoDB</span><small>3:56</small></a><a href="#a15"><b>15</b><span>Recuperación correctiva y reflexión sobre la evidencia</span><small>4:09</small></a><a href="#a17"><b>17</b><span>El bucle de un agente y el costo de seguir intentando</span><small>4:01</small></a><a href="#a21"><b>21</b><span>Automatizar una revisión sin perder la decisión humana</span><small>4:17</small></a><a href="#a23"><b>23</b><span>Cómo detectar una respuesta correcta obtenida por el camino equivocado</span><small>4:10</small></a><a href="#a44"><b>44</b><span>Optimizar un prompt sin memorizar el examen</span><small>4:10</small></a><a href="#a46"><b>46</b><span>Harness Engineering para que el diseño sobreviva a un cambio de agente</span><small>5:13</small></a><a href="#a47"><b>47</b><span>Una especificación, dos puntos de partida y dos formas de organizar el cambio</span><small>6:37</small></a></div></div><section id="a7"><a href="/libro.html#capitulo-7">← Capítulo 7 · Volumen I</a><h2>Afinar un modelo sin enseñarle el inventario</h2><audio controls preload="none" aria-label="Escuchar ampliación 7" src="/profundizar/7.mp3"></audio><a href="/profundizar/7.mp3" download>Descargar pista</a><img alt="Mapa del capítulo 7. Afinar un modelo sin enseñarle el inventario" style="aspect-ratio:396.58/339.08" src="/profundizar/7.svg"><p>Una operadora de GIRA recibe el mensaje «me faltan dos». A veces faltan dos bebidas en una entrega. Otras veces la persona está a dos unidades de completar una promoción. Un asistente que responde con entusiasmo y promete un reintegro antes de averiguarlo puede tener una redacción impecable. El defecto está en la decisión de actuar. Antes de pensar en entrenar, conviene decidir exactamente qué resultado querías modificar.</p>
 <p>Llamamos fine-tuning al ajuste de parámetros de un modelo ya entrenado mediante una etapa adicional de aprendizaje. En el ajuste supervisado le damos entradas y demostraciones del comportamiento buscado. Durante el entrenamiento calculamos el error sobre las respuestas esperadas y actualizamos parámetros para que esas secuencias resulten más probables. Eso cambia la tendencia del modelo ante entradas nuevas. Nunca convierte la palabra reintegro en una autorización para mover dinero.</p>
 <h3 id="un-experimento-que-puede-ahorrarte-un-entrenamiento">Un experimento que puede ahorrarte un entrenamiento</h3>
 <p>Separá cuatro preguntas. ¿Falta información vigente? Consultá el catálogo. ¿La respuesta debe respetar un formato? Empezá por un esquema y una validación. ¿El comportamiento depende de dos reglas cortas? Escribilas y probalas. ¿Persiste un patrón de errores ante muchas expresiones del mismo problema, incluso con buenas instrucciones y ejemplos? Ahí aparece una hipótesis comprobable de ajuste. Si el equipo todavía discute qué significa una etiqueta, el problema está en la definición del producto. Pedile a dos personas que etiqueten por separado una muestra y escuchá las razones de sus desacuerdos.</p>
@@ -73,7 +73,126 @@ function resolver(reglas: Regla[], etapa:string, intento:number) {
 <p>Prepará doce preguntas ficticias. Cuatro tienen una norma aplicable, cuatro tienen solo una norma parecida y cuatro contienen contradicciones. Primero evaluá si la búsqueda encuentra cada norma necesaria. Después entregá manualmente las fuentes correctas al generador. Si falla con esas fuentes, modificar el índice difícilmente arregle la respuesta. Si acierta al recibirlas pero no en el flujo completo, revisá fragmentación, filtros y ordenamiento.</p>
 <p>El informe debe distinguir afirmaciones respaldadas, respuestas útiles y abstenciones correctas. Un sistema que se abstiene siempre puede exhibir cero promesas falsas y seguir siendo inútil. Otro puede contestar todo a una velocidad admirable y confundir etapas. Mostrá ambas tasas y el costo de la segunda búsqueda. En el laboratorio cambiá una sola palabra de la pregunta, antes por después. Conservá el resto de la conversación. Si la interfaz muestra la misma promesa, ya tenés un caso de regresión con una explicación precisa.</p>
 <p>Lecturas · <a href="https://arxiv.org/abs/2310.11511">Self-RAG</a> · <a href="https://arxiv.org/abs/2401.15884">CRAG</a></p>
-<a href="#guia">Índice ↑</a></section><section id="a17"><a href="/libro.html#capitulo-17">← Capítulo 17 · Volumen II</a><h2>El bucle de un agente y el costo de seguir intentando</h2><audio controls preload="none" aria-label="Escuchar ampliación 17" src="/profundizar/17.mp3"></audio><a href="/profundizar/17.mp3" download>Descargar pista</a><img alt="Mapa del capítulo 17. El bucle de un agente y el costo de seguir intentando" style="aspect-ratio:338.58/425.08" src="/profundizar/17.svg"><p>Pedile a un asistente que encuentre por qué una tarjeta de GIRA perdió su foco después de agregar la última unidad. Puede formular una hipótesis razonable sin ver tu aplicación. Para verificarla necesita leer el componente, observar qué elemento está activo antes y después del clic y comparar lo observado con lo esperado. La decisión de investigar el código o abrir el navegador depende del resultado del paso anterior. Esa realimentación es el corazón de un agentic loop.</p>
+<a href="#guia">Índice ↑</a></section><section id="a17"><a href="/libro.html#capitulo-17">← Capítulo 17 · Volumen II</a><h2>El bucle de un agente y el costo de seguir intentando</h2><audio controls preload="none" aria-label="Escuchar ampliación 17" src="/profundizar/17.mp3"></audio><a href="/profundizar/17.mp3" download>Descargar pista</a><div id="anatomia" lang="es">
+<style>
+#anatomia{background:#0b1b29;color:#edf6fa;border-radius:20px;padding:clamp(12px,3vw,32px);margin:24px 0;scroll-margin-top:70px;line-height:1.45;--mint:#78f5ce}
+#anatomia *{box-sizing:border-box}
+#anatomia h3{font-size:clamp(24px,4vw,38px);color:white;margin:8px 0}
+#anatomia p{margin:10px 0;color:#d6e6ef;font-size:1rem}
+#anatomia small,#anatomia a{color:var(--mint)}
+#anatomia .bodymap{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:12px}
+#anatomia svg{display:block;width:100%;height:auto;max-height:455px}
+#anatomia button{cursor:pointer;color:#effaff;background:#183449;border:1px solid #446175;font:inherit;font-size:15px;padding:9px 11px;min-height:44px;border-radius:9px}
+#anatomia button[aria-pressed=true],#anatomia .next{color:#092531;background:var(--mint)}
+#anatomia button:focus-visible,#anatomia button:hover{outline:2px solid white;outline-offset:2px}
+#anatomia button:disabled{opacity:.45;cursor:default}
+#anatomia .row-a{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#anatomia .part{position:relative;opacity:.78}
+#anatomia .part.active{opacity:1;color:#78f5ce}
+#anatomia .active circle{stroke-width:7;stroke-opacity:.35}
+#anatomia .active text{font-weight:bold;fill:#78f5ce}
+#anatomia .part:hover text{text-decoration:underline}
+#anatomia .panel-a{border-left:3px solid var(--mint);padding-left:14px}
+#anatomia strong{font-size:1.25rem;color:white;display:block;margin-top:6px}
+#anatomia details{border-top:1px solid #446175;padding:14px 0}
+#anatomia summary{cursor:pointer;font-weight:bold;color:#fff}
+@media(max-width:720px){#anatomia .bodymap{grid-template-columns:1fr}#anatomia svg{max-height:310px}}
+</style>
+<small>17 / SIMULADOR · FRATERNITY APP</small>
+<h3>El cuerpo de un agente</h3>
+<p>«Mandale a Ana el comprobante de diciembre». ¿Qué tiene que pasar entre ese pedido y el correo? Elegí un escenario y seguí la señal verde. Todos los datos son ficticios.</p>
+<div class="row-a"><button type="button" aria-pressed="true">Envío normal</button><button type="button" aria-pressed="false">Se corta la conexión</button></div>
+<div class="bodymap">
+<svg viewBox="0 0 400 364" role="img" aria-label="Silueta humana con siete funciones. El cerebro interpreta, la memoria recupera, los nervios coordinan, las defensas controlan, las manos ejecutan, los ojos observan y el metabolismo mide el consumo." xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="an-grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#34536b"/></pattern>
+<linearGradient id="an-fill"><stop stop-color="#16394a"/><stop offset=".5" stop-color="#245472"/><stop offset="1" stop-color="#16394a"/></linearGradient>
+</defs>
+<rect width="400" height="364" fill="url(#an-grid)"/>
+<g fill="url(#an-fill)" stroke="#80b1ca" stroke-width="1.3">
+<path d="M190 65 Q174 54 176 30 C178 2 222 2 224 30 Q226 54 210 65 L211 76 Q243 83 247 96 L261 145 276 187 Q289 208 276 216 L263 198 240 156 227 125 Q220 156 231 187 L219 265 216 327 232 343 Q232 350 203 347 L200 221 197 347 Q168 350 168 343 L184 327 181 265 169 187 Q180 156 173 125 L160 156 137 198 124 216 Q111 208 124 187 L139 145 153 96 Q157 83 189 76Z"/>
+</g>
+<g fill="none" stroke="#70d7de" stroke-width="2" stroke-linecap="round">
+<path d="M200 56V201M200 88L164 103 147 152 124 204M200 88L236 103 253 152 276 204M200 178L185 204 190 268 189 329M200 178L215 204 210 268 211 329"/>
+<path d="M183 37Q177 24 189 22Q193 13 200 19Q207 13 211 22Q223 24 217 37Z M200 19V37 M186 29L192 28 196 33 M214 29L208 28 204 33" stroke="#ffbc86" fill="#764836"/>
+<path d="M183 46Q188 41 194 46Q188 51 183 46M206 46Q212 41 217 46Q212 51 206 46" fill="white"/>
+<path d="M214 101l12 5v11q-2 9-12 14-10-5-12-14v-11Z" stroke="#ffbc86" fill="#513e38"/>
+<path d="M196 143L183 162H191L186 176 202 154H193Z" stroke="#ffd481" fill="#ffd481"/>
+</g>
+<g class="part active" color="#b6d3e4" font-family="system-ui,sans-serif" font-size="15" fill="currentColor" style="cursor:pointer">
+<path d="M190 26 L151 26H123" fill="none" stroke="currentColor"/>
+<circle cx="190" cy="26" r="4" fill="currentColor" stroke="currentColor"/>
+<text x="6" y="30">1 Cerebro<tspan x="6" dy="17" font-size="13">Modelo</tspan></text></g><g class="part" color="#b6d3e4" font-family="system-ui,sans-serif" font-size="15" fill="currentColor" style="cursor:pointer">
+<path d="M213 33 L249 19H277" fill="none" stroke="currentColor"/>
+<circle cx="213" cy="33" r="4" fill="currentColor" stroke="currentColor"/>
+<text x="284" y="23">2 Memoria<tspan x="284" dy="17" font-size="13">Contexto</tspan></text></g><g class="part" color="#b6d3e4" font-family="system-ui,sans-serif" font-size="15" fill="currentColor" style="cursor:pointer">
+<path d="M200 92 L151 101H123" fill="none" stroke="currentColor"/>
+<circle cx="200" cy="92" r="4" fill="currentColor" stroke="currentColor"/>
+<text x="6" y="105">3 Nervios<tspan x="6" dy="17" font-size="13">Coordinación</tspan></text></g><g class="part" color="#b6d3e4" font-family="system-ui,sans-serif" font-size="15" fill="currentColor" style="cursor:pointer">
+<path d="M214 114 L249 122H277" fill="none" stroke="currentColor"/>
+<circle cx="214" cy="114" r="4" fill="currentColor" stroke="currentColor"/>
+<text x="284" y="126">4 Defensas<tspan x="284" dy="17" font-size="13">Permisos</tspan></text></g><g class="part" color="#b6d3e4" font-family="system-ui,sans-serif" font-size="15" fill="currentColor" style="cursor:pointer">
+<path d="M125 202 L151 214H123" fill="none" stroke="currentColor"/>
+<circle cx="125" cy="202" r="4" fill="currentColor" stroke="currentColor"/>
+<text x="6" y="218">5 Manos<tspan x="6" dy="17" font-size="13">API</tspan></text></g><g class="part" color="#b6d3e4" font-family="system-ui,sans-serif" font-size="15" fill="currentColor" style="cursor:pointer">
+<path d="M212 46 L249 69H277" fill="none" stroke="currentColor"/>
+<circle cx="212" cy="46" r="4" fill="currentColor" stroke="currentColor"/>
+<text x="284" y="73">6 Ojos<tspan x="284" dy="17" font-size="13">Trazas</tspan></text></g><g class="part" color="#b6d3e4" font-family="system-ui,sans-serif" font-size="15" fill="currentColor" style="cursor:pointer">
+<path d="M191 162 L249 276H277" fill="none" stroke="currentColor"/>
+<circle cx="191" cy="162" r="4" fill="currentColor" stroke="currentColor"/>
+<text x="284" y="280">7 Metabolismo<tspan x="284" dy="17" font-size="13">Costo y tiempo</tspan></text></g>
+</svg>
+<div><div class="panel-a" aria-live="polite" aria-atomic="true"><small></small><strong></strong><p></p><p></p></div>
+<div class="row-a"><button type="button">← Atrás</button><button type="button" class="next">Siguiente →</button></div></div>
+</div>
+<p>La numeración ordena la explicación. Los controles, las trazas y la medición de costos acompañan todo el recorrido.</p>
+<details><summary>¿Cuándo conviene cambiar de modelo?</summary>
+<p>Si Ana ya seleccionó un pago y tocó «Enviar», el servidor puede ejecutar una regla directa. Para interpretar un pedido escrito, probá primero un modelo pequeño. Compará sus errores y tiempos con los de uno mayor usando los mismos casos. Elegir una ruta según la tarea se llama <i>routing</i>.</p>
+<p>Si el modelo falla antes de proponer una acción, podés recurrir a otro autorizado para esos datos. Eso es <i>fallback</i>. Si falla la conexión después de llamar al servicio de correo, cambiar de modelo no aclara si el mensaje salió. Primero consultá el registro de la operación.</p></details>
+<details><summary>Desafío de interfaz · ¿Qué botón mostrarías?</summary>
+<p>El servidor guardó el intento C42, pero la pantalla se cerró antes de recibir la respuesta. Al volver a abrirla, ¿mostrarías «Reenviar» o «Consultar estado»?</p>
+<details><summary>Ver solución y prueba</summary><p>Mostrá «Consultar estado». En React, recuperá C42 desde el servidor. En Node, comprobá los permisos y consultá al proveedor por la referencia original. Si ya aceptó el pedido, mostrá «Aceptado por el proveedor». La entrega en la bandeja requiere otra evidencia.</p>
+<p>Probá cerrar y abrir dos pestañas a la vez. Debe quedar un único envío. Para lograrlo, guardá una clave única por operación en la base y reutilizala en los reintentos si el proveedor admite idempotencia. Si el resultado sigue siendo incierto y el servicio carece de esa garantía, derivá a revisión manual.</p></details></details>
+<small>Analogía inspirada en <a href="https://usuario-ai.github.io/henry-quiz/AIE_IG_GuiaAnatomiaDeUnAgente.pdf">Anatomía de un agente de producción · Henry</a>. Simulación local sin envíos reales.</small>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('anatomia')
+ const [ok,fail,back,next]=root.querySelectorAll('button')
+ const parts=root.querySelectorAll('.part')
+ const [count,title,what,state]=root.querySelector('.panel-a').children
+ let step=0, lost=false
+ const steps=[
+ ['El cerebro interpreta','El modelo identifica una intención, una persona y un período. Si hay dos Anas, pide que elijas a una antes de continuar.','Intención → enviar comprobante'],
+ ['La memoria aporta contexto','La sesión conserva a qué Ana elegiste. La API consulta con tus permisos si el pago está acreditado. Una búsqueda semántica serviría para hallar la política de recibos. El saldo sale del registro contable.','Pago P42 → acreditado'],
+ ['Los nervios coordinan','El controlador guarda el avance en un punto de recuperación o checkpoint. Si se interrumpe el proceso, puede retomarlo desde la vista previa.','P42 → borrador → revisión'],
+ ['Las defensas verifican','React muestra destinatario e importe. Tras tu aprobación, Node vuelve a comprobar permisos y que el recibo siga vigente. Si cambió el destino, se solicita otra aprobación.','Aprobación vinculada al borrador'],
+ ['Las manos ejecutan','El servidor registra C42 antes de llamar a la API de correo. Esa referencia permite reconocer el mismo pedido aunque la pantalla se cierre.','']
+ ]
+ function show(i){
+  step=i
+  const data=steps[i]|| (i===5?
+   ['Los ojos reconstruyen',lost?'La traza de C42 muestra que venció la espera. El servidor consulta la referencia y descubre que el proveedor ya había aceptado el correo. Evita un segundo envío.':'La traza vincula el pedido, la aprobación y la respuesta del proveedor. Guardá identificadores y tiempos sin copiar el comprobante en los registros.',lost?'Pendiente → verificado · 1 envío':'Aceptado · 1 envío']:
+   ['El metabolismo mide', 'Ejemplo con precios ficticios. A USD 1 por millón de tokens de entrada y USD 4 por millón de salida, 800 de entrada y 100 de salida cuestan USD 0,0012. La consulta de estado usa la API sin volver a llamar al modelo.',lost?'0,4 s de modelo + 2 s de espera + 0,3 s de consulta = 2,7 s':'0,4 s de modelo + 0,2 s de correo = 0,6 s'])
+  count.textContent='0'+(i+1)+' / 07 · '+(lost?'CON CORTE':'NORMAL')
+  title.textContent=data[0]
+  what.textContent=data[1]
+  state.textContent=data[2]||(lost?'C42 → sin respuesta · estado incierto':'C42 → aceptado por el proveedor')
+  parts.forEach((p,j)=>p.classList.toggle('active',i===j))
+  back.disabled=i===0
+  next.textContent=i===6?'Volver al inicio':'Siguiente →'
+  ok.setAttribute('aria-pressed',String(!lost))
+  fail.setAttribute('aria-pressed',String(lost))
+ }
+ ok.onclick=()=>{lost=false;show(0)}
+ fail.onclick=()=>{lost=true;show(4)}
+ back.onclick=()=>show(Math.max(0,step-1))
+ next.onclick=()=>show((step+1)%7)
+ parts.forEach((p,i)=>p.onclick=()=>show(i))
+ show(0)
+})()
+</script>
+<img alt="Mapa del capítulo 17. El bucle de un agente y el costo de seguir intentando" style="aspect-ratio:338.58/425.08" src="/profundizar/17.svg"><p>Pedile a un asistente que encuentre por qué una tarjeta de GIRA perdió su foco después de agregar la última unidad. Puede formular una hipótesis razonable sin ver tu aplicación. Para verificarla necesita leer el componente, observar qué elemento está activo antes y después del clic y comparar lo observado con lo esperado. La decisión de investigar el código o abrir el navegador depende del resultado del paso anterior. Esa realimentación es el corazón de un agentic loop.</p>
 <p>Un flujo fijo ejecuta tareas previstas en un orden conocido. Si para validar el contrato alcanza con correr tres pruebas, programalas directamente. En cambio, al diagnosticar un error desconocido, una prueba puede sugerir revisar el componente padre y otra puede llevarte al manejo de errores del servidor. Ahí conviene que alguien elija el siguiente paso entre opciones permitidas. El modelo puede proponer una acción. Un controlador mantiene el estado, arbitra esa propuesta y decide si volver a consultar. Ese controlador es software que podés escribir, probar y reemplazar.</p>
 <h3 id="el-estado-mínimo-que-permite-continuar">El estado mínimo que permite continuar</h3>
 <p>Imaginá un cuaderno con cinco datos. El objetivo es que una persona que navega por teclado conserve una posición útil. La evidencia inicial indica que el botón queda deshabilitado. Las herramientas admitidas permiten leer una historia, observar el foco y ejecutar una prueba de teclado. Quedan dos intentos. La condición de salida pide una prueba reproducible. Si reemplazás el asistente entre pasos, ese cuaderno permite retomar el trabajo sin transferir una conversación entera. Guardá observaciones comprobables y decisiones breves. No necesitás una transcripción del razonamiento privado del modelo.</p>
