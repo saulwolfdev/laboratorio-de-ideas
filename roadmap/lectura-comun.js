@@ -21,7 +21,7 @@ a{color:#91f0d2}progress{width:100%;accent-color:#91f0d2}
 @media(max-width:410px){:host{bottom:calc(64px + env(safe-area-inset-bottom))}section{max-height:70dvh}}
 @media print{:host{display:none}}
 </style>
-<button id="toggle" aria-expanded="false" aria-controls="panel">▶ Escuchar texto</button>
+<button id="toggle" aria-expanded="false" aria-controls="panel">▶ Voz del dispositivo</button>
 <section id="panel" hidden aria-label="Lectura del texto">
 <header><strong>Lectura en voz alta</strong><button id="hide" aria-label="Minimizar lector">Minimizar</button></header>
 <label>Desde qué sección<select id="section"></select></label>
@@ -56,9 +56,21 @@ $('speed').value=read('velocidad','1.1')
 refreshVoices()
 if(supported)synth.addEventListener?.('voiceschanged',refreshVoices)
 function collect(){
- const chapter=document.querySelector('article.v3chapter:not([hidden])')
+ let chapter=document.querySelector('article.v3chapter:not([hidden])')
+ const nearest=selector=>Array.from(document.querySelectorAll(selector)).filter(x=>x.getBoundingClientRect().top<=innerHeight*.42).pop()||document.querySelector(selector)
+ const start=nearest('h1[id^="c"][id*="-capítulo-"]')
+ if(start){
+  chapter=document.createElement('div')
+  chapter.id=start.id
+  for(let el=start;el;el=el.nextElementSibling){
+   if(el!==start&&el.matches('h1,span[id^="capitulo-"]'))break
+   chapter.append(el.cloneNode(true))
+  }
+ }else if(document.querySelector('#a7 audio'))chapter=nearest('section[id^="a"]')
+ else if(location.pathname.includes('repaso')){chapter=document.querySelector('main')}
+ 
  const root=chapter||(document.querySelector('h1[id^="c1-"]')?document.body:document.querySelector('main'))||document.querySelector('#root')||document.body
- key='avance:'+location.pathname+location.search+':'+(chapter?.id||'')
+ key='avance:'+location.pathname+location.search+':'+(chapter?.id||'')+(location.pathname.includes('repaso')?location.hash:'')
  const list=[]
  function add(raw,heading=false){
   let line=raw.replace(/🔴|🟠|🟡|⚪/gu,' ').replace(/\s+/g,' ').trim()
@@ -75,8 +87,10 @@ function collect(){
  let buffer=''
  function flush(){if(buffer.trim())add(buffer);buffer=''}
  function visit(n){
+  if(n.nodeType===1&&n.matches('details:not([open])'))return
+  if(n.nodeType===1&&n.matches('.answer')){flush();add(n.textContent);return}
   if(n.nodeType===3){buffer+=n.nodeValue;return}
-  if(n.nodeType!==1||n.matches('script,style,nav,footer,noscript,template,button,select,textarea,input,audio,video,canvas,progress,[hidden],[aria-hidden="true"],#escuchar-norte,#lectura-comun,.v3menu,.materials,#notice,#player,#sessions,.v3index'))return
+  if(n.nodeType!==1||n.matches('script,style,nav,footer,noscript,template,button,select,textarea,input,audio,video,canvas,progress,.study-links,[hidden],[aria-hidden="true"],#escuchar-norte,#lectura-comun,.v3menu,.materials,#notice,#player,#sessions,.v3index'))return
   if(n.matches('header')&&!n.querySelector('h1,h2,h3'))return
   if(n.matches('h1,h2,h3,h4,h5,h6')){flush();add(n.textContent,true);return}
   if(n.matches('img,svg')){flush();add(n.getAttribute('alt')||n.querySelector('title')?.textContent||'');return}
@@ -110,7 +124,7 @@ function render(){
  $('prev').disabled=pos<=0
  $('next').disabled=pos>=parts.length-1
  $('play').textContent=playing?'Pausar':complete?'Repetir':pos?'Continuar':'Escuchar'
- $('toggle').textContent=playing?'Ⅱ Controlar lectura':'▶ Escuchar texto'
+ $('toggle').textContent=playing?'Ⅱ Controlar lectura':'▶ Voz del dispositivo'
  $('status').textContent=!supported?'Este navegador no ofrece lectura en voz alta.':complete?'Lectura terminada.':(playing?'Leyendo · ':'')+(pos+1)+' de '+parts.length
 }
 function halt(){
@@ -171,3 +185,4 @@ document.addEventListener('play',e=>{if(playing&&e.target.matches?.('audio,video
 window.addEventListener('pagehide',halt)
 window.addEventListener('hashchange',()=>{if(playing)halt();if(!$('panel').hidden)setTimeout(collect,100)})
 })()
+

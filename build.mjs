@@ -147,3 +147,5 @@ for (const name of ['index','libro','norte-tecnologico','volumen-3','ampliacione
   editar('libro',html=>html.replace(/<h1 id="c(\d+)-[^"]+">.*?<\/h1>/g,agregar))
   editar('volumen-3',html=>html.replace(/<article class="v3chapter" id="c(\d+)" hidden><h2>.*?<\/h2>/g,agregar))
 }
+
+await import('./estudio/integrar.mjs')

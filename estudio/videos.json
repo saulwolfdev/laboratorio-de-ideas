@@ -1,0 +1,239 @@
+[
+ [
+  "BettaTech",
+  "Frontend y solicitudes fuera de orden",
+  "/roadmap/videos-ia#v1",
+  [
+   28,
+   13
+  ]
+ ],
+ [
+  "BettaTech",
+  "Ingeniería de IA y validación de respuestas",
+  "/roadmap/videos-ia#v2",
+  [
+   52,
+   23
+  ]
+ ],
+ [
+  "BettaTech",
+  "Implementar RAG con embeddings",
+  "/roadmap/videos-ia#v3",
+  [
+   8,
+   5
+  ]
+ ],
+ [
+  "Fazt",
+  "RAG híbrido para datos de negocio",
+  "/roadmap/videos-ia#v4",
+  [
+   14,
+   15
+  ]
+ ],
+ [
+  "BettaTech",
+  "Extreme Programming al trabajar con agentes",
+  "/roadmap/videos-ia#v5",
+  [
+   59,
+   46
+  ]
+ ],
+ [
+  "Gentleman Programming",
+  "LLM, alucinaciones y costo de inferencia",
+  "/roadmap/videos-ia#v6",
+  [
+   7,
+   58
+  ]
+ ],
+ [
+  "Inteligencia Charrúa",
+  "Cómo funcionan los LLM",
+  "/roadmap/videos-ia#v7",
+  [
+   7
+  ]
+ ],
+ [
+  "Inteligencia Charrúa",
+  "Del texto al Transformer",
+  "/roadmap/videos-ia#v8",
+  [
+   6,
+   4
+  ]
+ ],
+ [
+  "Variable Oculta",
+  "Cómo aprende una red neuronal",
+  "/roadmap/videos-ia#v9",
+  [
+   3
+  ]
+ ],
+ [
+  "Inteligencia Charrúa",
+  "Cómo se entrena un LLM",
+  "/roadmap/videos-ia#v10",
+  [
+   2,
+   7
+  ]
+ ],
+ [
+  "BettaTech",
+  "Diseño de sistemas y observabilidad",
+  "/roadmap/videos-ia#v11",
+  [
+   24,
+   66
+  ]
+ ],
+ [
+  "Inteligencia Charrúa",
+  "Historia de la IA entre 1843 y 2025",
+  "/roadmap/videos-ia#v12",
+  [
+   1
+  ]
+ ],
+ [
+  "Variable Oculta",
+  "IA y cinco revoluciones tecnológicas",
+  "/roadmap/videos-ia#v13",
+  [
+   65
+  ]
+ ],
+ [
+  "Fazt",
+  "¿Para qué aprender a programar si Claude ya lo hace todo? ↗ · 0:00",
+  "/roadmap/fazt#criterio",
+  [
+   43,
+   65
+  ]
+ ],
+ [
+  "Fazt",
+  "¿Por qué todo el mundo habla de MCP? ↗ · 9:44",
+  "/roadmap/fazt#arquitectura",
+  [
+   18,
+   9
+  ]
+ ],
+ [
+  "Fazt",
+  "Crea tu PRIMER MCP desde CERO (y conéctalo a ChatGPT) ↗ · 0:15",
+  "/roadmap/fazt#servidor",
+  [
+   18,
+   49
+  ]
+ ],
+ [
+  "Fazt",
+  "Cómo hacer un RAG real con Next.js, PG Vector y Open Router ↗ · 24:01",
+  "/roadmap/fazt#comprobantes",
+  [
+   8,
+   57
+  ]
+ ],
+ [
+  "Fazt",
+  "CLI vs MCP: hice que Claude y Codex controlen mi app ↗ · 0:00",
+  "/roadmap/fazt#interfaces",
+  [
+   48,
+   51
+  ]
+ ],
+ [
+  "Fazt",
+  "Figma y código mediante MCP ",
+  "/roadmap/fazt#figma-react",
+  [
+   40,
+   49
+  ]
+ ],
+ [
+  "Fazt",
+  "Formularios con shadcn/ui, Zod y React Hook Form ",
+  "/roadmap/fazt#formulario",
+  [
+   29,
+   52
+  ]
+ ],
+ [
+  "Fazt",
+  "React Query y Zustand en TypeScript ",
+  "/roadmap/fazt#formulario",
+  [
+   32
+  ]
+ ],
+ [
+  "Fazt",
+  "Pruebas por propiedades · 8:06 ",
+  "/roadmap/fazt#pruebas",
+  [
+   60,
+   61
+  ]
+ ],
+ [
+  "Fazt",
+  "Vitest y React Testing Library ",
+  "/roadmap/fazt#pruebas",
+  [
+   60
+  ]
+ ],
+ [
+  "Fazt",
+  "Tareas en segundo plano · 6:59 ",
+  "/roadmap/fazt#ux-agente",
+  [
+   55,
+   17
+  ]
+ ],
+ [
+  "Fazt",
+  "¿Qué lugar conserva RAG? · 15:13 ",
+  "/roadmap/fazt#rag-mcp",
+  [
+   15,
+   18
+  ]
+ ],
+ [
+  "Fazt",
+  "Aplicación completa con skills, CLI y pruebas ",
+  "/roadmap/fazt#portfolio",
+  [
+   48,
+   70
+  ]
+ ],
+ [
+  "Fazt",
+  "Qué mostrar en el portfolio · 9:28 ",
+  "/roadmap/fazt#portfolio",
+  [
+   67,
+   69
+  ]
+ ]
+]

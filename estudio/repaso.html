@@ -1,0 +1,101 @@
+<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autoevaluación · AI Product Engineer</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:950px;padding:22px clamp(15px,4vw,40px) 130px;background:#0b1724;color:#f1f6fe;font:17px/1.55 system-ui,sans-serif}a{color:#91ead4;text-underline-offset:4px}nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}nav{justify-content:space-between;font-size:15px}small{color:#9eedda;font:600 13px monospace;letter-spacing:.04em}h1,h2,h3{line-height:1.16;letter-spacing:-.03em}h1{font-size:clamp(30px,5vw,48px);margin:14px 0}main{margin:30px 0}p{color:#ceddeb}section,details,.card{padding:18px;border:1px solid #345069;border-radius:14px;background:#112538;margin:15px 0}button,.btn,select,input{max-width:100%;min-height:46px;font:inherit;background:#1b3549;color:white;padding:10px 14px;border:1px solid #506a80;border-radius:10px;cursor:pointer;text-decoration:none}button:hover,a:hover,:focus-visible{outline:2px solid #ffc274;outline-offset:2px}.cta,.good{background:#8ae8ce;color:#09212d;font-weight:650}.bad{background:#ffce9a;color:#261904}button:disabled{cursor:default}summary{cursor:pointer;font-weight:600}.answer{display:block;width:100%;text-align:left;margin:10px 0}audio{width:100%}progress{width:100%;accent-color:#8ae8ce}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;padding:14px 2px;border-top:1px solid #345069}.item span{font-size:14px;color:#dee6f3}#msg{color:#ffd190}input[type=search]{width:100%}h2{font-size:24px}#feedback:empty{display:none}#feedback{padding:14px;border-left:4px solid #9eedda}details p{margin:9px 0}section h2{margin-top:5px}#videos a{display:block;margin:10px 0}li{margin:8px 0}
+</style></head>
+<body><nav><a href="/">← Laboratorio de Ideas</a><a href="/repaso">Autoevaluación</a><a href="/roadmap/trabajo">Trabajo</a><a href="/repaso#videos">Videos</a><a href="/labs/">Labs</a></nav>
+<p id="msg" role="status"></p><main></main>
+<script>
+const banco=/*BANCO*/null
+const videos=/*VIDEOS*/null
+const dias=[65,29,31,40,28,60,68,36,39,32,33,52,62,61,64,45,54,53,18,23,65,57,56,14,15,21,24,26,67,70]
+const escenas={5:'embeddings',6:'transformers',8:'rag',16:'contexto',18:'mcp',19:'agentes',46:'harness'}
+const $=q=>document.querySelector(q),root=$('main')
+const ids=Object.keys(banco)
+let state={}
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}}
+try{state=JSON.parse(get('repaso-v1'))||{}}catch{}
+function save(){try{localStorage.setItem('repaso-v1',JSON.stringify(state))}catch{$('#msg').textContent='Sin almacenamiento disponible. El avance se conserva solo mientras esta pestaña esté abierta.'}}
+const num=id=>Number(String(id).replace('a',''))
+const label=id=>(String(id).startsWith('a')?'Ampliación ':'Cap. ')+num(id)
+const url=id=>String(id).startsWith('a')?'/ampliaciones#a'+num(id):(num(id)<28?'/libro.html':'/volumen-3')+'#capitulo-'+id
+const status=id=>state[id]?.a?.length===2?state[id].a.every(x=>x===0)?'2/2 · resuelto':'Repasar · '+state[id].a.filter(x=>x===0).length+'/2':state[id]?'Continuar':'Empezar'
+const link=id=>'<a class="item" href="#'+id+'">'+label(id)+' · '+banco[id][0]+'<span>'+status(id)+'</span></a>'
+const join=(arr,fn)=>arr.map(fn).join('')
+function home(){
+ const pending=ids.filter(k=>state[k]&&status(k)[0]!=='2').sort((a,b)=>state[b].time-state[a].time)
+ const practiceCount=ids.filter(k=>state[k]?.practiced).length
+ const done=ids.filter(k=>status(k)[0]==='2').length
+ const limit=Number(get('trabajo-v1:plazo'))||7
+ const day=dias.slice(0,limit).findIndex((_,i)=>get('trabajo-v1:dia-'+(i+1))!=='1')
+ const order=[...new Set([...(day>=0?[dias[day]]:[]),65,52,55,39,48,17,23,70,...ids.map(String)].map(String))]
+ const k=pending[0]||order.find(id=>status(id)[0]!=='2')
+ root.innerHTML='<small>AI PRODUCT ENGINEER · REPASO</small><h1>¿Qué podés resolver hoy?</h1><p>Leé o escuchá un capítulo. Respondé dos preguntas y aplicá la idea en una tarea de producto.</p><section><small>'+done+' / '+ids.length+' CON DOS ACIERTOS · ' + practiceCount + ' PRÁCTICAS HECHAS</small><progress max="'+ids.length+'" value="'+done+'"></progress>'+(k?'<h2>'+label(k)+' · '+banco[k][0]+'</h2><a class="btn cta" href="#'+k+'">'+status(k)+' →</a>':'Repaso completo')+'<p><a href="/roadmap/trabajo?dias='+limit+'#'+(day>=0?'dia-'+(day+1):'plazo')+'">'+(day>=0?'Tarea pendiente · día '+(day+1)+' de '+limit:'Revisar el plan de trabajo')+'</a></p></section><p>El progreso se guarda en este navegador. El plan de trabajo y la autoevaluación se completan por separado.</p>'+(pending.length?'<details><summary>En curso o para repasar ('+pending.length+')</summary>'+join(pending,link)+'</details>':'')+'<p><a href="#taller">Taller · Diseño, código y revisión con agentes</a> · <a href="/escenas">Siete escenas</a> · <a href="/norte-tecnologico">Competencias</a></p><h2>Los tres volúmenes y sus ampliaciones</h2><input type="search" placeholder="Buscar tema o capítulo" aria-label="Buscar capítulo"><div id="list"></div>'
+ const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+ const update=()=>$('#list').innerHTML=join(ids.filter(id=>norm(label(id)+' '+banco[id].join(' ')).includes(norm($('input').value))),link)||'Sin coincidencias'
+ $('input').oninput=update;update()
+}
+function tracks(id){
+ const n=num(id),start=n===1?1:n===2?7:11+(n-3)*3
+ if(id.startsWith('a'))return ['/profundizar/'+n+'.mp3']
+ if(n>=28)return ['/audio-iii/'+n+'.mp3']
+ return Array.from({length:n===1?6:n===2?4:3},(_,j)=>'/audio/'+String(start+j).padStart(2,'0')+'.mp3')
+}
+function lesson(id){
+ const [tema,resumen,caso,ok,no1,no2,tarea]=banco[id],n=num(id)
+ const s=state[id]??={a:[],tries:0}
+ s.time=Date.now();save()
+ const urls=tracks(id),day=dias.indexOf(n)+1
+ const related=videos.filter(v=>v[3].includes(n))
+ root.innerHTML='<small>'+label(id)+' · AI PRODUCT ENGINEER</small><h1>'+tema+'</h1><div class="row"><a class="btn" href="'+url(id)+'">Leer teoría</a>'+(escenas[n]?'<a href="/escenas#'+escenas[n]+'">Simular</a>':'')+(n===17?'<a href="/ampliaciones#anatomia">Anatomía del agente</a>':'')+(banco['a'+id]?'<a href="#a'+id+'">Profundizar</a>':id.startsWith('a')?'<a href="#'+n+'">Capítulo base</a>':'')+'</div><details id="player"><summary>Escuchar capítulo · MP3 ('+urls.length+')</summary><p>La voz del dispositivo lee el texto visible. Este reproductor usa las pistas del libro.</p><select aria-label="Pista">'+join(urls,(_,i)=>'<option value="'+i+'">Parte '+(i+1)+' de '+urls.length+'</option>')+'</select><audio controls preload="none"></audio><p id="audioInfo"></p></details><details><summary>Resumen para repasar</summary><p>'+resumen+'</p></details><section id="quiz"></section><details open><summary>Aplicalo en producto</summary><p>'+tarea+'</p><p>Guardá evidencia del resultado y explicá qué pasaría si falla.</p><button id="practice"></button><p><a href="/labs/">Abrir Labs</a> · <a href="#taller">Taller de agentes</a>'+(day?' · <a href="/roadmap/trabajo?dias='+Math.max(Number(get('trabajo-v1:plazo'))||7,[7,15,20,30].find(v=>v>=day))+'#dia-'+day+'">Práctica del día '+day+'</a>':'')+'</p></details><p>'+join(related,v=>'<a href="'+v[2]+'">'+v[0]+' · '+v[1]+'</a><br>')+'<a href="#videos">Videos complementarios →</a></p><div class="row"><a href="/repaso">Índice y pendientes</a><a href="#'+ids[(ids.indexOf(id)+1)%ids.length]+'">Siguiente tema →</a></div>'
+ const audio=$('audio'),sel=$('select')
+ function setTrack(i,play){
+  s.track=i;sel.value=i;audio.src=urls[i];save()
+  audio.onloadedmetadata=()=>{if(s.seconds>0&&s.seconds<audio.duration)audio.currentTime=s.seconds}
+  if(play)audio.play().catch(()=>$('#audioInfo').textContent='Tocá reproducir para continuar.')
+ }
+ setTrack(s.track||0,false)
+ sel.onchange=()=>{s.seconds=0;setTrack(+sel.value,true)}
+ audio.ontimeupdate=()=>{if(audio.currentTime>0&&Math.abs((s.seconds||0)-audio.currentTime)>2){s.seconds=audio.currentTime;save()}}
+ audio.onended=()=>{s.seconds=0;if(s.track+1<urls.length)setTrack(s.track+1,true);else{s.track=0;save();$('#audioInfo').textContent='Terminaste la escucha. Probá la autoevaluación.'}}
+ audio.onerror=()=>$('#audioInfo').textContent='No se pudo cargar la pista. Podés leer la teoría o usar la voz del dispositivo.'
+ if(location.search.includes('audio'))$('#player').open=true
+ function practice(){ $('#practice').textContent=s.practiced?'Práctica hecha ✓ · Desmarcar':'Marcar práctica realizada' }
+ $('#practice').onclick=()=>{s.practiced=!s.practiced;save();practice()};practice()
+ const index=ids.indexOf(id)
+ const peer=step=>banco[ids[(index+step+ids.length)%ids.length]][1]
+ const questions=[[caso,[ok,no1,no2]],['¿Qué principio te sirve para esta tarea? '+tarea,[resumen,peer(-1),peer(1)]]]
+ function quiz(){
+  const i=s.a.length,box=$('#quiz')
+  if(i===2){
+   const score=s.a.filter(v=>v===0).length
+   box.innerHTML='<small>RESULTADO · INTENTO '+(s.tries+1)+'</small><h2>'+score+' de 2 · '+(score===2?'Pasá a la práctica':'Repasá y volvé a probar')+'</h2>'+join(questions,([q,opts],j)=>'<p><strong>'+q+'</strong><br>Tu respuesta · '+opts[s.a[j]]+(s.a[j]===0?' ✓':'<br>Respuesta correcta · '+opts[0])+'</p>')+'<aside>'+resumen+'</aside><p><a href="'+url(id)+'">Releer el tema</a></p><button>Reintentar</button>'
+   box.querySelector('button').onclick=()=>{s.a=[];s.tries++;save();quiz()};return
+  }
+  const [q,opts]=questions[i]
+  const order=[0,1,2]
+  for(let j=2;j>0;j--){const k=Math.floor(Math.random()*(j+1));[order[j],order[k]]=[order[k],order[j]]}
+  box.innerHTML='<small>AUTOEVALUACIÓN · '+(i+1)+' / 2</small><h2 tabindex="-1">'+q+'</h2>'+join(order,k=>'<button class="answer" data-k="'+k+'">'+opts[k]+'</button>')
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{s.a.push(+b.dataset.k);save();quiz();const h=box.querySelector('h2');h.tabIndex=-1;h.focus()})
+ }
+ quiz()
+}
+function library(){
+ root.innerHTML='<small>AI PRODUCT ENGINEER</small><h1>Videos complementarios</h1><p><a href="/roadmap/fazt">Guía de Fazt</a> · <a href="/roadmap/videos-ia">Guía de varios canales</a></p><p>Cada referencia abre su guía con el video y la práctica. Los capítulos enlazan lectura, MP3 y examen.</p><select aria-label="Canal"><option value="">Todos los canales</option>'+join([...new Set(videos.map(v=>v[0]))],v=>'<option>'+v+'</option>')+'</select><div id="videos"></div>'
+ const update=()=>$('#videos').innerHTML=join(videos.filter(v=>!$('select').value||v[0]===$('select').value),v=>'<section><small>'+v[0]+'</small><a href="'+v[2]+'">'+v[1]+' →</a>'+join(v[3],n=>'<a href="#'+n+'">'+n+' · '+banco[n][0]+'</a>')+'</section>')
+ $('select').onchange=update;update()
+}
+function workshop(){
+ root.innerHTML='<small>TALLER · AI PRODUCT ENGINEER</small><h1>Del botón al producto con IA</h1><p>En una app de comandas, alguien escribe «sumá dos limonadas». La IA propone el producto y la cantidad. El usuario revisa el cambio antes de modificar el pedido. Compará el resultado con usar dos veces el botón +.</p><section><h2>1 · Skill de diseño</h2><p>Usala al crear o revisar una acción de carrito. Pedile al agente de diseño que inspeccione tokens, variantes, espaciado, contraste, foco y nombre accesible. Debe entregar una tabla de estado, evidencia, desvío y corrección. Si falta una regla de stock, registrá la duda.</p><p>En Storybook prepará historias para vacío, máximo, sin conexión y propuesta ambigua. En cada una verificá qué puede corregir o cancelar la persona.</p><a href="#48">Repasar skills</a> · <a href="#39">Storybook</a> · <a href="#41">Accesibilidad</a></section><section><h2>2 · Contrato y revisión de código</h2><p>Encargale a otro agente revisar el diff y reproducir los fallos. El BFF en Node recibe una propuesta con producto, cantidad y versión. Validá el esquema con Zod, volvé a comprobar permisos y stock al confirmar y evitá duplicados. Separá el borrador del formulario (React Hook Form), el estado compartido de la interfaz (Zustand si hace falta) y el pedido remoto (TanStack Query).</p><p>En Vitest verificá que no se acepte una cantidad negativa. En Playwright simulá un doble clic y un rechazo por stock. Esperá una operación como máximo, error legible y foco recuperable.</p><a href="#9">BFF</a> · <a href="#52">Contrato</a> · <a href="#59">Revisión</a></section><section><h2>3 · ¿Vale la pena usar IA?</h2><p>Compará diez pedidos iguales por ambos caminos. Incluí nombres ambiguos, productos agotados y una caída del modelo. Medí pedidos correctos, tiempo total, correcciones y costo por pedido correcto. Si la IA se cae, conservá el selector manual. Registrá los datos y defendé en qué casos habilitarías la función.</p><a href="#23">Evaluación</a> · <a href="#55">UX agéntica</a> · <a href="#67">Portfolio</a></section><a href="/labs/">Abrir Labs</a>'
+}
+function render(){
+ const hash=location.hash.slice(1)
+ const old=$('audio');if(old){old.pause();old.ontimeupdate=null}
+ if(ids.includes(hash))lesson(hash)
+ else if(hash==='videos')library()
+ else if(hash==='taller')workshop()
+ else home()
+ scrollTo(0,0)
+}
+addEventListener('hashchange',render);render()
+</script><script defer src="/roadmap/lectura-comun.js"></script></body></html>
