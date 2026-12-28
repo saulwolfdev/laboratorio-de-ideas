@@ -53,3 +53,9 @@ Revisá `git diff -- ui/tokens.generated.css` en tu repositorio. Ejecutá npm te
 - [Variables](https://developers.figma.com/docs/rest-api/variables/)
 - [Herramientas MCP](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/)
 - [Storybook con Next.js](https://storybook.js.org/docs/get-started/frameworks/nextjs-vite)
+
+## 6. Auditoría con una skill
+
+Abrí [SKILL.md](skills/auditar-boton/SKILL.md) y adjuntalo a tu agente o seguí los pasos manualmente. El ZIP no instala la skill. Desde la raíz del taller, con Node 24.2 o posterior, corré `node --test scripts/button.test.mjs`. Estas cinco pruebas no requieren paquetes externos. Revisan el contrato y el patrón de enlaces CSS de esta demo. Para ensayar una regresión en una copia, reemplazá en ui/button.css el token --btn-md-padding por --btn-lg-padding. Verificá el fallo de md y restaurá el original. Completá la prueba de teclado y foco en el navegador.
+
+[Videos y ejercicio guiado](https://laboratorio-de-ideas.netlify.app/roadmap/fazt#skills-button)
