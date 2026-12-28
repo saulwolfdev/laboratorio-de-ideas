@@ -35,12 +35,11 @@ const escenas=[
  [18,'mcp','La central de conexiones'],[19,'agentes','El equipo de especialistas'],
  [46,'harness','La cabina de control']
 ]
-for(const nombre of ['libro','volumen-3','index','graficos','ampliaciones']){
+for(const nombre of ['libro','volumen-3','graficos','ampliaciones']){
  const file='dist/'+nombre+'.html'
  let html=leer(file)
  const acceso='<p class="materials"><a href="/escenas#embeddings">IA en siete escenas · Explorar los gráficos interactivos →</a></p>'
- if(nombre==='index')html=html.replace('<section id="teoria">',m=>m+acceso)
- else if(nombre==='ampliaciones'||nombre==='graficos')html=html.replace('</h1>',m=>m+acceso)
+ if(nombre==='ampliaciones'||nombre==='graficos')html=html.replace('</h1>',m=>m+acceso)
  else for(const [num,slug,titulo] of escenas){
   if((num===46)!==(nombre==='volumen-3'))continue
   const target=num===46?/<article class="v3chapter" id="c46" hidden><h2>.*?<\/h2>/:new RegExp('<h1 id="c'+num+'-[^"]+">.*?</h1>')

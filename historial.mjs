@@ -14,9 +14,9 @@ const filas=bloques.map(([,nombre,items])=>{
 }).join('')
 if(cantidad!==43||bloques.length!==6)throw Error('Revisar índice III')
 const texto='<details class="reglas"><summary>Cómo se guarda tu avance</summary><p>Visto indica que abriste el capítulo. Cada escucha completa requiere reproducir al menos el 95 % de cada parte y llegar al final. Podés pausar y seguir después. El historial empieza con esta actualización y queda en este navegador. Los MP3 externos no se registran. Las ampliaciones se cuentan por separado.</p></details>'
-let home=read('index').replace('href="/volumen-3">Volumen III →','href="#volumen-3">Volumen III ↓')
- .replace('<section id="teoria">','<section id="teoria">'+texto)
- .replace(/(<section id="volumen-3">[\s\S]*?<\/h3>)[\s\S]*?<\/section>/,(_,h)=>h+'<a class="listen" href="/volumen-3">Abrir lector, audio y proyecto →</a>'+filas+'</section>')
+const home=read('index')
+ .replace('<!-- progreso -->',()=>texto)
+ .replace('<!-- indice-volumen-3 -->',()=>filas)
 if((home.match(/class="row" href="\/(?:libro.html|volumen-3)#capitulo-/g)||[]).length!==70)throw Error('Faltan capítulos')
 save('index',home)
 save('libro',read('libro'))
