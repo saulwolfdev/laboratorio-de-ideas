@@ -468,9 +468,10 @@ audio.onerror=()=>{if(actual)el('status').textContent='No se pudo cargar el audi
 el('stop').onclick=()=>{audio.pause();audio.currentTime=0;guardar()}
 window.addEventListener('pagehide',guardar)
 async function route(avanzar=false){
+  if(location.hash==='#video-llm'){ location.replace('/roadmap/videos-ia#video-llm'); return }
   const seq=++solicitud
   const code=location.hash.match(/^#sesion-([0-9]{2})$/)?.[1]
-  document.querySelectorAll('nav a').forEach(link=>link.classList.toggle('active',link.hash===(code?'#escuchar':location.hash)))
+  document.querySelectorAll('nav a').forEach(link=>link.classList.toggle('active',link.pathname===location.pathname && Boolean(link.hash) && link.hash===(code?'#escuchar':location.hash)))
   if(avanzar!==true)audio.pause()
   guardar();actual=''
   if(!code || !names[Number(code)-1]){el('player').hidden=true;return}

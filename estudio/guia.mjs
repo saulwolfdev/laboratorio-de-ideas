@@ -9,7 +9,6 @@ if(cards.length!==70||examples.length!==70||cards.some(c=>c.some(v=>!v)))throw E
 writeFileSync('dist/guia.html',read('estudio/guia.html').replace('/*LESSONS*/[]',()=>JSON.stringify(cards).replaceAll('<','\\u003c')))
 function edit(name,fn){const p='dist/'+name+'.html';writeFileSync(p,fn(read(p)))}
 const map='<p class="study-links" style="line-height:1.9"><a href="/guia">Cómo estudiar</a> · <a href="/guia#1">70 fichas de teoría</a> · <a href="/guia#empleos">Buscar empleo →</a></p>'
-edit('index',s=>s.replace('<section id="teoria">',m=>m+map).replace(/<a href="#teoria">Teoría<\/a>/,'<a href="/guia">Guía</a><a href="#teoria">Teoría</a>'))
 for(const page of ['libro','volumen-3'])edit(page,s=>s.replace(/<a href="\/repaso\?audio=1#(\d+)">/g,(m,n)=>'<a href="/guia#'+n+'">Concepto y otro ejemplo</a> · '+m))
 for(const page of ['roadmap/trabajo','norte-tecnologico'])edit(page,s=>s.replace('</h1>','</h1>'+map))
 edit('repaso',s=>s.replace('</nav>','<a href="/guia">Guía</a><a href="/guia#empleos">Empleos</a></nav>'))

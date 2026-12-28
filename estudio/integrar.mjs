@@ -14,7 +14,6 @@ const hub='<p class="study-links" style="line-height:1.9"><a href="/repaso">Cont
 edit('libro',s=>s.replace(/<h1 id="c(\d+)-[^"]+">.*?<\/h1>/g,(m,n)=>m+panel(n)).replace(/<span id="capitulo-(\d+)"><\/span>/g,(m,n)=>(n>1?test(n-1):'')+m).replace('</main>',test(27)+'</main>'))
 edit('volumen-3',s=>s.replace(/(<article class="v3chapter" id="c(\d+)" hidden><h2>.*?<\/h2>)([\s\S]*?)<\/article>/g,(_,start,n,body)=>start+panel(n)+body+test(n)+'</article>'))
 edit('ampliaciones',s=>s.replace('</h1>','</h1>'+hub).replace(/(<section id="(a\d+)">[\s\S]*?<\/h2>)([\s\S]*?)<\/section>/g,(_,start,id,body)=>start+panel(id)+body+test(id)+'</section>'))
-edit('index',s=>s.replace(/<a href="\/roadmap\/fazt(?:\.html)?">Fazt<\/a>/,'<a href="/repaso">Repaso</a><a href="/repaso#videos">Videos</a>').replace('<section id="teoria">',m=>m+hub).replace('Frontend Product Engineering con IA y Design Engineering','AI Product Engineering con foco en frontend y diseño'))
 edit('roadmap/trabajo',s=>s.replace('Trabajo / Senior Frontend Product Engineer','Trabajo / AI Product Engineer · Frontend y diseño').replace('</h1>','</h1>'+hub).replaceAll('Escuchar texto','Voz del dispositivo').replace(/<article id="dia-\d+"[^>]*>[\s\S]*?<\/article>/g,m=>{
  const n=m.match(/#capitulo-(\d+)/)?.[1]
  return n?m.replace('</article>',test(n)+'</article>'):m

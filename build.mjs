@@ -128,8 +128,6 @@ for (const name of ['index','libro','norte-tecnologico','volumen-3','ampliacione
     const path='dist/'+archivo+'.html'
     writeFileSync(path,fn(readFileSync(path,'utf8')))
   }
-  editar('index',html=>html.replace('<section id="teoria">',m=>m+
-    '<a class="row" href="'+ruta+'"><b>+</b><div><strong>De la interfaz al agente · Fazt</strong><p>18 videos y dos simulaciones de pagos. Lectura en voz alta disponible.</p></div><span>Explorar →</span></a>'))
   editar('norte-tecnologico',html=>html.replace('<p><a href="#auditoria-2027">',m=>
     '<p><a href="'+ruta+'">De la interfaz al agente · 18 videos de Fazt y prácticas de producto →</a></p>\n'+m))
   const destinos=new Map()
