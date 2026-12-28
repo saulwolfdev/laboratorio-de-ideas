@@ -1,7 +1,38 @@
 [
- ["Fazt","Agent Skills · Auditar un botón","/roadmap/fazt#skills-button",[20,25]],
- ["Fazt Code","Seis herramientas de consola y skills · Pruebas","/roadmap/fazt#cli-button",[23,26]],
- ["Fazt","De Software Engineer a AI Engineer · Roadmap","/roadmap/fazt#ai-engineer",[7,8,9,16,18,23]],
+ [
+  "Fazt",
+  "Agent Skills · Auditar un botón",
+  "/roadmap/fazt#skills-button",
+  [
+   20,
+   25
+  ],
+  "_iVeYCRpH7w"
+ ],
+ [
+  "Fazt Code",
+  "Seis herramientas de consola y skills · Pruebas",
+  "/roadmap/fazt#cli-button",
+  [
+   23,
+   26
+  ],
+  "QGtAUgAs9U8"
+ ],
+ [
+  "Fazt",
+  "De Software Engineer a AI Engineer · Roadmap",
+  "/roadmap/fazt#ai-engineer",
+  [
+   7,
+   8,
+   9,
+   16,
+   18,
+   23
+  ],
+  "qLobAfve9b0"
+ ],
  [
   "BettaTech",
   "Frontend y solicitudes fuera de orden",
@@ -36,7 +67,8 @@
   [
    14,
    15
-  ]
+  ],
+  "_B4jGz0JEGE"
  ],
  [
   "BettaTech",
@@ -117,126 +149,141 @@
  ],
  [
   "Fazt",
-  "¿Para qué aprender a programar si Claude ya lo hace todo? ↗ · 0:00",
+  "¿Para qué aprender a programar si Claude ya lo hace todo?",
   "/roadmap/fazt#criterio",
   [
    43,
    65
-  ]
+  ],
+  "FGFVb1h3XHo"
  ],
  [
   "Fazt",
-  "¿Por qué todo el mundo habla de MCP? ↗ · 9:44",
+  "¿Por qué todo el mundo habla de MCP?",
   "/roadmap/fazt#arquitectura",
   [
    18,
    9
-  ]
+  ],
+  "_sq0vD11yx0"
  ],
  [
   "Fazt",
-  "Crea tu PRIMER MCP desde CERO (y conéctalo a ChatGPT) ↗ · 0:15",
+  "Crea tu PRIMER MCP desde CERO (y conéctalo a ChatGPT)",
   "/roadmap/fazt#servidor",
   [
    18,
    49
-  ]
+  ],
+  "fJctGvEvvms"
  ],
  [
   "Fazt",
-  "Cómo hacer un RAG real con Next.js, PG Vector y Open Router ↗ · 24:01",
+  "Cómo hacer un RAG real con Next.js, PG Vector y Open Router",
   "/roadmap/fazt#comprobantes",
   [
    8,
    57
-  ]
+  ],
+  "SEGFz734KS8"
  ],
  [
   "Fazt",
-  "CLI vs MCP: hice que Claude y Codex controlen mi app ↗ · 0:00",
+  "CLI vs MCP: hice que Claude y Codex controlen mi app",
   "/roadmap/fazt#interfaces",
   [
    48,
    51
-  ]
+  ],
+  "YEPJNXmmkw0"
  ],
  [
   "Fazt",
-  "Figma y código mediante MCP ",
+  "Figma y código con MCP · Design Engineering",
   "/roadmap/fazt#figma-react",
   [
+   25,
    40,
    49
-  ]
+  ],
+  "uZ6Nbwp8GtU"
  ],
  [
-  "Fazt",
-  "Formularios con shadcn/ui, Zod y React Hook Form ",
+  "Fazt Code",
+  "Formularios con shadcn/ui, Zod y React Hook Form",
   "/roadmap/fazt#formulario",
   [
    29,
    52
-  ]
+  ],
+  "wohOT8gE57o"
  ],
  [
-  "Fazt",
-  "React Query y Zustand en TypeScript ",
+  "Fazt Code",
+  "React Query y Zustand en TypeScript",
   "/roadmap/fazt#formulario",
   [
    32
-  ]
+  ],
+  "1Ytp_M3P6Xc"
  ],
  [
-  "Fazt",
-  "Pruebas por propiedades · 8:06 ",
+  "Fazt Code",
+  "Pruebas por propiedades",
   "/roadmap/fazt#pruebas",
   [
    60,
    61
-  ]
+  ],
+  "uZ1QVeKvo_0"
  ],
  [
-  "Fazt",
-  "Vitest y React Testing Library ",
+  "Fazt Code",
+  "Vitest y React Testing Library",
   "/roadmap/fazt#pruebas",
   [
    60
-  ]
+  ],
+  "Yocj2BB3AQU"
  ],
  [
-  "Fazt",
-  "Tareas en segundo plano · 6:59 ",
+  "Fazt Code",
+  "Tareas en segundo plano",
   "/roadmap/fazt#ux-agente",
   [
    55,
    17
-  ]
+  ],
+  "rt8GUnYmV3Y"
  ],
  [
-  "Fazt",
-  "¿Qué lugar conserva RAG? · 15:13 ",
+  "Fazt Code",
+  "¿Qué lugar conserva RAG?",
   "/roadmap/fazt#rag-mcp",
   [
    15,
    18
-  ]
+  ],
+  "mX1DJ2g3pL4"
  ],
  [
-  "Fazt",
-  "Aplicación completa con skills, CLI y pruebas ",
+  "Fazt Code",
+  "Aplicación completa con skills, CLI y pruebas",
   "/roadmap/fazt#portfolio",
   [
    48,
    70
-  ]
+  ],
+  "LII6pVyfFL4"
  ],
  [
   "Fazt",
-  "Qué mostrar en el portfolio · 9:28 ",
+  "Qué mostrar en el portfolio",
   "/roadmap/fazt#portfolio",
   [
    67,
    69
-  ]
+  ],
+  "iWWufbHEs8k"
  ]
 ]

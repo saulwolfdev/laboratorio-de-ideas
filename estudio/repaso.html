@@ -81,8 +81,8 @@ function lesson(id){
  quiz()
 }
 function library(){
- root.innerHTML='<small>AI PRODUCT ENGINEER</small><h1>Videos complementarios</h1><p><a href="/roadmap/fazt">Guía de Fazt</a> · <a href="/roadmap/videos-ia">Guía de varios canales</a></p><p>Cada referencia abre su guía con el video y la práctica. Los capítulos enlazan lectura, MP3 y examen.</p><select aria-label="Canal"><option value="">Todos los canales</option>'+join([...new Set(videos.map(v=>v[0]))],v=>'<option>'+v+'</option>')+'</select><div id="videos"></div>'
- const update=()=>$('#videos').innerHTML=join(videos.filter(v=>!$('select').value||v[0]===$('select').value),v=>'<section><small>'+v[0]+'</small><a href="'+v[2]+'">'+v[1]+' →</a>'+join(v[3],n=>'<a href="#'+n+'">'+n+' · '+banco[n][0]+'</a>')+'</section>')
+ root.innerHTML='<small>AI PRODUCT ENGINEER</small><h1>Videos complementarios</h1><p><a href="/roadmap/fazt">Guía de Fazt</a> · <a href="/roadmap/videos-ia">Guía de varios canales</a></p><p>En Fazt y Fazt Code podés abrir el video completo desde el inicio o entrar a la práctica por separado. Los capítulos enlazan lectura, MP3 y examen.</p><select aria-label="Canal"><option value="">Todos los canales</option>'+join([...new Set(videos.map(v=>v[0]))],v=>'<option>'+v+'</option>')+'</select><div id="videos"></div>'
+ const update=()=>$('#videos').innerHTML=join(videos.filter(v=>!$('select').value||v[0]===$('select').value),v=>'<section><small>'+v[0]+'</small>'+(v[4]?'<h2>'+v[1]+'</h2><a href="https://www.youtube.com/watch?v='+v[4]+'">▶ Video completo en YouTube ↗</a><a href="'+v[2]+'">Minutos y práctica del Laboratorio →</a>':'<a href="'+v[2]+'">'+v[1]+' →</a>')+join(v[3],n=>'<a href="#'+n+'">'+n+' · '+banco[n][0]+'</a>')+'</section>')
  $('select').onchange=update;update()
 }
 function workshop(){
