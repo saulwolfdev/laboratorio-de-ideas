@@ -520,3 +520,30 @@ for(let i=0;i<86;i++){
   path.setAttribute('d',d)
   el('art').append(path)
 }
+
+;(()=>{
+ const home=()=> {
+  const ids=['teoria','ejemplos','practica','escuchar']
+  const hash=location.hash.slice(1)
+  const target=document.getElementById(hash)
+  const picked=/^sesion-/.test(hash)?'escuchar':target?.closest('section')?.id
+  ids.forEach(id=>document.getElementById(id).hidden=id!==picked)
+  document.getElementById('libraryBack').hidden=!picked
+  if(target&&picked)target.scrollIntoView()
+  if(/^sesion-/.test(hash))el('player').scrollIntoView()
+  try{
+   const titles=['Definí el problema','Modelá el stock','Construí el selector','Conectá Figma y React','Controlá la espera','Probá y corregí','Defendé tu caso']
+   const done=titles.map((_,i)=>localStorage.getItem('trabajo-v1:dia-'+(i+1))==='1')
+   const next=done.indexOf(false),count=done.filter(Boolean).length
+   if(count){
+    el('weekStart').textContent=next<0?'Revisar mis entregas →':'Retomar el día '+(next+1)+' →'
+    el('weekTask').textContent=next<0?'Completaste la semana':'Día '+(next+1)+' · '+titles[next]
+    el('weekNote').textContent=count+' de 7 entregas guardadas en este navegador.'
+   }
+  }catch{}
+ }
+ home()
+ window.addEventListener('hashchange',home)
+ window.addEventListener('pageshow',home)
+ window.addEventListener('storage',home)
+})()

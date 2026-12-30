@@ -30,7 +30,7 @@ export function Trabajo(){
  return <section id="trabajo">
  <small>PRIMER TICKET / GIRA</small><h2>Del botón a una tarjeta de producto</h2>
  <p>Imaginá tu primer día en un equipo. Te piden un “+” en la tarjeta de Brahma. Antes de abrir el editor contestá una pregunta. ¿Sumás una botella o un pack? En GIRA, PackSelector elige la presentación y Stepper cambia la cantidad de packs. Mezclarlos cambiaría el precio que ve la persona.</p>
- <p><a href="#mesa">Probar ahora</a> · <a href="#destino">Dónde pegar el prompt</a> · <a href="#empleo">Ruta de 14 a 90 días</a></p>
+ <p><a href="#mesa">Probar ahora</a> · <a href="#destino">Dónde pegar el prompt</a> · <a href="#empleo">Ampliaciones opcionales</a></p>
  <h3 id="mesa">1. Ensayá el cambio</h3>
  <p>Dejá seis botellas disponibles y tocá + dos veces. Cada pack cuesta $18.000. Dos packs suman $36.000, aunque el pack promocional x6 del catálogo cueste $34.000. Ahora bajá a cinco botellas y probá restar. Esta política de recuperación es una propuesta del ejercicio.</p>
  <div className="split"><div>
@@ -60,8 +60,8 @@ export function Trabajo(){
  <details><summary>LLM, contexto, embeddings y MCP en este ticket</summary><p>El LLM interpreta el pedido. El contexto incluye el catálogo, las reglas de precio, las variables y ejemplos correctos. MCP es un protocolo que permite a un cliente consultar o ejecutar herramientas disponibles, con los permisos que tenga. La escritura en Figma depende de la conexión concreta.</p>
  <p>Un embedding es un vector aprendido que permite buscar textos relacionados. “Sumar otra caja” puede acercarte tanto al selector de presentación como al contador del carrito. Filtrá primero por producto, versión y permisos. Después revisá el código recuperado. Si incorporás esos fragmentos al pedido para generar una respuesta, estás usando RAG. Con dos archivos conocidos, adjuntalos directamente.</p>
  <p>Prueba mental. Si la búsqueda devuelve el módulo de pagos de Fraternity, descartalo aunque el puntaje sea alto. Si devuelve dos precios, comprobá el SKU antes de elegir. La similitud no autoriza una decisión comercial.</p></details>
- <h3 id="empleo">Ruta laboral · 14, 21, 30 y 90 días</h3>
- {ruta.map(([t,accion,evidencia],i)=><details key={t} open={i===0}><summary>{t}</summary><p>{accion}</p><b>Entrega</b><p>{evidencia}</p></details>)}
+ <h3 id="empleo">Para profundizar después de la semana laboral</h3>
+ {ruta.map(([t,accion,evidencia])=><details key={t} ><summary>{t}</summary><p>{accion}</p><b>Entrega</b><p>{evidencia}</p></details>)}
  <p>Usá <a href="https://minimals.cc/auth/amplify/sign-in?returnTo=%2Fdashboard">Minimal</a> y su <a href="https://www.figma.com/design/WadcoP3CSejUDj7YZc87xj/-Preview--Minimal-Web.v7.3.0?node-id=4029-142419">referencia en Figma</a> para comparar jerarquía, densidad, foco, errores y recuperación. Mantené los tokens de GIRA. No incluyas credenciales en prompts ni archivos.</p>
  </section>
 }
