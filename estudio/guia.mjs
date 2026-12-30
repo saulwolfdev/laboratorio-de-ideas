@@ -1,9 +1,11 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 const read=p=>readFileSync(p,'utf8')
 const examples=read('estudio/transferencia.txt').trim().split(/\r?\n/)
+const tasks=read('volumen-3/web/experimentos.txt').trim().split(/\r?\n/).map(line=>line.split('|'))
+if(tasks.length!==43||tasks.some(([id,name,task,check],i)=>Number(id)!==28+i||!name||!task||!check))throw Error('Revisar prácticas del volumen III')
 const cards=read('estudio/banco.txt').trim().split(/\r?\n/).slice(0,70).map((row,i)=>{
- const [title,idea]=row.split('|')
- return [i===26?'Decisiones de producto y evidencia':title,idea,examples[i]]
+ const [title,idea,,,,,action]=row.split('|')
+ return [i===26?'Decisiones de producto y evidencia':title,idea,examples[i],action,...(i>=27?tasks[i-27].slice(1):[])]
 })
 if(cards.length!==70||examples.length!==70||cards.some(c=>c.some(v=>!v)))throw Error('Faltan fichas de teoría')
 writeFileSync('dist/guia.html',read('estudio/guia.html').replace('/*LESSONS*/[]',()=>JSON.stringify(cards).replaceAll('<','\\u003c')))

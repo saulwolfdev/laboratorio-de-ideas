@@ -192,3 +192,54 @@ html.dark{--ink:#f2f3f8;--blue:#98adff;--line:#343947;--muted:#b4baca;--panel:#1
 #inicio .study-start a:has([hidden]){display:block}
 @media(min-width:950px){#inicio .study-start{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:701px) and (max-width:949px){#inicio .study-start{grid-template-columns:1fr 1fr}}
+
+/* Índices de estudio */
+#inicio .mast{display:flex;align-items:center;justify-content:space-between;margin:24px 0 32px}
+#inicio .mast h1{margin:10px 0 0}
+#inicio .mast #art{position:static;width:22%;max-height:150px}
+.shelves,.directory,#plan{display:grid;gap:24px;margin:22px 0 38px}
+.shelves{grid-template-columns:repeat(3,1fr)}
+.shelves article{display:flex;flex-direction:column;padding:21px;border:1px solid var(--line);border-radius:14px}
+.shelves h3,.directory h3{font-size:22px;line-height:1.18;letter-spacing:-.035em;margin:10px 0 18px}
+.shelves article div,.periods{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.shelves a,.periods a{font-weight:bold;font-size:15px;color:var(--blue);border:1px solid var(--line);padding:9px 16px;border-radius:8px;text-align:center}
+.shelves a{flex:1}
+.shelves a:first-child,.periods a:hover,.shelves a:hover{background:var(--blue);color:#fff}
+.shelves a:first-child:hover{background:#1839c4}
+.directory{grid-template-columns:repeat(4,1fr)}
+.directory>div{border-top:2px solid var(--ink);padding-top:6px}
+.directory h3{margin-bottom:8px}
+.directory a{display:block;padding:6px 0;color:var(--blue);font-weight:600}
+.directory a:hover,.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
+#inicio #plan{grid-template-columns:1fr 1fr;padding:32px 0;margin:30px 0 55px;border-block:1px solid var(--line)}
+.periods,#inicio #weekSummary{margin-top:14px}
+#inicio #weekSummary{margin-bottom:12px}
+#inicio #ejemplos h2{margin-bottom:14px}
+#inicio #escuchar .work-links{margin:24px 0}
+.top nav a:first-child{background:none}
+@media(max-width:950px){
+.shelves,.directory{gap:12px}
+.shelves article{padding:15px}
+.shelves a,.periods a{padding:10px}
+.directory,#inicio #plan{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+#inicio .mast #art{display:none}
+#inicio .mast small{font-size:10px;letter-spacing:.045em}
+#inicio .mast h1{font-size:clamp(30px,9.6vw,50px)}
+#inicio .mast{margin:22px 0 26px}
+#inicio #plan,.shelves{grid-template-columns:1fr;gap:12px}
+#inicio #plan{gap:26px}
+.shelves{margin:14px 0 26px}
+.shelves article{padding:12px 14px}
+.shelves h3{font-size:18px;margin:4px 0 12px}
+.shelves small{font-size:11px}
+.directory{gap:24px 14px}
+.directory h3{font-size:20px}
+.directory a{font-size:15px;line-height:1.35;padding:10px 0}
+.top nav{white-space:normal}
+.top nav a{line-height:1.3}
+#inicio .heading{padding-bottom:10px}
+#inicio .heading a{font-size:13px}
+}
+@media(max-width:380px){.top nav{font-size:12px;grid-template-columns:repeat(4,minmax(0,1fr))}.top nav a{overflow-wrap:anywhere}}

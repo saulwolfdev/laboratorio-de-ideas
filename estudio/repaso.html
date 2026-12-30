@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:950px;padding:22px clamp(15px,4vw,40px) 130px;background:#0b1724;color:#f1f6fe;font:17px/1.55 system-ui,sans-serif}a{color:#91ead4;text-underline-offset:4px}nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}nav{justify-content:space-between;font-size:15px}small{color:#9eedda;font:600 13px monospace;letter-spacing:.04em}h1,h2,h3{line-height:1.16;letter-spacing:-.03em}h1{font-size:clamp(30px,5vw,48px);margin:14px 0}main{margin:30px 0}p{color:#ceddeb}section,details,.card{padding:18px;border:1px solid #345069;border-radius:14px;background:#112538;margin:15px 0}button,.btn,select,input{max-width:100%;min-height:46px;font:inherit;background:#1b3549;color:white;padding:10px 14px;border:1px solid #506a80;border-radius:10px;cursor:pointer;text-decoration:none}button:hover,a:hover,:focus-visible{outline:2px solid #ffc274;outline-offset:2px}.cta,.good{background:#8ae8ce;color:#09212d;font-weight:650}.bad{background:#ffce9a;color:#261904}button:disabled{cursor:default}summary{cursor:pointer;font-weight:600}.answer{display:block;width:100%;text-align:left;margin:10px 0}audio{width:100%}progress{width:100%;accent-color:#8ae8ce}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;padding:14px 2px;border-top:1px solid #345069}.item span{font-size:14px;color:#dee6f3}#msg{color:#ffd190}input[type=search]{width:100%}h2{font-size:24px}#feedback:empty{display:none}#feedback{padding:14px;border-left:4px solid #9eedda}details p{margin:9px 0}section h2{margin-top:5px}#videos a{display:block;margin:10px 0}li{margin:8px 0}
 </style></head>
-<body><nav><a href="/">← Laboratorio de Ideas</a><a href="/repaso">Autoevaluación</a><a href="/roadmap/trabajo">Trabajo</a><a href="/repaso#videos">Videos</a><a href="/labs/">Labs</a></nav>
+<body><nav><a href="/">← Laboratorio de Ideas</a><a href="/repaso#general">Repaso general</a><a href="/repaso">Autoevaluación</a><a href="/roadmap/trabajo">Trabajo</a><a href="/repaso#videos">Videos</a><a href="/labs/">Labs</a></nav>
 <p id="msg" role="status"></p><main></main>
 <script>
 const banco=/*BANCO*/null
@@ -22,6 +22,21 @@ const url=id=>String(id).startsWith('a')?'/ampliaciones#a'+num(id):(num(id)<28?'
 const status=id=>state[id]?.a?.length===2?state[id].a.every(x=>x===0)?'2/2 · resuelto':'Repasar · '+state[id].a.filter(x=>x===0).length+'/2':state[id]?'Continuar':'Empezar'
 const link=id=>'<a class="item" href="#'+id+'">'+label(id)+' · '+banco[id][0]+'<span>'+status(id)+'</span></a>'
 const join=(arr,fn)=>arr.map(fn).join('')
+function general(){
+ const groups=['I · Fundamentos de inteligencia artificial','II · Ingeniería de aplicaciones con IA','III · Frontend Product Engineering con IA','Ampliaciones']
+ const cuts=[0,12,27,70,79]
+ root.innerHTML='<small>70 CAPÍTULOS · 9 AMPLIACIONES</small><h1>Repaso general</h1><p>Recorré las ideas principales y elegí qué tema profundizar.</p><input type="search" placeholder="Buscar por tema o número" aria-label="Buscar en el repaso"><div id="overview"></div>'
+ const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+ const filter=()=>{
+  const q=normalize($('input').value.trim())
+  $('#overview').innerHTML=groups.map((title,i)=>{
+   const rows=ids.slice(cuts[i],cuts[i+1]).filter(id=>normalize(label(id)+' '+banco[id].slice(0,2).join(' ')).includes(q))
+   return rows.length?'<h2>'+title+'</h2>'+join(rows,id=>'<section><small>'+label(id)+'</small><h3>'+banco[id][0]+'</h3><p>'+banco[id][1]+'</p><div class="row"><a href="'+url(id)+'">Leer capítulo</a><a href="/repaso?audio=1#'+id+'">Escuchar</a>'+(i<3?'<a href="/guia#'+id+'">Ver ejemplo</a>':'')+'<a href="/repaso#'+id+'">Evaluarme</a></div></section>'):''
+  }).join('')||'<p>Sin coincidencias. Probá con otro tema.</p>'
+ }
+ $('input').oninput=filter
+ filter()
+}
 function home(){
  const pending=ids.filter(k=>state[k]&&status(k)[0]!=='2').sort((a,b)=>state[b].time-state[a].time)
  const practiceCount=ids.filter(k=>state[k]?.practiced).length
@@ -30,7 +45,7 @@ function home(){
  const day=dias.slice(0,limit).findIndex((_,i)=>get('trabajo-v1:dia-'+(i+1))!=='1')
  const order=[...new Set([...(day>=0?[dias[day]]:[]),65,52,55,39,48,17,23,70,...ids.map(String)].map(String))]
  const k=pending[0]||order.find(id=>status(id)[0]!=='2')
- root.innerHTML='<small>AI PRODUCT ENGINEER · REPASO</small><h1>¿Qué podés resolver hoy?</h1><p>Leé o escuchá un capítulo. Respondé dos preguntas y aplicá la idea en una tarea de producto.</p><section><small>'+done+' / '+ids.length+' CON DOS ACIERTOS · ' + practiceCount + ' PRÁCTICAS HECHAS</small><progress max="'+ids.length+'" value="'+done+'"></progress>'+(k?'<h2>'+label(k)+' · '+banco[k][0]+'</h2><a class="btn cta" href="#'+k+'">'+status(k)+' →</a>':'Repaso completo')+'<p><a href="/roadmap/trabajo?dias='+limit+'#'+(day>=0?'dia-'+(day+1):'plazo')+'">'+(day>=0?'Tarea pendiente · día '+(day+1)+' de '+limit:'Revisar el plan de trabajo')+'</a></p></section><p>El progreso se guarda en este navegador. El plan de trabajo y la autoevaluación se completan por separado.</p>'+(pending.length?'<details><summary>En curso o para repasar ('+pending.length+')</summary>'+join(pending,link)+'</details>':'')+'<p><a href="#taller">Taller · Diseño, código y revisión con agentes</a> · <a href="/escenas">Siete escenas</a> · <a href="/norte-tecnologico">Competencias</a></p><h2>Los tres volúmenes y sus ampliaciones</h2><input type="search" placeholder="Buscar tema o capítulo" aria-label="Buscar capítulo"><div id="list"></div>'
+ root.innerHTML='<small>AI PRODUCT ENGINEER · REPASO</small><h1>Autoevaluación</h1><p>Leé o escuchá un capítulo. Respondé dos preguntas y aplicá la idea en una tarea de producto.</p><section><small>'+done+' / '+ids.length+' CON DOS ACIERTOS · ' + practiceCount + ' PRÁCTICAS HECHAS</small><progress max="'+ids.length+'" value="'+done+'"></progress>'+(k?'<h2>'+label(k)+' · '+banco[k][0]+'</h2><a class="btn cta" href="#'+k+'">'+status(k)+' →</a>':'Repaso completo')+'<p><a href="/roadmap/trabajo?dias='+limit+'#'+(day>=0?'dia-'+(day+1):'plazo')+'">'+(day>=0?'Tarea pendiente · día '+(day+1)+' de '+limit:'Revisar el plan de trabajo')+'</a></p></section><p>El progreso se guarda en este navegador. El plan de trabajo y la autoevaluación se completan por separado.</p>'+(pending.length?'<details><summary>En curso o para repasar ('+pending.length+')</summary>'+join(pending,link)+'</details>':'')+'<p><a href="#taller">Taller · Diseño, código y revisión con agentes</a> · <a href="/escenas">Siete escenas</a> · <a href="/norte-tecnologico">Competencias</a></p><h2>Los tres volúmenes y sus ampliaciones</h2><input type="search" placeholder="Buscar tema o capítulo" aria-label="Buscar capítulo"><div id="list"></div>'
  const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
  const update=()=>$('#list').innerHTML=join(ids.filter(id=>norm(label(id)+' '+banco[id].join(' ')).includes(norm($('input').value))),link)||'Sin coincidencias'
  $('input').oninput=update;update()
@@ -92,6 +107,7 @@ function render(){
  const hash=location.hash.slice(1)
  const old=$('audio');if(old){old.pause();old.ontimeupdate=null}
  if(ids.includes(hash))lesson(hash)
+ else if(hash==='general')general()
  else if(hash==='videos')library()
  else if(hash==='taller')workshop()
  else home()

@@ -523,14 +523,7 @@ for(let i=0;i<86;i++){
 
 ;(()=>{
  const home=()=> {
-  const ids=['teoria','ejemplos','practica','escuchar']
-  const hash=location.hash.slice(1)
-  const target=document.getElementById(hash)
-  const picked=/^sesion-/.test(hash)?'escuchar':target?.closest('section')?.id
-  ids.forEach(id=>document.getElementById(id).hidden=id!==picked)
-  document.getElementById('libraryBack').hidden=!picked
-  if(target&&picked)target.scrollIntoView()
-  if(/^sesion-/.test(hash))el('player').scrollIntoView()
+  if(/^#sesion-/.test(location.hash))el('player').scrollIntoView()
   try{
    const titles=['Definí el problema','Modelá el stock','Construí el selector','Conectá Figma y React','Controlá la espera','Probá y corregí','Defendé tu caso']
    const done=titles.map((_,i)=>localStorage.getItem('trabajo-v1:dia-'+(i+1))==='1')
