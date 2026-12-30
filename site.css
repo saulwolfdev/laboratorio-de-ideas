@@ -243,3 +243,7 @@ html.dark{--ink:#f2f3f8;--blue:#98adff;--line:#343947;--muted:#b4baca;--panel:#1
 #inicio .heading a{font-size:13px}
 }
 @media(max-width:380px){.top nav{font-size:12px;grid-template-columns:repeat(4,minmax(0,1fr))}.top nav a{overflow-wrap:anywhere}}
+
+.dark .shelves a:first-child,.dark .shelves a:hover,.dark .periods a:hover{background:#98adff;color:#0b1535}
+.dark .shelves a:first-child:hover{background:#b9c8ff}
+@media(max-width:600px){.top nav{grid-template-columns:0.85fr 1fr 1.05fr 1fr}.top nav a{min-height:34px;display:grid;place-items:center}}
