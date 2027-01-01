@@ -1,5 +1,7 @@
 # Norte Tecnológico 2027
 
+[Investigación complementaria · Automatización de Design Engineering con IA](https://laboratorio-de-ideas.netlify.app/roadmap/design-engineering-ia.html)
+
 [Trabajo · 7, 15, 20 o 30 días](https://laboratorio-de-ideas.netlify.app/roadmap/trabajo) · [Stack](#stack-de-trabajo) · [Figma a React](https://laboratorio-de-ideas.netlify.app/roadmap/trabajo#ticket) · [Escuchar el plan](https://laboratorio-de-ideas.netlify.app/roadmap/trabajo#auto) · [Fazt](https://laboratorio-de-ideas.netlify.app/roadmap/fazt)
 
 Trabajo conecta cada jornada con una entrega, una prueba y los capítulos necesarios. Labs propone decisiones de producto y experimentos. Práctica reúne código y pruebas reproducibles. La ruta se basa en competencias. Las fuentes laborales se consultan en el apartado de mercado.

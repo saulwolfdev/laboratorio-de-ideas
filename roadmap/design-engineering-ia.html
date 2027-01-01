@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design Engineering con IA · Laboratorio de ideas</title>
+<script src="/theme.js"></script><script defer src="/roadmap/lectura-comun.js"></script>
+<style>
+*{box-sizing:border-box}
+html{--bg:#f6f7fb;--paper:#fff;--ink:#1a2c4c;--muted:#4c607d;--link:#304cc2;--edge:#d6dfea;--soft:#e9efff;scroll-padding-top:18px;scroll-padding-bottom:94px}
+html.dark{--bg:#101722;--paper:#182337;--ink:#f1f5ff;--muted:#b2c5de;--link:#a6c3ff;--edge:#374864;--soft:#203354}
+body{margin:auto;width:min(1100px,92%);background:var(--bg);color:var(--ink);font:17px/1.65 system-ui;padding-bottom:120px}
+a{color:var(--link);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+header,nav,.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;padding:21px 0;border-bottom:1px solid var(--edge)}
+button,nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font:600 15px system-ui;cursor:pointer;background:var(--paper);color:var(--link);border:1px solid var(--edge);border-radius:12px;padding:10px 14px;text-decoration:none}
+button:hover,nav a:hover{background:var(--soft)}
+.hero{padding:34px 0 18px}h1,h2,h3{line-height:1.12;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(37px,6vw,64px);margin:14px 0;max-width:18ch}h2{font-size:clamp(27px,4vw,38px);margin:0 0 18px}h3{font-size:22px;margin:24px 0 10px}p{max-width:75ch}small,.eyebrow{font:600 13px/1.5 ui-monospace,monospace;color:var(--muted)}nav{margin-bottom:24px}
+section{background:var(--paper);padding:clamp(18px,3vw,34px);border:1px solid var(--edge);border-radius:21px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid>*{min-width:0}.panel{border:1px solid var(--edge);padding:18px;border-radius:15px;background:var(--bg)}.panel h3{margin-top:0}
+.flow{display:grid;gap:8px;text-align:center;justify-items:stretch;margin:18px 0}.node{border:1px solid var(--edge);background:var(--soft);border-radius:12px;padding:12px;font-weight:600}.arrow{line-height:1;color:var(--muted);font-size:23px}.sub{display:block;font-size:.85rem;font-weight:400;color:var(--muted)}
+.callout{border-left:4px solid var(--link);padding:12px 18px;background:var(--soft);border-radius:0 12px 12px 0}
+.table{overflow:auto;border:1px solid var(--edge);border-radius:12px;margin:18px 0}table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--edge)}th{background:var(--soft)}tr:last-child td{border-bottom:0}
+pre{overflow:auto;background:var(--bg);border:1px solid var(--edge);padding:16px;border-radius:12px;font:14px/1.6 ui-monospace,monospace;tab-size:2}code{font-family:ui-monospace,monospace;font-size:.9em;overflow-wrap:anywhere}pre code{font-size:inherit;overflow-wrap:normal}li{margin:8px 0}details{border:1px solid var(--edge);padding:12px 16px;border-radius:12px;margin:12px 0}summary{font-weight:650;cursor:pointer}footer{color:var(--muted);padding:18px 0}
+.score{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:8px 16px;align-items:center}.score label{display:contents}.score select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:8px;padding:7px;min-width:0}.score output{font-weight:750;color:var(--link);font-size:1.4rem}
+@media(max-width:700px){body{font-size:16px}.grid{grid-template-columns:1fr}header{align-items:flex-start}.hero{padding-top:22px}nav a{padding:8px 10px}.score{grid-template-columns:minmax(0,1fr) 70px}}
+</style></head><body>
+<header><a href="/">← Laboratorio de ideas</a><div class="row"><a href="/norte-tecnologico">Norte 2027</a><a href="/volumen-3">Volumen III</a><button type="button" data-theme-toggle>Tema ◐</button></div></header>
+<main>
+<div class="hero"><small>INVESTIGACIÓN COMPLEMENTARIA · DESIGN ENGINEERING</small><h1>Automatizar el diseño sin perder el criterio visual.</h1><p>¿Puede un agente construir sistemas de diseño de alta fidelidad y componer pantallas tanto en Figma como en código? ¿Cuándo aporta valor el MCP y cuándo solamente agrega una etapa? Una investigación para Frontend Product Engineers con experiencia en UX/UI, no un curso introductorio ni una obligación de infraestructura.</p><p><strong>Lectura y práctica:</strong> recorré la investigación, elegí un caso y reuní evidencia comparativa. La práctica propuesta dura 60–90 minutos por iteración; no requiere modificar ninguna aplicación real.</p></div>
+<nav aria-label="Índice de la investigación"><a href="#pregunta">La pregunta</a><a href="#mcp">MCP</a><a href="#modelos">Dos workflows</a><a href="#contrato">Contrato</a><a href="#automatizacion">Automatización</a><a href="#evaluacion">Evaluar calidad</a><a href="#laboratorio">Práctica</a><a href="#entrevista">Entrevista</a><a href="#referencias">Referencias</a></nav>
+
+<section id="pregunta"><h2>1. Del handoff a un sistema de producción</h2>
+<p>El problema histórico no era que el diseñador no supiera elegir un espaciado, sino que esa decisión vivía separada del producto ejecutable. Primero se entregaban imágenes; después aparecieron herramientas de inspección, bibliotecas visuales, variables y Dev Mode. El agente puede ahora consultar esa información mediante un protocolo en vez de recibir una lista manual de medidas. Es una mejora de interoperabilidad, no una garantía de diseño ni de arquitectura.</p>
+<div class="flow" role="img" aria-label="Evolución: entrega de imagen, inspección de propiedades, sistema de diseño, agente con acceso al sistema y composición sobre componentes."><div class="node">Imagen y especificación manual<span class="sub">Interpretar y reconstruir</span></div><div class="arrow" aria-hidden="true">↓</div><div class="node">Figma y handoff estructurado<span class="sub">Consultar capas, variables, medidas y componentes</span></div><div class="arrow" aria-hidden="true">↓</div><div class="node">Agente con contexto y acceso a herramientas<span class="sub">Reutilizar y verificar, no copiar píxeles</span></div><div class="arrow" aria-hidden="true">↓</div><div class="node">Diseño y código como representaciones coordinadas<span class="sub">Componer sobre el sistema, validar el resultado</span></div></div>
+<p>La evolución no obliga a sustituir una etapa por otra. Si el producto ya está implementado y se puede experimentar en el navegador, reconstruirlo en Figma solo para devolverlo al código es una hipótesis de escaso valor. Si una empresa ya tiene un equipo de diseño, bibliotecas e instancias allí, aprovechar esa inversión es razonable. El diferencial profesional es reducir operaciones repetitivas en ambos escenarios, no declarar obsoleta una herramienta universalmente.</p>
+<p class="callout"><strong>Hipótesis a probar:</strong> cuando el costo de iterar en código y validar visualmente cae, el handoff deja de ser una etapa obligatoria. Sin embargo, la calidad óptica, la editabilidad y el trabajo colaborativo pueden justificar un lienzo visual. No se ha demostrado que una herramienta de IA iguale siempre el criterio de un diseñador senior.</p>
+<p>Continuidad: <a href="/volumen-3#capitulo-35">35 · Del signo a la interacción</a> y <a href="/volumen-3#capitulo-40">40 · Figma y código</a>.</p>
+</section>
+
+<section id="mcp"><h2>2. Qué resuelve MCP y qué no resuelve</h2>
+<p>MCP (Model Context Protocol) es una interfaz entre clientes de IA y herramientas o fuentes de contexto. La conexión por sí sola no crea un design system, no traduce reglas de negocio ni garantiza una implementación mantenible. En Figma, una consulta como <code>get_design_context</code> proporciona una representación estructurada de una selección; su salida puede parecer React y Tailwind, pero es contexto para el agente, no el componente final de producción. También pueden obtenerse capturas, variables y metadatos. Los datos concretos dependen de la selección y de las herramientas disponibles.</p>
+<div class="table" tabindex="0" role="region" aria-label="Responsabilidades de las herramientas"><table><thead><tr><th>Elemento</th><th>Responsabilidad</th><th>No garantiza</th></tr></thead><tbody>
+<tr><td>Figma MCP</td><td>Contexto del diseño y, en configuraciones compatibles, acciones de escritura nativa.</td><td>Calidad del código ni fidelidad final.</td></tr>
+<tr><td>Code Connect</td><td>Correspondencias declaradas entre piezas de Figma y componentes/ejemplos reales.</td><td>Sincronización bidireccional automática o implementación de comportamientos.</td></tr>
+<tr><td>Storybook</td><td>Catálogo ejecutable, historias, documentación y escenarios reproducibles.</td><td>Convertir las capas de Figma en componentes funcionales por sí solo.</td></tr>
+<tr><td>Storybook MCP o skills/CLI</td><td>Permitir al agente familiarizarse con el catálogo y ejecutar procedimientos admitidos.</td><td>Que el agente reutilice la pieza correcta sin reglas ni revisión.</td></tr>
+<tr><td>Agente</td><td>Elegir, adaptar, componer, escribir y validar usando el repositorio.</td><td>Buen gusto automático ni ausencia de errores.</td></tr>
+</tbody></table></div>
+<p>Storybook no es un traductor de Figma: se programa el componente en React u otro framework y Storybook lo ejecuta en situaciones definidas. Un agente puede escribir ese código, pero el resultado tiene que entrar en la arquitectura. El enlace Figma–Storybook sirve para relacionar diseño y representación funcional. Si ya existen componentes, lo preferible es que el agente los importe y componga, no que genere nuevos divs con estilos arbitrarios.</p>
+<p>El servidor oficial de Storybook se puede habilitar mediante <code>npx storybook add @storybook/addon-mcp</code> en una versión compatible. Habitualmente se expone junto con el servidor de desarrollo; su documentación también recomienda usar skills y CLI cuando basta con eso. No es necesario implementar un nuevo servidor. El MCP remoto de Figma documenta también escritura nativa (frames, componentes, variables y auto layout), sujeta a cliente, acceso y capacidades del entorno. Verificá las condiciones de tu cuenta y la disponibilidad antes de planificar una automatización. No se presupone una suscripción ni acceso de escritura.</p>
+<p>Continuidad: <a href="/volumen-3#capitulo-39">39 · Storybook</a>, <a href="/volumen-3#capitulo-40">40 · Figma y código</a> y <a href="/volumen-3#capitulo-49">49 · MCP</a>.</p>
+</section>
+
+<section id="modelos"><h2>3. Dos workflows, una competencia profesional</h2>
+<div class="grid"><div class="panel"><h3>Proyecto personal · Wolf Night App</h3><p>Restricción real: llegar a un MVP sin pagar ni mantener herramientas adicionales. Los prototipos HTML ya existen. No retroceder para recrearlos.</p><div class="flow"><div class="node">Pantallas y referencias aprobadas</div><div class="arrow" aria-hidden="true">↓</div><div class="node">Inventario de CSS y patrones reales</div><div class="arrow" aria-hidden="true">↓</div><div class="node">Showcase HTML + tokens</div><div class="arrow" aria-hidden="true">↓</div><div class="node">Prototipo full HTML · validar en navegador</div><div class="arrow" aria-hidden="true">↓</div><div class="node">Migración a React/Next cuando convenga</div></div><p>Codex revisa y refina el diseño, compone pantallas y propone abstraer únicamente lo repetido. Las imágenes, textos, estados y reglas aprobadas permanecen como referencias. Figma, Storybook y MCP propio no son prerrequisitos. No se instruye modificar el proyecto.</p></div>
+<div class="panel"><h3>Entorno empresarial · Búsqueda laboral</h3><p>Restricción real: coexistir con diseño, ingeniería, producto y QA. Partir del sistema que ya existe, sin imponer una migración total.</p><div class="flow"><div class="node">Inventario Figma + repositorio + catálogo</div><div class="arrow" aria-hidden="true">↓</div><div class="node">Contrato de diseño y mapeos aprobados</div><div class="arrow" aria-hidden="true">↓</div><div class="node">Agente · componer piezas existentes</div><div class="arrow" aria-hidden="true">↓</div><div class="node">Figma editable + React / Storybook</div><div class="arrow" aria-hidden="true">↓</div><div class="node">Validación visual, accesibilidad y comportamiento</div></div><p>Figma puede ser el espacio de exploración y aprobación, React el comportamiento ejecutable y Storybook la publicación de casos. El agente puede trabajar en ambos sentidos mediante mapeos, reglas y acciones autorizadas.</p></div></div>
+<p>Propuesta: no exigir a los dos contextos las mismas herramientas. El conocimiento transferible es construir una fuente de verdad verificable, delegar composición y automatizar revisiones, conservando el control visual humano.</p>
+</section>
+
+<section id="contrato"><h2>4. Un contrato de diseño, no dos sistemas que compiten</h2>
+<p>El contrato es una especificación compartida que describe decisiones de diseño, el API público de componentes y condiciones de aceptación. No tiene que ser una base de datos ni un estándar inventado: puede ser CSS, TypeScript, documentación o un manifiesto JSON con identificadores estables. Separá las propiedades que un diseñador puede variar de las que corresponden al dominio comercial. El código aprobado sigue siendo autoridad del comportamiento; el diseño aprobado lo es de las decisiones visuales según el acuerdo del equipo.</p>
+<div class="flow" role="img" aria-label="Contrato compartido con tokens, reglas y componentes; mapeo al diseño editable en Figma y al componente ejecutable en React con Storybook; validación de ambos."><div class="node">Contrato versionado<span class="sub">Tokens semánticos · jerarquía visual · API y comportamiento · criterios</span></div><div class="arrow" aria-hidden="true">↓</div><div class="grid"><div class="panel"><strong>Figma</strong><br>Variables, instancias, auto layout y propiedades</div><div class="panel"><strong>React / Storybook</strong><br>Imports, props, estados, historias y pruebas</div></div><div class="arrow" aria-hidden="true">↓</div><div class="node">Validación compartida<span class="sub">Identificar diferencias, asignar propietario, aprobar cambios</span></div></div>
+<h3>Ejemplo deliberadamente pequeño</h3><p>Una tarjeta de catálogo permite seleccionar cantidad. Estos identificadores son ilustrativos: no corresponden a una implementación verificada de Wolf Night App.</p>
+<pre><code>{
+  "component": "ProductCard",
+  "version": 1,
+  "visual": {
+    "layout": "vertical",
+    "gapToken": "space.component",
+    "surfaceToken": "color.surface.card",
+    "titleToken": "type.product.title"
+  },
+  "code": {
+    "export": "ProductCard",
+    "source": "@/components/product-card",
+    "props": ["product", "quantity", "onQuantityChange"]
+  },
+  "figma": {
+    "mapping": "pending-verification"
+  },
+  "acceptance": [
+    "reutilizar el selector de cantidad existente",
+    "no inventar precios ni reglas de inventario",
+    "mantener legible el nombre en ancho estrecho",
+    "permitir interacción por teclado"
+  ]
+}</code></pre>
+<p>El agente no debe considerar un mapeo pendiente como existente. En un sistema real, se obtienen los identificadores del componente nativo y la ruta del export comprobado. Los tokens se pueden expresar en formato compartido (DTCG) y transformarse para CSS, otros lenguajes o mecanismos de importación de Figma. Style Dictionary automatiza transformaciones; no resuelve por sí solo el vínculo con las variables de Figma ni diseña interfaces.</p>
+<p>La pantalla puede expresarse con el componente existente, en vez de reconstruirlo visualmente:</p>
+<pre><code>import { ProductCard } from "@/components/product-card";
+
+export function Catalog({ products, quantities, onQuantityChange }) {
+  return (
+    &lt;section aria-label="Catálogo"&gt;
+      {products.map(product =&gt; (
+        &lt;ProductCard
+          key={product.id}
+          product={product}
+          quantity={quantities[product.id] ?? 0}
+          onQuantityChange={quantity =&gt;
+            onQuantityChange(product.id, quantity)}
+        /&gt;
+      ))}
+    &lt;/section&gt;
+  );
+}</code></pre>
+<p>Es un ejemplo de composición, no un archivo ejecutable autónomo. La API, el tipo de producto, los límites reales y el estilo dependen del proyecto. La regla es buscar, reutilizar, componer, extender si hace falta y recién entonces crear. shadcn/ui o un registry propio puede reducir la reinvención; un componente accesible de partida aún requiere revisión en el contexto final.</p>
+<p>Continuidad: <a href="/volumen-3#capitulo-36">36 · Inventario</a>, <a href="/volumen-3#capitulo-37">37 · Tokens</a>, <a href="/volumen-3#capitulo-38">38 · shadcn/ui</a>, <a href="/volumen-3#capitulo-42">42 · Catálogo para agentes</a>.</p>
+</section>
+
+<section id="automatizacion"><h2>5. Una automatización que se pueda demostrar</h2>
+<p>La producción gráfica y la producción de código deben compartir dirección artística. Entrenar el workflow no significa necesariamente realizar fine-tuning: definí referencias concretas (propias o autorizadas), reglas, ejemplos buenos y malos, fuentes y escenarios. Las habilidades pueden ser procedimientos de un agente, no seis servicios independientes. Los contratos, pruebas y el control de cambios son más importantes que la cantidad de agentes.</p>
+<div class="table" tabindex="0" role="region" aria-label="Roles de automatización"><table><thead><tr><th>Rol o paso</th><th>Entrada</th><th>Salida y control</th></tr></thead><tbody>
+<tr><td>Dirección artística</td><td>Referencias, composición, tipografía e identidad.</td><td>Criterios verificables y decisiones visuales pendientes.</td></tr><tr><td>Inventario y sistema</td><td>Biblioteca, tokens, exportaciones y stories.</td><td>Mapa de reutilización; diferencias y elementos sin correspondencia.</td></tr><tr><td>Composición</td><td>Flujo del producto y contrato.</td><td>Pantalla en HTML/React o nativa en Figma, según el objetivo.</td></tr><tr><td>Revisión y prueba</td><td>Capturas, contrato y comportamiento.</td><td>Informe de calidad, correcciones y resultados reproducibles.</td></tr></tbody></table></div>
+<h3>Code → Figma: cuándo y cómo</h3>
+<p>Si el equipo necesita una representación editable, la automatización tiene que crear objetos nativos y no simplemente importar una imagen aplanada. En una conexión Figma con escritura habilitada, o mediante un plugin local autorizado que utilice la Plugin API, el agente puede preparar operaciones sobre frames, auto layout, variables y componentes. Es preciso buscar las instancias ya publicadas, mapear propiedades, cargar fuentes si corresponde y comprobar el resultado. No se promete una conversión perfecta de CSS grid, pseudo-elementos, efectos, responsive o lógica de React a capas de Figma.</p>
+<h3>Figma → Code: sin traducir a mano los componentes</h3>
+<p>Si ya hay un diseño de alta fidelidad, consultá su estructura y las correspondencias antes de escribir código. El resultado deseado es una pantalla compuesta con imports existentes. Si falta un componente real, primero definí su API, comportamiento y responsabilidad, después implementalo y documentá sus historias. MCP o CLI sirve para recuperar contexto. Ninguno sustituye esos pasos.</p>
+<h3>Prompt de trabajo para el agente</h3>
+<pre><code>Actuá como Design Engineer senior.
+Objetivo: componer una pantalla de alta fidelidad
+con las piezas y decisiones aprobadas.
+
+1. Inventariá componentes, variantes, tokens y referencias.
+2. Proponé qué reutilizar, componer o crear; citá su origen.
+3. Identificá decisiones visuales y de negocio pendientes.
+4. Definí cómo evaluar tipografía, jerarquía, densidad,
+   alineación, responsive y accesibilidad.
+5. Generá una propuesta en el destino autorizado.
+   No reconstruyas componentes ya existentes.
+6. Capturá o inspeccioná el resultado en el destino real,
+   comparalo con la referencia e iterá los problemas.
+7. Entregá cambios, evidencia y preguntas no resueltas.
+
+No modifiques otro archivo, biblioteca o proyecto.
+No inventes reglas de negocio ni nuevos valores visuales.</code></pre>
+<p>Usalo primero en modo de inventario, sin autorizar escritura. La automatización de Figma es un laboratorio profesional opcional; para el MVP HTML basta trabajar con artefactos y comandos disponibles en el navegador y repositorio.</p>
+</section>
+
+<section id="evaluacion"><h2>6. Alta fidelidad: cómo distinguir calidad de apariencia</h2>
+<p>Una generación atractiva no es necesariamente un sistema de diseño. Una generación con capas perfectas tampoco es necesariamente buena comunicación gráfica. Si una propuesta de IA produce espaciados flojos o tipografías genéricas, cambiar únicamente de entorno no corrige el criterio. Medí tanto la calidad de la pieza vista por una persona como la conservación de decisiones en el sistema.</p>
+<div class="table" tabindex="0" role="region" aria-label="Criterios comparativos"><table><thead><tr><th>Dimensión</th><th>Evidencia observable</th></tr></thead><tbody>
+<tr><td>Composición y tipografía</td><td>Jerarquía reconocible, saltos de línea intencionados, alineación óptica y ritmo consistente.</td></tr><tr><td>Consistencia</td><td>Uso de tokens y componentes existentes; justificar excepciones (no todos los espacios tienen que ser idénticos).</td></tr><tr><td>Fidelidad y responsive</td><td>Capturas de los mismos estados, datos y tamaños. Probar texto largo y tamaños estrechos.</td></tr><tr><td>Figma editable</td><td>Instancias vinculadas donde corresponda, auto layout, variables y propiedades; no una captura plana.</td></tr><tr><td>Calidad del código</td><td>Reutilización, semántica, tipos, interacciones y accesibilidad comprobable.</td></tr><tr><td>Economía</td><td>Tiempo total hasta aprobación, correcciones manuales, costo de herramientas y mantenimiento.</td></tr></tbody></table></div>
+<p>Un diff pixel a pixel con Playwright u otra herramienta puede detectar una desviación pero no decidir si es un acierto editorial. La comparación debe usar las mismas fuentes, contenido, viewport, tema y datos, con revisión humana. Las pruebas funcionales y de accesibilidad son condiciones independientes de la similitud visual. Mirá también el output sin referencia: ¿la interfaz permite resolver la tarea?</p>
+<p>Usá esta rúbrica como apoyo para cada propuesta, no como resultado de una comparación ya realizada. Puntuá de 0 (no cumple o sin evidencia) a 2 (evidencia convincente). El total no compensa un defecto de accesibilidad o una regla de negocio rota.</p>
+<div class="score" id="rubrica">
+<label>Jerarquía y composición<select aria-label="Jerarquía y composición"><option>0</option><option>1</option><option>2</option></select></label>
+<label>Tipografía y espaciado<select aria-label="Tipografía y espaciado"><option>0</option><option>1</option><option>2</option></select></label>
+<label>Reutilización del sistema<select aria-label="Reutilización del sistema"><option>0</option><option>1</option><option>2</option></select></label>
+<label>Adaptación a tamaños y contenidos<select aria-label="Adaptación"><option>0</option><option>1</option><option>2</option></select></label>
+<label>Editabilidad o mantenibilidad nativa<select aria-label="Editabilidad o mantenibilidad"><option>0</option><option>1</option><option>2</option></select></label>
+<label>Validación de interacción y accesibilidad<select aria-label="Interacción y accesibilidad"><option>0</option><option>1</option><option>2</option></select></label>
+<strong>Resultado orientativo</strong><output id="resultado" aria-live="polite">0 / 12</output></div>
+<p>Continuidad: <a href="/volumen-3#capitulo-41">41 · Accesibilidad</a>, <a href="/volumen-3#capitulo-61">61 · Validación visual</a>.</p>
+</section>
+
+<section id="laboratorio"><h2>7. Laboratorio: comparar sin reconstruir el producto</h2>
+<p>Elegí una pantalla propia o una pieza nueva en un sandbox aislado: una tarjeta con título largo, precio, imagen y selección de cantidad. No es una tarea para modificar Wolf Night App. Usá una captura aprobada y un fixture con datos ficticios. Documentá las condiciones en un archivo de texto.</p>
+<ol><li><strong>Inventario (15 min).</strong> Identificá los tokens y piezas reutilizables del ejemplo. Marcá qué decisiones no están todavía aprobadas.</li><li><strong>Code First (25–40 min).</strong> Componé la pantalla en HTML/CSS o React con un agente. Revisá dos anchos de pantalla, estados de teclado, y corregí primero composición y tipografía. Guardá capturas y diff.</li><li><strong>Design First o Code → Design (opcional, 25–40 min).</strong> Si disponés de acceso a automatización nativa de Figma, pedí una pantalla editable a partir del mismo contrato, con instancias existentes. Si no hay acceso, registrá la limitación; no simules una prueba exitosa ni pagues para completarla.</li><li><strong>Comparación (20 min).</strong> Registrá duración, iteraciones, defectos, valores fuera del sistema, porcentaje de piezas reutilizadas y correcciones manuales. Aplicá la rúbrica por separado. Si solo completaste una vía, conservá la otra como hipótesis pendiente.</li><li><strong>Entrega (10 min).</strong> Un repositorio de prueba con contrato, captura inicial y final, código o evidencia del lienzo editable, resultados y una decisión argumentada. Declarar qué herramientas y permisos efectivamente utilizaste.</li></ol>
+<p>Medidas sugeridas: reutilización = instancias de componentes existentes / total de instancias de componentes; tiempo = minutos desde el encargo hasta la aprobación; defectos = observaciones no resueltas sobre una lista fija de criterios. No compares porcentajes entre pantallas con distinto alcance.</p>
+<h3>Autoevaluación</h3>
+<details><summary>1 · Figma MCP devuelve JSX y Tailwind. ¿Ya tenés el código final?</summary><p>No. Es contexto estructurado para el agente. Hay que verificar imports, convenciones, reglas, accesibilidad, comportamiento y fidelidad. JSX plausible no equivale a un componente aprobado.</p></details>
+<details><summary>2 · ¿Por qué Storybook no es una etapa obligatoria para un MVP en HTML?</summary><p>Porque el prototipo y un showcase CSS pueden dar evidencia suficiente. Storybook aporta valor al publicar escenarios de componentes reales, especialmente cuando un equipo necesita reutilizarlos y validarlos.</p></details>
+<details><summary>3 · ¿Qué mostraría que la automatización nativa de Figma funcionó?</summary><p>Una pieza editada con capas nativas, instancias, propiedades, variables y auto layout cuando corresponden, más comparación visual. Una imagen aplanada no prueba esa capacidad.</p></details>
+<details><summary>4 · ¿Un resultado visual idéntico prueba la calidad de arquitectura?</summary><p>No. Revisá el contrato, código, estados, dependencias y pruebas. Una maqueta puede tener la misma captura y una implementación incorrecta.</p></details>
+<details><summary>5 · ¿Cuándo construirías un MCP propio?</summary><p>Solo si hay una necesidad repetida y concreta que no resuelven las conexiones existentes, la CLI ni el acceso directo al repositorio, y el valor supera el costo de mantenerlo.</p></details>
+</section>
+
+<section id="entrevista"><h2>8. El diferencial que podés presentar en una entrevista</h2>
+<p>No es suficiente decir que usás Figma con IA, que generás pantallas con v0 o que sabés conectar un MCP. El argumento es que combinás dirección visual, arquitectura de componentes y automatización de producción, dentro del ecosistema que el equipo ya tiene. Si la empresa trabaja con Figma y Storybook, no los eliminás: investigás la relación entre ambos y proponés un contrato con mapeos auditables. Si el proyecto personal ya tiene un flujo en HTML, no lo complicás para demostrar una tecnología.</p>
+<blockquote class="callout">Mi aporte es automatizar la materialización de decisiones de diseño en interfaces reales, sin disminuir la calidad visual ni duplicar componentes. Primero inventario y reutilizo, después compongo y valido. Figma, Storybook y MCP son opciones de integración, no el objetivo del producto.</blockquote>
+<p>Presentá un caso real con evidencia de antes y después. No prometas una sincronización perfecta ni una reducción de tiempo sin medirla. Un portfolio sólido incluye qué decisiones tomaste, qué delegaste, qué correcciones hizo falta realizar y cómo validaste el resultado.</p>
+<p>Continuidad: <a href="/volumen-3#capitulo-67">67 · Portfolio</a>, <a href="/volumen-3#capitulo-68">68 · Entrevista</a>, <a href="/roadmap/trabajo">Plan laboral</a>.</p>
+</section>
+
+<section id="referencias"><h2>Referencias técnicas y próximos pasos</h2>
+<p>Documentación para profundizar según la necesidad, sin comprometer compras ni instalación. Las versiones, permisos, planes y cuotas de las herramientas cambian: verificá las condiciones antes de usar la capacidad.</p>
+<ul><li><a href="https://developers.figma.com/docs/figma-mcp-server/mcp-vs-agent/">Figma: responsabilidades del MCP vs. agente</a> y <a href="https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/">herramientas disponibles</a>.</li><li><a href="https://developers.figma.com/docs/figma-mcp-server/">Figma MCP: lectura y escritura nativa</a>, <a href="https://developers.figma.com/docs/code-connect/">Code Connect</a> y <a href="https://developers.figma.com/docs/plugins/">Plugin API</a>.</li><li><a href="https://storybook.js.org/docs/ai/reference/mcp-server">Storybook MCP</a> y <a href="https://storybook.js.org/docs/ai/reference/manifests">manifiestos de componentes y documentación</a>.</li><li><a href="https://www.designtokens.org/">Design Tokens Community Group</a>, <a href="https://styledictionary.com/">Style Dictionary</a>, <a href="https://ui.shadcn.com/docs/registry">shadcn registry</a> y <a href="https://playwright.dev/docs/test-snapshots">Playwright: comparaciones visuales</a>.</li><li><a href="/roadmap/fazt">Talleres de Fazt</a>, <a href="/roadmap/diseno">Biblioteca UX</a> y <a href="/volumen-3#capitulo-49">MCP en la mesa de diseño y desarrollo</a>: recursos existentes del Laboratorio.</li></ul>
+<p><strong>Estado:</strong> investigación conceptual con ejercicio propuesto. No se ha ejecutado un benchmark de Codex, Claude Code, Stitch o v0 ni se ha automatizado una biblioteca real en Figma. No se modifica ni se prescribe infraestructura para Wolf Night App. La numeración de los 70 capítulos se mantiene.</p>
+</section>
+</main><footer><a href="/">Volver a la biblioteca</a> · <a href="/norte-tecnologico">Norte Tecnológico</a> · <a href="#pregunta">Volver al inicio de la investigación</a></footer>
+<script>
+const rubric=document.getElementById('rubrica');
+const result=document.getElementById('resultado');
+function calculate(){result.textContent=Array.from(rubric.querySelectorAll('select')).reduce((sum,s)=>sum+Number(s.value),0)+' / 12'}
+rubric.addEventListener('change',calculate);calculate();
+</script></body></html>

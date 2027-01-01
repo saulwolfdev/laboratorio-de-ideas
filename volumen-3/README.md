@@ -19,6 +19,8 @@ Norte Tecnológico marca tu objetivo profesional y organiza el mes. El volumen I
 
 ## II · Design Engineering y sistemas de diseño
 
+- [Investigación complementaria · Design Engineering con IA](https://laboratorio-de-ideas.netlify.app/roadmap/design-engineering-ia.html) (sin numeración adicional).
+
 - [Capítulo 35. Del signo a la interacción](md/35.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-35)
 - [Capítulo 36. Inventario y gobierno](md/36.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-36)
 - [Capítulo 37. Design tokens](md/37.md) · [Escuchar](https://laboratorio-de-ideas.netlify.app/volumen-3#capitulo-37)
